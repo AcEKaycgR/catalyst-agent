@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npm info *)",
+      "Bash(node -e \"const r = require\\('@getkrafter/resume-toolkit'\\); console.log\\(Object.keys\\(r\\)\\)\")",
+      "Bash(node -e \"const r = require\\('resumix'\\); console.log\\(Object.keys\\(r\\)\\); console.log\\(typeof r.default\\)\")",
+      "Bash(node -e \"const d = JSON.parse\\(require\\('fs'\\).readFileSync\\('/dev/stdin','utf8'\\)\\); console.log\\(JSON.stringify\\({exports: d.exports, main: d.main, module: d.module, types: d.types, type: d.type}, null, 2\\)\\)\")",
+      "Bash(node -e \"const k = require\\('/c/Coding_pc/Start_ups/developer-roadmap-master/catalyst-agent/src/data/roadmap-knowledge.json'\\); console.log\\('Keys:', Object.keys\\(k\\)\\); const rKeys = Object.keys\\(k.roadmaps || k\\); console.log\\('Roadmap count:', rKeys.length\\); console.log\\('Sample roadmap:', JSON.stringify\\(k.roadmaps ? k.roadmaps[rKeys[0]] : k[rKeys[0]], null, 2\\).substring\\(0, 500\\)\\)\")",
+      "Bash(node -e ' *)",
+      "Bash(node -e \"const p = require\\('./node_modules/@xyflow/react/package.json'\\); console.log\\(p.version, p.main, p.module\\)\")"
+    ]
+  }
+}

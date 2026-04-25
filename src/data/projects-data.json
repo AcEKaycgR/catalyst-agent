@@ -1,0 +1,1158 @@
+[
+  {
+    "title": "Accessible Form UI",
+    "description": "Create an accessible form UI using HTML and CSS.",
+    "difficulty": "beginner",
+    "skills": [
+      "HTML",
+      "CSS",
+      "Layouts",
+      "Positioning",
+      "Accessibility"
+    ],
+    "roadmapIds": [
+      "frontend"
+    ],
+    "body": "In this project, you are required to create a form UI using only HTML and CSS. The form will include fields for a full name, email, password, and confirm password, along with a button to toggle the visibility of the password text. Additionally, the form will feature a completeness progress bar and a checklist of requirements that must be met for the form to reach 100% completeness. While this version of the form won’t be functional, it will be a static UI component that can be enhanced with Java"
+  },
+  {
+    "title": "Accordion",
+    "description": "Create an accordion component using HTML, CSS, and JavaScript.",
+    "difficulty": "beginner",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "DOM Manipulation"
+    ],
+    "roadmapIds": [
+      "frontend"
+    ],
+    "body": "You are required to create an accordion component that displays a list of questions or headings. When a user clicks on a question, its corresponding answer or content section will expand while collapsing any previously opened section. This allows only one section to be open at a time, keeping the UI clean and organized.\n\nGiven below is the mockup showing the accordion in its default and expanded states:\n\n[![Accordion](https://assets.roadmap.sh/guest/accordion-rbvpo.png)](https://assets.roadmap.s"
+  },
+  {
+    "title": "Age Calculator",
+    "description": "Create an age calculator using HTML, CSS, and JavaScript.",
+    "difficulty": "beginner",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "DOM Manipulation",
+      "Package Management"
+    ],
+    "roadmapIds": [
+      "frontend"
+    ],
+    "body": "The goal of this project is to help you learn about how to use external packages using [npm](https://www.npmjs.com/). The user inputs their birthdate via a [JavaScript Datepicker](https://www.npmjs.com/package/js-datepicker), and the app calculates and displays their exact age, including years, and months using [Luxon](https://www.npmjs.com/package/luxon).\n\n![Age Calculator](https://assets.roadmap.sh/guest/age-calculator-do1un.png)\n\n## Requirements\n\nYou are required to develop an age calculator "
+  },
+  {
+    "title": "Automated DB Backups",
+    "description": "Setup a scheduled workflow to backup a Database every 12 hours",
+    "difficulty": "intermediate",
+    "skills": [
+      "bash",
+      "devops"
+    ],
+    "roadmapIds": [
+      "devops"
+    ],
+    "body": "The goal of this project is to setup a scheduled workflow to backup a Database every 12 hours and upload the backup to [Cloudflare R2](https://developers.cloudflare.com/r2/) which has a free tier for storage.\n\n## Requirements\n\nThe pre-requisite for this project is to have a server setup and a database ready to backup. You can use one of the projects did in [the other project](/projects/multi-container-service). Alternatively:\n\n- Setup a server on [Digital Ocean](https://m.do.co/c/b29aa8845df8) o"
+  },
+  {
+    "title": "Basic DNS Setup",
+    "description": "Purchase a custom domain and set up basic DNS records.",
+    "difficulty": "beginner",
+    "skills": [
+      "devops",
+      "dns"
+    ],
+    "roadmapIds": [
+      "devops"
+    ],
+    "body": "The goal of this project is to learn and practice the basics of DNS. You are required to purchase a custom domain name and setup the basic DNS records.\n\n## Requirements\n\nYou are required to have a custom domain name to complete this project. You can use the domain name you already own or purchase a new domain name from any provider such as Cloudflare, Namecheap, Godaddy etc. Once you have a domain name, you can proceed to the next step.\n\n### Task #1 - Custom Domain for GitHub Pages\n\nIf you have "
+  },
+  {
+    "title": "Basic Dockerfile",
+    "description": "Build a basic Dockerfile to create a Docker image.",
+    "difficulty": "beginner",
+    "skills": [
+      "docker",
+      "dockerfile",
+      "linux",
+      "devops"
+    ],
+    "roadmapIds": [
+      "devops"
+    ],
+    "body": "In this project, you will write a basic Dockerfile to create a Docker image. When this Docker image is run, it should print \"Hello, Captain!\" to the console before exiting.\n\n## Requirements\n\n- The Dockerfile should be named `Dockerfile`.\n- The Dockerfile should be in the root directory of the project.\n- The base image should be `alpine:latest`.\n- The Dockerfile should contain a single instruction to print \"Hello, Captain!\" to the console before exiting.\n\n\nYou can learn more about writing a Docke"
+  },
+  {
+    "title": "Basic HTML Website",
+    "description": "Create simple HTML only website with multiple pages.",
+    "difficulty": "beginner",
+    "skills": [
+      "HTML",
+      "Layouts",
+      "semantic HTML"
+    ],
+    "roadmapIds": [
+      "frontend"
+    ],
+    "body": "> Goal of this project is to teach you how to structure a website using HTML i.e. different sections of a website like header, footer, navigation, main content, sidebars etc. Do not style the website, only focus on the structure. Styling will be done in separate projects.\n\nIn this project, you are required to create a simple HTML only website with multiple pages. The website should have following pages:\n\n- Homepage\n- Projects\n- Articles\n- Contact\n\nThe website should have a navigation bar that sh"
+  },
+  {
+    "title": "Bastion Host",
+    "description": "Setup a bastion host for managing access to private infrastructure.",
+    "difficulty": "intermediate",
+    "skills": [
+      "devops",
+      "security",
+      "linux"
+    ],
+    "roadmapIds": [
+      "devops"
+    ],
+    "body": "The goal of this project is to learn and practice how to set up a **bastion host**—a secure entry point that enables authorized users to access private infrastructure or internal systems without exposing them to the public internet.\n\nA **bastion host** is a server specifically designed to act as a secure gateway between external users and a private network. It reduces the attack surface of your infrastructure by being the only publicly accessible server, ensuring that all external connections go"
+  },
+  {
+    "title": "Blogging Platform API",
+    "description": "Build a RESTful API for a personal blogging platform",
+    "difficulty": "beginner",
+    "skills": [
+      "Programming Language",
+      "CRUD",
+      "RESTful API",
+      "Database"
+    ],
+    "roadmapIds": [
+      "backend",
+      "php",
+      "nodejs",
+      "python",
+      "java",
+      "golang",
+      "spring-boot"
+    ],
+    "body": "You are required to create a simple RESTful API with basic CRUD operations for a personal blogging platform. CRUD stands for Create, Read, Update, and Delete. \n\n## Goals\n\nThe goals of this project are to help you:\n\n- Understand what the RESTful APIs are including best practices and conventions\n- Learn how to create a RESTful API\n- Learn about common HTTP methods like GET, POST, PUT, PATCH, DELETE\n- Learn about status codes and error handling in APIs\n- Learn how to perform CRUD operations using a"
+  },
+  {
+    "title": "Blue-Green Deployment",
+    "description": "Setup a blue-green deployment strategy for your application.",
+    "difficulty": "advanced",
+    "skills": [
+      "bash",
+      "devops",
+      "monitoring"
+    ],
+    "roadmapIds": [
+      "devops"
+    ],
+    "body": "The goal of this project is to practice setting up a blue-green deployment strategy for a simple web application. This will allow you to deploy your application in a more efficient and reliable way.\n\n## Requirement\n\nYou are required to take an existing application (e.g. the one you built in [multi-container service project](/projects/multi-container-service)) and setup a blue-green deployment strategy for it. The goal is to deploy the next version of the application in a separate container and s"
+  },
+  {
+    "title": "Broadcast Server",
+    "description": "Build a server that can broadcast messages to connected clients.",
+    "difficulty": "intermediate",
+    "skills": [
+      "Programming Language",
+      "Networking",
+      "Websockets",
+      "HTTP"
+    ],
+    "roadmapIds": [
+      "backend",
+      "php",
+      "nodejs",
+      "python",
+      "java",
+      "golang",
+      "spring-boot"
+    ],
+    "body": "You are required to create a simple broadcast server that will allow clients to connect to it, send messages that will be broadcasted to all connected clients.\n\n## Goal\n\nThe goal of this project is to help you understand how to work with websockets and implement real-time communication between clients and servers. This will help you understand how the real-time features of applications like chat applications, live scoreboards, etc., work.\n\n## Requirements\n\nYou are required to build a CLI based a"
+  },
+  {
+    "title": "Caching Proxy",
+    "description": "Build a caching server that caches responses from other servers.",
+    "difficulty": "intermediate",
+    "skills": [
+      "Programming Language",
+      "Text Processing",
+      "Markdown libraries",
+      "File Uploads"
+    ],
+    "roadmapIds": [
+      "backend",
+      "php",
+      "nodejs",
+      "python",
+      "java",
+      "golang",
+      "spring-boot",
+      "cpp"
+    ],
+    "body": "You are required to build a CLI tool that starts a caching proxy server, it will forward requests to the actual server and cache the responses. If the same request is made again, it will return the cached response instead of forwarding the request to the server.\n\n## Requirements\n\nUser should be able to start the caching proxy server by running a command like following: \n\n```shell\ncaching-proxy --port <number> --origin <url>\n```\n\n- `--port` is the port on which the caching proxy server will run.\n"
+  },
+  {
+    "title": "Changelog Component",
+    "description": "Create a changelog component for a website using HTML and CSS.",
+    "difficulty": "beginner",
+    "skills": [
+      "HTML",
+      "Layouts",
+      "CSS",
+      "Flexbox"
+    ],
+    "roadmapIds": [
+      "frontend"
+    ],
+    "body": "In this project you are required to create a simple component for a website that displays a changelog. A changelog is a log or record of all notable changes made to a project or software. It is often used to keep users informed about the latest updates and improvements.\n\nThe goal of this project is to teach you about positioning and layout in CSS. You will create a simple HTML structure and use CSS to style it into a visually appealing and responsive changelog component. Given below is a rough m"
+  },
+  {
+    "title": "Configuration Management",
+    "description": "Write an Ansible playbook to configure a Linux server.",
+    "difficulty": "intermediate",
+    "skills": [
+      "ansible",
+      "linux",
+      "devops"
+    ],
+    "roadmapIds": [
+      "devops"
+    ],
+    "body": "The goal of this project is to introduce you to the basics of configuration management using Ansible. You will write an Ansible playbook to configure a Linux server.\n\n## Requirements\n\nIf you have been doing the previous projects, you should already have a Linux server running. If not, setup a Linux server on [DigitalOcean](https://m.do.co/c/b29aa8845df8), AWS or another cloud provider.\n\nYou are required to write an Ansible playbook called `setup.yml` and create the following roles:\n\n- `base` — b"
+  },
+  {
+    "title": "Cookie Consent",
+    "description": "Create a simple cookie consent banner using JavaScript.",
+    "difficulty": "beginner",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "DOM Manipulation"
+    ],
+    "roadmapIds": [
+      "frontend"
+    ],
+    "body": "This project is designed to introduce you to basic DOM manipulation and event handling in JavaScript.\n\nMany websites display a cookie consent popup to inform users about the use of cookies and to obtain their consent. In this project, you will create a simple cookie consent popup that appears when the user visits the page. The popup will include a message and a button to accept the consent. Once accepted, the popup will disappear. Given below is an example of how the popup might look:\n\n[![Cookie"
+  },
+  {
+    "title": "Custom Dropdown",
+    "description": "Create a custom dropdown using HTML, CSS, and JavaScript.",
+    "difficulty": "intermediate",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "DOM Manipulation"
+    ],
+    "roadmapIds": [
+      "frontend"
+    ],
+    "body": "You will create a custom dropdown menu that lets users select an item from a list. The dropdown should have a default state showing a placeholder text, an open state revealing all options, and a selected state where the chosen item is displayed. When an item is selected, the dropdown closes, and the selected item is highlighted.\n\nGiven below is the mockup showing the dropdown in its default, open, and selected states:\n\n[![Custom Dropdown](https://assets.roadmap.sh/guest/dropdown-1f4b3.png)](http"
+  },
+  {
+    "title": "Database Backup Utility",
+    "description": "Build a database backup utility that can backup and restore any DB",
+    "difficulty": "advanced",
+    "skills": [
+      "Programming Language",
+      "Databases",
+      "CLI"
+    ],
+    "roadmapIds": [
+      "backend",
+      "php",
+      "nodejs",
+      "python",
+      "java",
+      "golang",
+      "spring-boot",
+      "cpp"
+    ],
+    "body": "You are required to build a command-line interface (CLI) utility for backing up any type of database. The utility will support various database management systems (DBMS) such as MySQL, PostgreSQL, MongoDB, SQLite, and others. The tool will feature automatic backup scheduling, compression of backup files, storage options (local and cloud), and logging of backup activities.\n\n## Project Requirements\n\nThe CLI tool should support the following features:\n\n### Database Connectivity\n\n- **Support for Mul"
+  },
+  {
+    "title": "Datepicker UI",
+    "description": "Create a simple datepicker UI using HTML and CSS.",
+    "difficulty": "beginner",
+    "skills": [
+      "HTML",
+      "CSS",
+      "Layouts",
+      "Positioning"
+    ],
+    "roadmapIds": [
+      "frontend"
+    ],
+    "body": "In this project, you are required to create a simple datepicker UI using only HTML and CSS. It will not be a functional datepicker, but a static UI component that you can later enhance with JavaScript.\n\nThe goal of this project is to help you practice positioning, layout, and styling techniques in CSS. Below is a rough mockup showing the datepicker UI you need to create.\n\n[![Datepicker UI](https://assets.roadmap.sh/guest/datepicker-ui-7l480.png)](https://assets.roadmap.sh/guest/datepicker-ui-7l4"
+  },
+  {
+    "title": "Dockerized Service",
+    "description": "Use GitHub Actions to Deploy a Dockerized Node.js Service",
+    "difficulty": "intermediate",
+    "skills": [
+      "nodejs",
+      "docker",
+      "devops"
+    ],
+    "roadmapIds": [
+      "devops"
+    ],
+    "body": "The goal of this project is to dockerize a simple Node.js service and deploy it to a remote server using GitHub Actions. You will also practice secrets management.\n\n## Requirements\n\nThere are 4 parts to this project:\n\n- **Step 1** — Creating a Node.js service\n- **Step 2** — Dockerizing the Node.js service\n- **Step 3** — Setup a remote Linux Server\n- **Step 4** — Deploying the Dockerized Node.js service to a remote server using GitHub Actions\n\n### Part 1: Creating a Node.js service\n\nYou are requi"
+  },
+  {
+    "title": "Dummy Systemd Service",
+    "description": "Create a long-running systemd service that logs to a file.",
+    "difficulty": "beginner",
+    "skills": [
+      "Linux",
+      "DevOps",
+      "Systemd"
+    ],
+    "roadmapIds": [
+      "devops"
+    ],
+    "body": "The goal of this project is to get familiar with `systemd`; creating and enabling a service, checking the status, keeping an eye on the logs, starting and stopping the service, etc.\n\n## Requirements\n\nCreate a script called `dummy.sh` that keeps running forever and writes a message to the log file every 10 seconds simulating an application running in the background. Here is an example script:\n\n```bash\n#!/bin/bash\n\nwhile true; do\n  echo \"Dummy service is running...\" >> /var/log/dummy-service.log\n "
+  },
+  {
+    "title": "EC2 Instance",
+    "description": "Create an EC2 instance on AWS and connect to it using SSH.",
+    "difficulty": "beginner",
+    "skills": [
+      "aws",
+      "ec2",
+      "linux",
+      "devops"
+    ],
+    "roadmapIds": [
+      "devops"
+    ],
+    "body": "The goal of this project is to create an AWS account, set up a Linux server on AWS EC2, and deploy a simple static website. This project will help you gain hands-on experience with cloud computing, specifically with Amazon Web Services (AWS).\n\n## Requirements\n\nYou are required to complete the following tasks:\n\n- Create an AWS account if you don't have one already.\n- Familiarize yourself with the AWS Management Console.\n- Launch an EC2 instance with the following specifications:\n   - Use Ubuntu S"
+  },
+  {
+    "title": "E-Commerce API",
+    "description": "E-Commerce platform with cart and payment gateway integration.",
+    "difficulty": "intermediate",
+    "skills": [
+      "Programming Language",
+      "Database",
+      "Payment Gateway",
+      "Inventory Management"
+    ],
+    "roadmapIds": [
+      "backend",
+      "php",
+      "nodejs",
+      "python",
+      "java",
+      "golang",
+      "spring-boot"
+    ],
+    "body": "You are required to build an API for an e-commerce platform. If you have developed the other projects in this roadmap, you will have to keep in mind everything you have learned so far:\n\n- JWT authentication to ensure many users can interact with it.\n- Implementing simple CRUD operations.\n- Interaction with external services. Here you’ll be integrating with payment gateways such as Stripe.\n- A complex data model that can handle products, shopping carts, and more.\n\nThe goal of this project is to h"
+  },
+  {
+    "title": "Expense Tracker API",
+    "description": "Build an API for an expense tracker application.",
+    "difficulty": "beginner",
+    "skills": [
+      "Programming Language",
+      "Data modeling",
+      "User Authentication"
+    ],
+    "roadmapIds": [
+      "backend",
+      "php",
+      "nodejs",
+      "python",
+      "java",
+      "golang",
+      "spring-boot"
+    ],
+    "body": "Build an API for an expense tracker application. This API should allow users to create, read, update, and delete expenses. Users should be able to sign up and log in to the application. Each user should have their own set of expenses.\n\n![Expense Tracker API](https://assets.roadmap.sh/guest/expense-tracker-api-m72p5.png)\n\n## Features\n\nHere are the features that you should implement in your Expense Tracker API:\n\n- Sign up as a new user.\n- Generate and validate JWTs for handling authentication and "
+  },
+  {
+    "title": "Expense Tracker",
+    "description": "Build a simple expense tracker to manage your finances.",
+    "difficulty": "beginner",
+    "skills": [
+      "Programming Language",
+      "CLI",
+      "Filesystem",
+      "Logic Building"
+    ],
+    "roadmapIds": [
+      "backend",
+      "php",
+      "nodejs",
+      "python",
+      "java",
+      "golang",
+      "spring-boot",
+      "cpp"
+    ],
+    "body": "Build a simple expense tracker application to manage your finances. The application should allow users to add, delete, and view their expenses. The application should also provide a summary of the expenses.\n\n## Requirements\n\nApplication should run from the command line and should have the following features:\n\n- Users can add an expense with a description and amount.\n- Users can update an expense.\n- Users can delete an expense.\n- Users can view all expenses.\n- Users can view a summary of all expe"
+  },
+  {
+    "title": "File Integrity Checker",
+    "description": "Verify the integrity of application log files to detect tampering.",
+    "difficulty": "intermediate",
+    "skills": [
+      "Bash",
+      "Python",
+      "Linux",
+      "Cyber Security"
+    ],
+    "roadmapIds": [
+      "devops"
+    ],
+    "body": "You are required to develop a tool that verifies the integrity of log files to detect tampering. This tool can be used to enhance security measures by using techniques such as file integrity monitoring and hashing to ensure that no unauthorized changes have been made to the log files.\n\n## Requirements\n\nThe tool should be capable of the following:\n\n- Accept a directory or a single log file as input.\n- Utilize a cryptographic hashing algorithm, such as SHA-256, to compute hashes for each log file "
+  },
+  {
+    "title": "Workout Tracker",
+    "description": "App to let users track their workouts and progress.",
+    "difficulty": "intermediate",
+    "skills": [
+      "Programming Language",
+      "Date and Time",
+      "Database",
+      "Seeder",
+      "OpenAPI"
+    ],
+    "roadmapIds": [
+      "backend",
+      "php",
+      "nodejs",
+      "python",
+      "java",
+      "golang",
+      "spring-boot"
+    ],
+    "body": "This project involves creating a backend system for a workout tracker application where users can sign up, log in, create workout plans, and track their progress. The system will feature JWT authentication, CRUD operations for workouts, and generate reports on past workouts.\n\n## Requirements\n\nYou are required to develop an API for a workout tracker application that allows users to manage their workouts and track their progress. Your first task is to think about the database schema and the API en"
+  },
+  {
+    "title": "Flash Cards",
+    "description": "Create a flash card app using JavaScript frameworks.",
+    "difficulty": "beginner",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "JavaScript Frameworks"
+    ],
+    "roadmapIds": [
+      "frontend"
+    ],
+    "body": "The goal of this project is to help you learn about how to use state management and component-based architecture using JavaScript frameworks. You will build a flash card app with pre-defined JavaScript questions and answers that users can flip through to test their knowledge.\n\n![Flash Cards](https://assets.roadmap.sh/guest/flash-cards-crzw6.png)\n\n## Requirements\n\nYou are required to develop a flash cards app with the following features:\n\n- Pre-defined flashcards with questions and answers\n- Prog"
+  },
+  {
+    "title": "GitHub Pages Deployment",
+    "description": "Write a simple GitHub Actions workflow to deploy a static website to GitHub Pages.",
+    "difficulty": "beginner",
+    "skills": [
+      "github actions",
+      "ci/cd"
+    ],
+    "roadmapIds": [
+      "devops"
+    ],
+    "body": "The goal of this project is to help you learn the notion of continuous integration and continuous deployment. You will write a simple GitHub Actions workflow to deploy a static website to GitHub Pages.\n\n## Requirements\n\nYou are required to write a GitHub action that deploys any changes made to the `index.html` file to GitHub Pages. It should only deploy the file when the `index.html` file is changed.\n\nHere are the steps to get you started:\n\n- Create a GitHub repository for the project called `gh"
+  },
+  {
+    "title": "GitHub Random Repository",
+    "description": "Create a GitHub random repository finder using GitHub API.",
+    "difficulty": "intermediate",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "API Integration",
+      "DOM Manipulation"
+    ],
+    "roadmapIds": [
+      "frontend"
+    ],
+    "body": "This project is designed to introduce you to working with external APIs, handling asynchronous requests, and managing different UI states with JavaScript.\n\nYou will create a GitHub repository finder that allows users to select a programming language from a dropdown menu. The app will then use the GitHub Repository Search API to fetch and display a random repository that matches the selected language. The displayed information should include the repository name, description, number of stars, fork"
+  },
+  {
+    "title": "GitHub User Activity",
+    "description": "Use GitHub API to fetch user activity and display it in the terminal.",
+    "difficulty": "beginner",
+    "skills": [
+      "Programming Language",
+      "CLI",
+      "API Consumption"
+    ],
+    "roadmapIds": [
+      "backend",
+      "php",
+      "nodejs",
+      "python",
+      "java",
+      "golang",
+      "spring-boot",
+      "cpp"
+    ],
+    "body": "In this project, you will build a simple command line interface (CLI) to fetch the recent activity of a GitHub user and display it in the terminal. This project will help you practice your programming skills, including working with APIs, handling JSON data, and building a simple CLI application.\n\n## Requirements\n\nThe application should run from the command line, accept the GitHub username as an argument, fetch the user's recent activity using the GitHub API, and display it in the terminal. The u"
+  },
+  {
+    "title": "IaC on DigitalOcean",
+    "description": "Write Terraform code to create a Droplet on DigitalOcean",
+    "difficulty": "intermediate",
+    "skills": [
+      "terraform",
+      "linux",
+      "devops"
+    ],
+    "roadmapIds": [
+      "devops"
+    ],
+    "body": "The goal of this project is to introduce you to the basics of IaC using Terraform. You will create a DigitalOcean Droplet and configure it using Terraform.\n\n## Requirements\n\nIf you have been doing the previous projects, you should already have a Linux server running. If not, setup a Linux server on [DigitalOcean](https://m.do.co/c/b29aa8845df8), AWS or another cloud provider.\n\nYou are required to write a Terraform script that will create a Droplet on DigitalOcean. The Droplet should have a publi"
+  },
+  {
+    "title": "Image Grid Layout",
+    "description": "Create a grid layout of images using HTML and CSS.",
+    "difficulty": "beginner",
+    "skills": [
+      "HTML",
+      "CSS",
+      "Grid Layout",
+      "Responsive Design"
+    ],
+    "roadmapIds": [
+      "frontend"
+    ],
+    "body": "In this project, you are required to create a grid layout using HTML and CSS. You will be provided with six images that need to be arranged in a grid pattern based on the provided mockup. The primary focus of this project is to help you learn and practice the CSS Grid layout technique, which is essential for creating responsive and flexible web layouts.\n\nThe goal of this project is to give you hands-on experience with CSS Grid, allowing you to create complex layouts with ease. Below is a rough m"
+  },
+  {
+    "title": "Image Processing Service",
+    "description": "Build a service that allows users to upload and process images.",
+    "difficulty": "intermediate",
+    "skills": [
+      "Programming Language",
+      "Image Processing",
+      "Database",
+      "Queues"
+    ],
+    "roadmapIds": [
+      "backend",
+      "php",
+      "nodejs",
+      "python",
+      "java",
+      "golang",
+      "spring-boot"
+    ],
+    "body": "This project involves creating a backend system for an image processing service similar to Cloudinary. The service will allow users to upload images, perform various transformations, and retrieve images in different formats. The system will feature user authentication, image upload, transformation operations, and efficient retrieval mechanisms.\n\n## Requirements\n\nHere is the list of features that you should implement in this project:\n\n### User Authentication\n\n- **Sign-Up**: Allow users to create "
+  },
+  {
+    "title": "Log Archive Tool",
+    "description": "Build a tool to archive logs from the CLI with the date and time.",
+    "difficulty": "beginner",
+    "skills": [
+      "linux",
+      "bash",
+      "shell scripting"
+    ],
+    "roadmapIds": [
+      "devops",
+      "linux"
+    ],
+    "body": "In this project, you will build a tool to archive logs on a set schedule by compressing them and storing them in a new directory, this is especially useful for removing old logs and keeping the system clean while maintaining the logs in a compressed format for future reference. This project will help you practice your programming skills, including working with files and directories, and building a simple cli tool.\n\nThe most common location for logs on a unix based system is `/var/log`.\n\n## Requi"
+  },
+  {
+    "title": "Markdown Note-taking App",
+    "description": "Build a note-taking app that uses markdown for formatting.",
+    "difficulty": "intermediate",
+    "skills": [
+      "Programming Language",
+      "Text Processing",
+      "Markdown libraries",
+      "File Uploads"
+    ],
+    "roadmapIds": [
+      "backend",
+      "php",
+      "nodejs",
+      "python",
+      "java",
+      "golang",
+      "spring-boot"
+    ],
+    "body": "You are required to build a simple note-taking app that lets users upload markdown files, check the grammar, save the note, and render it in HTML. The goal of this project is to help you learn how to handle file uploads in a RESTful API, parse and render markdown files using libraries, and check the grammar of the notes.\n\n![Markdown Note-taking App](https://assets.roadmap.sh/guest/markdown-note-taking-app-tymi3.png)\n\n## Features\n\nYou have to implement the following features:\n\n- You’ll provide an"
+  },
+  {
+    "title": "Prometheus and Grafana",
+    "description": "Setup monitoring using Prometheus and visualize metrics in Grafana.",
+    "difficulty": "advanced",
+    "skills": [
+      "bash",
+      "devops",
+      "monitoring"
+    ],
+    "roadmapIds": [
+      "devops"
+    ],
+    "body": "The goal of this project is to implement a comprehensive monitoring system for your server infrastructure using Prometheus for metric collection and Grafana for visualization. This setup will provide real-time insights into your server's performance, resource utilization, and overall health.\n\n## Requirements\n\nTo begin this project, you'll need:\n\n- A running server to monitor. You can use an existing server from a previous project or setup a new server on [Digital Ocean](https://m.do.co/c/b29aa88"
+  },
+  {
+    "title": "Movie Reservation System",
+    "description": "Build a system that allows users to reserve movie tickets.",
+    "difficulty": "advanced",
+    "skills": [
+      "Programming Language",
+      "Database",
+      "Scheduling",
+      "Authentication"
+    ],
+    "roadmapIds": [
+      "backend",
+      "php",
+      "nodejs",
+      "python",
+      "java",
+      "golang",
+      "spring-boot"
+    ],
+    "body": "You are required to build backend system for a movie reservation service. The service will allow users to sign up, log in, browse movies, reserve seats for specific showtimes, and manage their reservations. The system will feature user authentication, movie and showtime management, seat reservation functionality, and reporting on reservations.\n\n## Goal\n\nThe goal of this project is to help you understand how to implement complex business logic i.e. seat reservation and scheduling, thinking about "
+  },
+  {
+    "title": "Multi-Container Application",
+    "description": "Use Docker Compose to run a multi-container application",
+    "difficulty": "intermediate",
+    "skills": [
+      "nodejs",
+      "docker",
+      "devops"
+    ],
+    "roadmapIds": [
+      "devops"
+    ],
+    "body": "The goal of this project is to practice using Docker Compose to run a multi-container application in production. You will use Docker Compose to run a Node.js application and a MongoDB database.\n\n## Requirements\n\nCreate a simple unauthenticated Node.js API service for creating a simple todo list. The API should have the following endpoints:\n\n- `GET /todos` — get all todos\n- `POST /todos` — create a new todo\n- `GET /todos/:id` — get a single todo by id\n- `PUT /todos/:id` — update a single todo by "
+  },
+  {
+    "title": "Multi-Service Application",
+    "description": "Setup a multi-service optimized docker implementation",
+    "difficulty": "advanced",
+    "skills": [
+      "docker",
+      "docker-compose"
+    ],
+    "roadmapIds": [
+      "devops"
+    ],
+    "body": "The goal of this project is to help you practice a more advanced docker setup involving multiple services, volumes, networks, custom base images, multi-stage builds, secrets and more. The project will simulate a real-world scenario with multiple interconnected services, each with its own build requirements and optimizations.\n\n## Requirements\n\nCreate a multi-service application using Docker that consists of the following components:\n\n- **Web Application**: A basic react-based frontend application"
+  },
+  {
+    "title": "Nginx Log Analyser",
+    "description": "Write a simple tool to analyze logs from the command line.",
+    "difficulty": "beginner",
+    "skills": [
+      "linux",
+      "bash",
+      "shell scripting"
+    ],
+    "roadmapIds": [
+      "devops"
+    ],
+    "body": "The goal of this project is to help you practice some basic shell scripting skills. You will write a simple tool to analyze logs from the command line.\n\n## Requirements\n\nDownload the sample nginx access log file from [here](https://gist.githubusercontent.com/kamranahmedse/e66c3b9ea89a1a030d3b739eeeef22d0/raw/77fb3ac837a73c4f0206e78a236d885590b7ae35/nginx-access.log). The log file contains the following fields:\n\n- IP address\n- Date and time\n- Request method and path\n- Response status code\n- Respo"
+  },
+  {
+    "title": "Node.js Service Deployment",
+    "description": "Use GitHub Actions to Deploy a Node.js Service to a remote server",
+    "difficulty": "intermediate",
+    "skills": [
+      "nodejs",
+      "docker",
+      "devops"
+    ],
+    "roadmapIds": [
+      "devops"
+    ],
+    "body": "The goal of this project is to practice setting up a CI/CD pipeline for a Node.js service using GitHub Actions. You will practice using GitHub Actions for deployment (including Secrets and environment variables), Terraform to provision a server, Ansible to configure the server, and SSH to deploy the application.\n\n## Requirements\n\nIf you haven't completed the previous projects for [Configuration Management](/projects/configuration-management) and [IaC](/projects/iac-digitalocean), you should do t"
+  },
+  {
+    "title": "Number Guessing Game",
+    "description": "Build a simple number guessing game to test your luck.",
+    "difficulty": "beginner",
+    "skills": [
+      "Programming Language",
+      "CLI",
+      "Logic Building"
+    ],
+    "roadmapIds": [
+      "backend",
+      "php",
+      "nodejs",
+      "python",
+      "java",
+      "golang",
+      "spring-boot",
+      "cpp"
+    ],
+    "body": "You are required to build a simple number guessing game where the computer randomly selects a number and the user has to guess it. The user will be given a limited number of chances to guess the number. If the user guesses the number correctly, the game will end, and the user will win. Otherwise, the game will continue until the user runs out of chances.\n\n## Requirements\n\nIt is a CLI-based game, so you need to use the command line to interact with the game. The game should work as follows:\n\n- Wh"
+  },
+  {
+    "title": "Personal Blog",
+    "description": "Build a personal blog to write and publish articles on various topics.",
+    "difficulty": "beginner",
+    "skills": [
+      "Programming Language",
+      "Basic Authentication",
+      "Markdown",
+      "Filesystem",
+      "Libraries"
+    ],
+    "roadmapIds": [
+      "backend",
+      "php",
+      "nodejs",
+      "python",
+      "java",
+      "golang",
+      "spring-boot"
+    ],
+    "body": "You are required to build a personal blog where you can write and publish articles. The blog will have two sections: a guest section and an admin section.\n\n**Guest Section** — A list of pages that can be accessed by anyone:\n\n- **Home Page:** This page will display the list of articles published on the blog.\n- **Article Page:** This page will display the content of the article along with the date of publication.\n\n**Admin Section** — are the pages that only you can access to publish, edit, or dele"
+  },
+  {
+    "title": "Pomodoro Timer",
+    "description": "Create a pomodoro tracker application for productivity",
+    "difficulty": "intermediate",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Frameworks"
+    ],
+    "roadmapIds": [
+      "frontend"
+    ],
+    "body": "The goal of this project is to learn and practice frontend development skills by building a **Pomodoro Timer**, a productivity tool based on the Pomodoro Technique. The Pomodoro Technique is a time management method that uses a timer to break work into intervals (typically 25 minutes) separated by short breaks.\n\n## Requirements\n\nYou will create a Pomodoro Timer web application using the frontend framework of your choice e.g. React, Vue or Angular. Here is the list of requirements for the applica"
+  },
+  {
+    "title": "Personal Portfolio",
+    "description": "Convert the previous simple HTML website into a personal portfolio.",
+    "difficulty": "beginner",
+    "skills": [
+      "CSS",
+      "Responsive Design",
+      "Box Model",
+      "Typography",
+      "Flexbox"
+    ],
+    "roadmapIds": [
+      "frontend"
+    ],
+    "body": "> The goal of this project is to teach you how to style a website using CSS. You will take the structure from the [previous HTML-only project](/projects/basic-html-website) and apply various CSS techniques to enhance its appearance and responsiveness.\n\nIn this project, you will style the HTML website structure you created previously [in a different project](/projects/basic-html-website). The focus will be on learning how to use CSS to create responsive layouts, apply color and typography, and en"
+  },
+  {
+    "title": "Quiz App",
+    "description": "Build a browser-based quiz application to test any knowledge",
+    "difficulty": "intermediate",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Frameworks"
+    ],
+    "roadmapIds": [
+      "frontend"
+    ],
+    "body": "In this project, we will be making a browser based quiz. The app will present users with a series of multiple-choice questions and after each question, the app will provide immediate feedback on whether the selected answer is correct or incorrect.\n\n## Requirements\n\nAs a developer, feel free to come up with a JSON based quiz the questions as you see fit. \n\n- The user will be initially presented with a \"start\" button and some detail about the quiz\n- When the user presses start they're presented wi"
+  },
+  {
+    "title": "Real-time Leaderboard",
+    "description": "Create a real-time leaderboard system for ranking and scoring.",
+    "difficulty": "advanced",
+    "skills": [
+      "Programming Language",
+      "Database",
+      "Scheduling",
+      "Authentication"
+    ],
+    "roadmapIds": [
+      "backend",
+      "php",
+      "nodejs",
+      "python",
+      "java",
+      "golang",
+      "spring-boot"
+    ],
+    "body": "This project involves creating a backend system for a real-time leaderboard service. The service will allow users to compete in various games or activities, track their scores, and view their rankings on a leaderboard. The system will feature user authentication, score submission, real-time leaderboard updates, and score history tracking. Redis sorted sets will be used to manage and query the leaderboards efficiently.\n\n## Project Requirements\n\nYou are to build an imaginary real-time leaderboard "
+  },
+  {
+    "title": "Reddit Client",
+    "description": "Create a Reddit client with customizable subreddit lanes.",
+    "difficulty": "intermediate",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "API Integration",
+      "DOM Manipulation",
+      "Asynchronous Programming"
+    ],
+    "roadmapIds": [
+      "frontend"
+    ],
+    "body": "You are required to create a browser-based Reddit client that displays multiple subreddits in separate, customizable lanes. You'll work with the Reddit JSON feed to fetch posts from different subreddits and display them in a dynamic, responsive layout.\n\nThe application will allow users to add new subreddit lanes by entering a subreddit name. It will verify the existence of the subreddit, fetch its posts, and display them in a new lane. Each lane will show the subreddit's posts, including titles,"
+  },
+  {
+    "title": "Restricted Textarea",
+    "description": "Create a textarea with live character count and a max character limit.",
+    "difficulty": "beginner",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "DOM Manipulation"
+    ],
+    "roadmapIds": [
+      "frontend"
+    ],
+    "body": "You are required to create a textarea that tracks and displays the number of characters typed by the user, along with a maximum character limit. As the user types, the character count will update dynamically. Once the limit is reached, the textarea will prevent further input and the border will turn red to visually indicate the limit has been hit.\n\n[![Restricted Textarea](https://assets.roadmap.sh/guest/textarea-input-vdclr.png)](https://assets.roadmap.sh/guest/textarea-input-vdclr.png)\n\nThis pr"
+  },
+  {
+    "title": "Scalable E-Commerce Platform",
+    "description": "Build an e-commerce platform using microservices architecture.",
+    "difficulty": "advanced",
+    "skills": [
+      "Microservices",
+      "Database",
+      "Docker",
+      "Authentication"
+    ],
+    "roadmapIds": [
+      "backend",
+      "php",
+      "nodejs",
+      "python",
+      "java",
+      "golang",
+      "spring-boot"
+    ],
+    "body": "Build a scalable e-commerce platform using microservices architecture and Docker. The platform will handle various aspects of an online store, such as product catalog management, user authentication, shopping cart, payment processing, and order management. Each of these features will be implemented as separate microservices, allowing for independent development, deployment, and scaling.\n\n## Core Microservices:\n\nHere are the sample core microservices that you can implement for your e-commerce pla"
+  },
+  {
+    "title": "Server Performance Stats",
+    "description": "Write a script to analyse basic server performance stats.",
+    "difficulty": "beginner",
+    "skills": [
+      "linux",
+      "bash",
+      "shell scripting"
+    ],
+    "roadmapIds": [
+      "devops"
+    ],
+    "body": "Goal of this project is to write a script to analyse server performance stats.\n\n## Requirements\n\nYou are required to write a script `server-stats.sh` that can analyse basic server performance stats. You should be able to run the script on any Linux server and it should give you the following stats:\n\n- Total CPU usage\n- Total memory usage (Free vs Used including percentage)\n- Total disk usage (Free vs Used including percentage)\n- Top 5 processes by CPU usage\n- Top 5 processes by memory usage\n\nStr"
+  },
+  {
+    "title": "Service Discovery",
+    "description": "Setup service discovery with dummy services and Consul",
+    "difficulty": "advanced",
+    "skills": [
+      "devops",
+      "consul",
+      "api-gateway",
+      "monitoring"
+    ],
+    "roadmapIds": [
+      "devops"
+    ],
+    "body": "The goal of this project is to help you understand how service discovery works and how to setup Consul to manage your services. The learning objectives are:\n\n- Understand how services register with Consul\n- Learn how to query Consul for service information\n- Implement a basic service discovery mechanism\n- Understand service-to-service communication in a microservices architecture\n\n## Requirements\n\nThe project has multiple parts:\n\n### Dummy Services\n\nYou are required to create 3 dummy services, e"
+  },
+  {
+    "title": "Simple Monitoring",
+    "description": "Set up a basic monitoring dashboard using Netdata.",
+    "difficulty": "beginner",
+    "skills": [
+      "monitoring",
+      "netdata",
+      "linux",
+      "devops"
+    ],
+    "roadmapIds": [
+      "devops"
+    ],
+    "body": "The goal of this project is to learn the basics of monitoring. It is to help you understand how to monitor the health of a system and how to set up a basic monitoring dashboard.\n\n## Requirements\n\nIn this project, you will set up a basic monitoring dashboard using [Netdata](https://github.com/netdata/netdata). Netdata is a powerful, real-time performance and health monitoring tool for systems and applications.\n\n- Install Netdata on a Linux system.\n- Configure Netdata to monitor basic system metri"
+  },
+  {
+    "title": "Tabs",
+    "description": "Create a simple tabs component using HTML, CSS, and JavaScript.",
+    "difficulty": "beginner",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "DOM Manipulation"
+    ],
+    "roadmapIds": [
+      "frontend"
+    ],
+    "body": "This project is designed to introduce you to basic DOM manipulation and event handling in JavaScript.\n\nYou are required to create a simple tabs functionality using HTML, CSS, and basic JavaScript. The page will have four tabs, with the first tab being active by default. When the user clicks on another tab, the content of the current tab will be hidden, and the content of the selected tab will be displayed.\n\n[![Tabs Component Mockup](https://assets.roadmap.sh/guest/simple-tabs-8e6gy.png)](https:/"
+  },
+  {
+    "title": "Single-Page CV",
+    "description": "Create a single-page HTML CV to showcase your career history",
+    "difficulty": "beginner",
+    "skills": [
+      "HTML",
+      "Semantic HTML",
+      "Layout",
+      "SEO"
+    ],
+    "roadmapIds": [
+      "frontend"
+    ],
+    "body": "> The goal of this project is to teach you how to create a structured, single-page CV using only HTML. You will focus on laying out your education, skills, and career history in a clean, semantic manner. Styling will be addressed in a later project.\n\nIn this project, you are required to create a single-page CV (Curriculum Vitae) using only HTML. Your webpage should look like the following image:\n\n![Single-Page HTML CV](https://assets.roadmap.sh/guest/resume-template-zyl70.png)\n\nKey requirements "
+  },
+  {
+    "title": "SSH Remote Server Setup",
+    "description": "Setup a basic remote linux server and configure it to allow SSH.",
+    "difficulty": "beginner",
+    "skills": [
+      "devops",
+      "linux"
+    ],
+    "roadmapIds": [
+      "devops"
+    ],
+    "body": "The goal of this project is to learn and practice the basics of Linux. You are required to setup a remote linux server and configure it to allow SSH connections.\n\n## Requirements\n\nYou are required to setup a remote linux server and configure it to allow SSH connections.\n\n- Register and setup a remote linux server on any provider e.g. a simple droplet on [DigitalOcean](https://m.do.co/c/b29aa8845df8) which gives you $200 in free credits with the link. Alternatively, use AWS or any other provider."
+  },
+  {
+    "title": "Static Site Server",
+    "description": "Setup a basic linux server and configure it to serve a static site.",
+    "difficulty": "beginner",
+    "skills": [
+      "nginx",
+      "SSH",
+      "linux",
+      "devops",
+      "rsync"
+    ],
+    "roadmapIds": [
+      "devops"
+    ],
+    "body": "The goal of this project is to help you understand the basics of setting up a web server using a basic static site served using Nginx. You will also learn how to use `rsync` to deploy your changes to the server.\n\n## Requirements\n\nHere are the requirements for this project:\n\n- Register and setup a remote linux server on any provider e.g. a simple droplet on [DigitalOcean](https://m.do.co/c/b29aa8845df8) which gives you $200 in free credits with the link. Alternatively, use AWS or any other provid"
+  },
+  {
+    "title": "24hr Story Feature",
+    "description": "Create a client-side instagram stories feature clone.",
+    "difficulty": "advanced",
+    "skills": [
+      "JavaScript",
+      "Storage",
+      "Timeouts"
+    ],
+    "roadmapIds": [
+      "frontend"
+    ],
+    "body": "You are required to build a \"Story\" feature similar to those found in popular social media platforms like Instagram and WhatsApp. The goal is to allow a user to post short, ephemeral content that disappears after 24 hours. As this is a Frontend project this is going to be client-side only.\n\n## Requirements\n\nThere will be a list of stories at the top and a plus button. Clicking the plus button will allow user to upload an image which will be converted to base64 and stored in local storage. The im"
+  },
+  {
+    "title": "Task Tracker",
+    "description": "Create a task tracker with a to-do list using JavaScript.",
+    "difficulty": "intermediate",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "DOM Manipulation"
+    ],
+    "roadmapIds": [
+      "frontend"
+    ],
+    "body": "You are required to create a task tracker that lets users add new tasks, mark them as complete, or delete them. Completed tasks will be moved to the end of the list and will have strikethrough, and users can unmark tasks to return them to the pending list.\n\nHere is the mockup of the task tracker:\n\n[![Task Tracker](https://assets.roadmap.sh/guest/task-tracker-2diba.png)](https://assets.roadmap.sh/guest/task-tracker-2diba.png)\n\n## Hint\n\nStore your tasks in an array of objects, where each object re"
+  },
+  {
+    "title": "Task Tracker",
+    "description": "Build a CLI app to track your tasks and manage your to-do list.",
+    "difficulty": "beginner",
+    "skills": [
+      "Programming Language",
+      "CLI",
+      "Filesystem"
+    ],
+    "roadmapIds": [
+      "backend",
+      "php",
+      "nodejs",
+      "python",
+      "java",
+      "golang",
+      "spring-boot",
+      "cpp"
+    ],
+    "body": "Task tracker is a project used to track and manage your tasks. In this task, you will build a simple command line interface (CLI) to track what you need to do, what you have done, and what you are currently working on. This project will help you practice your programming skills, including working with the filesystem, handling user inputs, and building a simple CLI application.\n\n## Requirements\n\nThe application should run from the command line, accept user actions and inputs as arguments, and sto"
+  },
+  {
+    "title": "Temperature Converter",
+    "description": "Build a temperature converter that converts between different units.",
+    "difficulty": "intermediate",
+    "skills": [
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "DOM Manipulation"
+    ],
+    "roadmapIds": [
+      "frontend"
+    ],
+    "body": "This project is designed to help you practice DOM manipulation, form handling, and basic calculations in JavaScript.\n\nYou will create a temperature converter that allows users to enter a temperature value, select the unit they want to convert from, and select the unit they want to convert to. The \"Convert\" button should only be enabled when all three fields are filled in. Once the user clicks \"Convert,\" the tool will display the converted temperature below the form.\n\nHere is a mockup of what the"
+  },
+  {
+    "title": "Testimonial Cards",
+    "description": "Create testimonial cards for a website using HTML and CSS.",
+    "difficulty": "beginner",
+    "skills": [
+      "HTML",
+      "CSS",
+      "Layouts",
+      "Flexbox",
+      "Positioning"
+    ],
+    "roadmapIds": [
+      "frontend"
+    ],
+    "body": "In this project, you are required to create a bunch of testimonial cards. Testimonials are quotes or statements from satisfied customers or users, often used on websites to build credibility and trust.\n\nThe goal of this project is to teach you about positioning and layout in CSS. Below is a rough mockup showing some testimonial cards. Each card is designed to help you understand different layout and positioning techniques.\n\n[![Testimonials Component](https://assets.roadmap.sh/guest/testimonials-"
+  },
+  {
+    "title": "TMDB CLI Tool",
+    "description": "Use TMDB API to fetch movie information and display it in the terminal.",
+    "difficulty": "beginner",
+    "skills": [
+      "Programming Language",
+      "CLI",
+      "API Consumption"
+    ],
+    "roadmapIds": [
+      "backend",
+      "php",
+      "nodejs",
+      "python",
+      "java",
+      "golang",
+      "spring-boot",
+      "cpp"
+    ],
+    "body": "In this project, you will build a simple command line interface (CLI) to fetch data from The Movie Database (TMDB) and display it in the terminal. This project will help you practice your programming skills, including working with APIs, handling JSON data, and building a simple CLI application.\n\n## Requirements\n\nThe application should run from the command line, and be able to pull and show the popular, top-rated, upcoming and now playing movies from the TMDB API. The user should be able to speci"
+  },
+  {
+    "title": "Todo List API",
+    "description": "Build a RESTful API to allow users to manage their to-do list.",
+    "difficulty": "beginner",
+    "skills": [
+      "RESTful API",
+      "Database",
+      "CRUD Operations",
+      "Data Modeling",
+      "Authentication"
+    ],
+    "roadmapIds": [
+      "backend",
+      "php",
+      "nodejs",
+      "python",
+      "java",
+      "golang",
+      "spring-boot"
+    ],
+    "body": "In this project you are required to develop a RESTful API to allow users to manage their to-do list. The previous backend projects have only focused on the CRUD operations, but this project will require you to implement user authentication as well.\n\n![Todo List API](https://assets.roadmap.sh/guest/todo-list-api-bsrdd.png)\n\n## Goals\n\nThe skills you will learn from this project include:\n\n- User authentication\n- Schema design and Databases\n- RESTful API design\n- CRUD operations\n- Error handling\n- S"
+  },
+  {
+    "title": "Tooltip UI",
+    "description": "Create a tooltip for navigation items using only HTML and CSS.",
+    "difficulty": "beginner",
+    "skills": [
+      "HTML",
+      "CSS",
+      "Positioning",
+      "Hover Effects"
+    ],
+    "roadmapIds": [
+      "frontend"
+    ],
+    "body": "In this project, you are required to create a tooltip that appears above navigation items when hovered, using only HTML and CSS. A tooltip is a small pop-up box that provides additional information about a navigation item when a user hovers over it. This project will focus on mastering CSS positioning, hover effects, and creating visually appealing tooltips without relying on JavaScript.\n\nThe goal of this project is to help you understand how to use CSS for dynamic UI effects. You will learn how"
+  },
+  {
+    "title": "Unit Converter",
+    "description": "Unit converter to convert between different units of measurement.",
+    "difficulty": "beginner",
+    "skills": [
+      "Programming Language",
+      "HTML",
+      "Server",
+      "Logic Building"
+    ],
+    "roadmapIds": [
+      "backend",
+      "php",
+      "nodejs",
+      "python",
+      "java",
+      "golang",
+      "spring-boot"
+    ],
+    "body": "You are required to build a simple web app that can convert between different units of measurement. It can convert units of length, weight, volume, area, temperature, and more. The user can input a value and select the units to convert from and to. The application will then display the converted value.\n\n## Requirements\n\nBuild a simple web page that will have different sections for different units of measurement. The user can input a value to convert, select the units to convert from and to, and "
+  },
+  {
+    "title": "URL Shortening Service",
+    "description": "Build a URL Shortener API that helps shorten long URLs.",
+    "difficulty": "intermediate",
+    "skills": [
+      "Programming Language",
+      "Database Indexing",
+      "HTTP Redirects"
+    ],
+    "roadmapIds": [
+      "backend",
+      "php",
+      "nodejs",
+      "python",
+      "java",
+      "golang",
+      "spring-boot"
+    ],
+    "body": "You are required to create a simple RESTful API that allows users to shorten long URLs. The API should provide endpoints to create, retrieve, update, and delete short URLs. It should also provide statistics on the number of times a short URL has been accessed.\n\n![URL Shortening Service](https://assets.roadmap.sh/guest/url-shortener-architecture-u72mu.png)\n\n## Requirements\n\nYou should create a RESTful API for a URL shortening service. The API should allow users to perform the following operations"
+  },
+  {
+    "title": "Weather API",
+    "description": "Build a weather API that fetches and returns weather data.",
+    "difficulty": "beginner",
+    "skills": [
+      "Programming Language",
+      "3rd Party APIs",
+      "Caching",
+      "Environment Variables"
+    ],
+    "roadmapIds": [
+      "backend",
+      "php",
+      "nodejs",
+      "python",
+      "java",
+      "golang",
+      "spring-boot"
+    ],
+    "body": "In this project, instead of relying on our own weather data, we will build a weather API that fetches and returns weather data from a 3rd party API. This project will help you understand how to work with 3rd party APIs, caching, and environment variables.\n\n![Weather API](https://assets.roadmap.sh/guest/weather-api-f8i1q.png)\n\nAs for the actual weather API to use, you can use your favorite one, as a suggestion, here is a link to [Visual Crossing’s API](https://www.visualcrossing.com/weather-api),"
+  },
+  {
+    "title": "Weather Web App",
+    "description": "Build a weather app that fetches and displays weather for a given location.",
+    "difficulty": "intermediate",
+    "skills": [
+      "Programming Language",
+      "3rd Party APIs",
+      "JavaScript",
+      "HMTL",
+      "CSS"
+    ],
+    "roadmapIds": [
+      "frontend"
+    ],
+    "body": "In this project you are required to build a weather app that displays the current weather details based on the location entered by the user. We will be leveraging a common weather API to achieve this.\n\nYou can use the [Visual Crossing Weather API](https://www.visualcrossing.com/weather-api) to fetch the weather data.\n\n## Requirements\n\n- The User should be able to enter a location into an input field\n- The User will be presented with temperature, wind speed, likelihood of rain, and general weathe"
+  }
+]

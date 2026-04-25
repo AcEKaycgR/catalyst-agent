@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Tokens ─────────────────────────────────────────── */
+:root {
+  --bg: #F5F0E8;
+  --bg-card: #FFFFFF;
+  --bg-muted: #EDE8DF;
+  --text: #1A1814;
+  --text-muted: #6B6355;
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --border: #D4C9B8;
+  --border-strong: #A89B88;
+  --success: #166534;
+  --success-bg: #F0FDF4;
+  --warning: #92400E;
+  --warning-bg: #FFFBEB;
+  --danger: #991B1B;
+  --danger-bg: #FEF2F2;
+}
+
+.dark {
+  --bg: #1A1814;
+  --bg-card: #252219;
+  --bg-muted: #2D2A24;
+  --text: #F5F0E8;
+  --text-muted: #A89B88;
+  --accent: #60A5FA;
+  --accent-hover: #93C5FD;
+  --border: #3D3830;
+  --border-strong: #5C5449;
+  --success: #86EFAC;
+  --success-bg: #052E16;
+  --warning: #FDE68A;
+  --warning-bg: #451A03;
+  --danger: #FCA5A5;
+  --danger-bg: #450A0A;
+}
+
+/* ── Base ───────────────────────────────────────────────── */
+* {
+  border-radius: 0 !important;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: Inter, system-ui, sans-serif;
+  transition: background-color 0.2s, color 0.2s;
+  position: relative;
+}
+
+/* Paper grain texture — subtle noise, low z-index so it never obscures content */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 1;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Utility Classes ───────────────────────────────────── */
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+}
+
+.card-muted {
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: #FFFFFF;
+  font-weight: 700;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.1s;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+  font-weight: 500;
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.input-field {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.75rem 1rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.15s;
+  font-family: inherit;
+  resize: none;
+}
+
+.input-field::placeholder {
+  color: var(--text-muted);
+}
+
+.input-field:focus {
+  border-color: var(--accent);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--border);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background-color: var(--bg-muted);
+  color: var(--text-muted);
+}
+
+.tag-accent {
+  background-color: var(--accent);
+  color: #FFFFFF;
+  border-color: transparent;
+}
+
+.section-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+/* ── React Flow overrides ─────────────────────────────── */
+.react-flow__background {
+  background-color: var(--bg) !important;
+}
+
+.react-flow__controls {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+}
+
+.react-flow__controls-button {
+  background-color: var(--bg-card) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+  fill: var(--text) !important;
+}
+
+.react-flow__minimap {
+  background-color: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+}
