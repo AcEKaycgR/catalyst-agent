@@ -6,6 +6,7 @@ import {
   ExternalLink, Calendar, BookOpen, Map, Briefcase,
   Download, ChevronRight, Loader2, TrendingUp, Target, Sparkles,
   MessageSquare, BarChart2, Mic, CheckSquare, Square, Clock,
+  GitBranch, User2, ArrowRight,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, Radar } from "recharts";
@@ -21,6 +22,12 @@ const RoadmapViewer = dynamic(() => import("@/components/RoadmapViewer"), {
   ),
 });
 
+interface ConceptMastery {
+  concept: string;
+  mastery: "known" | "partial" | "gap" | "not_assessed";
+  evidence: string;
+}
+
 interface Evaluation {
   skill: string;
   score: number;
@@ -30,6 +37,7 @@ interface Evaluation {
   reasoning: string;
   specific_knowledge_gaps?: string[];
   recommended_subtopics?: string[];
+  concept_mastery?: ConceptMastery[];
 }
 
 interface PlanItem {
@@ -37,10 +45,12 @@ interface PlanItem {
   priority: "Critical" | "High" | "Medium";
   roadmap_id: string;
   topics: string[];
+  concept_sequence?: { concept: string; action: string; why: string }[];
   resources: { title: string; url: string; type?: string }[];
   projects: { title: string; description: string; skills_practiced?: string[] }[];
   time_estimate: string;
   adjacent_to: string;
+  prerequisites?: string[];
   why_this_matters?: string;
   quick_wins?: string[];
 }
@@ -50,6 +60,7 @@ interface AssessmentResults {
   overall_readiness: number;
   overall_summary: string;
   calibration_note?: string;
+  mentor_debrief?: string;
   learning_plan: PlanItem[];
 }
 
@@ -240,6 +251,103 @@ export default function Dashboard() {
                 </div>
               </div>
             )}
+          </section>
+        )}
+
+        {/* Mentor Debrief */}
+        {results.mentor_debrief && (
+          <section className="reveal-section border border-[var(--border)] bg-[var(--bg-card)] p-6">
+            <p className="section-label flex items-center gap-2 mb-4">
+              <User2 size={11} style={{ color: "var(--accent)" }} /> Senior Engineer&apos;s Debrief
+            </p>
+            <div className="flex gap-4">
+              <div className="w-9 h-9 border-2 border-[var(--accent)] flex items-center justify-center shrink-0 text-[var(--accent)] font-black text-sm">
+                SE
+              </div>
+              <div className="flex-1">
+                <p className="text-sm font-semibold text-[var(--text)] mb-1">Post-Interview Feedback</p>
+                <p className="text-xs text-[var(--text-muted)] mb-0.5">From your assessment panel — written directly to you</p>
+                <div className="mt-3 p-4 border-l-4 bg-[var(--bg-muted)]" style={{ borderLeftColor: "var(--accent)" }}>
+                  <p className="text-sm text-[var(--text)] leading-relaxed italic">&ldquo;{results.mentor_debrief}&rdquo;</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* Concept Mastery Heatmap */}
+        {results.evaluations.some(e => e.concept_mastery && e.concept_mastery.length > 0) && (
+          <section className="reveal-section">
+            <p className="section-label flex items-center gap-2">
+              <GitBranch size={11} /> Concept-Level Mastery Map
+            </p>
+            <p className="text-xs text-[var(--text-muted)] mb-4">
+              Exactly which sub-concepts within each skill are strong, partial, or missing — based on your interview answers.
+            </p>
+            <div className="space-y-4">
+              {results.evaluations
+                .filter(e => e.concept_mastery && e.concept_mastery.length > 0)
+                .map((e, ei) => (
+                  <div key={ei} className="card">
+                    <div className="flex items-center justify-between mb-3">
+                      <p className="font-bold text-[var(--text)] text-sm">{e.skill}</p>
+                      <div className="flex items-center gap-3 text-[10px] text-[var(--text-muted)]">
+                        <span className="flex items-center gap-1">
+                          <span className="w-2.5 h-2.5 inline-block" style={{ background: "var(--success)" }} /> Known
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <span className="w-2.5 h-2.5 inline-block" style={{ background: "var(--warning)" }} /> Partial
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <span className="w-2.5 h-2.5 inline-block" style={{ background: "var(--danger)" }} /> Gap
+                        </span>
+                        <span className="flex items-center gap-1">
+                          <span className="w-2.5 h-2.5 inline-block border border-[var(--border)] bg-[var(--bg-muted)]" /> Not assessed
+                        </span>
+                      </div>
+                    </div>
+                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                      {e.concept_mastery!.map((cm, ci) => {
+                        const colors: Record<string, { bg: string; border: string; text: string }> = {
+                          known:        { bg: "var(--success-bg)", border: "var(--success)", text: "var(--success)" },
+                          partial:      { bg: "var(--warning-bg)", border: "var(--warning)", text: "var(--warning)" },
+                          gap:          { bg: "var(--danger-bg)",  border: "var(--danger)",  text: "var(--danger)" },
+                          not_assessed: { bg: "var(--bg-muted)",   border: "var(--border)",  text: "var(--text-muted)" },
+                        };
+                        const c = colors[cm.mastery] || colors.not_assessed;
+                        const icon = { known: "✓", partial: "~", gap: "✗", not_assessed: "—" }[cm.mastery];
+                        return (
+                          <div
+                            key={ci}
+                            className="p-3 border"
+                            style={{ borderColor: c.border, background: c.bg }}
+                            title={cm.evidence}
+                          >
+                            <div className="flex items-start gap-2">
+                              <span className="text-xs font-black shrink-0 mt-0.5" style={{ color: c.text }}>{icon}</span>
+                              <div>
+                                <p className="text-xs font-semibold text-[var(--text)] leading-tight">{cm.concept}</p>
+                                <p className="text-[10px] text-[var(--text-muted)] mt-0.5 leading-relaxed">{cm.evidence}</p>
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                    <div className="mt-3 flex gap-2">
+                      {[
+                        { label: "known", count: e.concept_mastery!.filter(c => c.mastery === "known").length },
+                        { label: "partial", count: e.concept_mastery!.filter(c => c.mastery === "partial").length },
+                        { label: "gap", count: e.concept_mastery!.filter(c => c.mastery === "gap").length },
+                      ].map(({ label, count }) => count > 0 && (
+                        <span key={label} className="text-[10px] text-[var(--text-muted)]">
+                          {count} {label}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+            </div>
           </section>
         )}
 
@@ -490,6 +598,23 @@ export default function Dashboard() {
                     </div>
                   </div>
                 </div>
+                {/* Prerequisites */}
+                {item.prerequisites && item.prerequisites.length > 0 && (
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">Prerequisites:</span>
+                    {item.prerequisites.map((p, pi) => (
+                      <React.Fragment key={pi}>
+                        <span className="tag" style={{ borderColor: "var(--border)", color: "var(--text-muted)" }}>{p}</span>
+                        {pi < item.prerequisites!.length - 1 && (
+                          <ArrowRight size={10} className="text-[var(--text-muted)]" />
+                        )}
+                      </React.Fragment>
+                    ))}
+                    <ArrowRight size={10} className="text-[var(--accent)]" />
+                    <span className="tag" style={{ borderColor: "var(--accent)", color: "var(--accent)" }}>{item.skill}</span>
+                  </div>
+                )}
+
                 {item.why_this_matters && (
                   <div className="p-2.5 border-l-2 bg-[var(--bg-muted)]" style={{ borderLeftColor: "var(--accent)" }}>
                     <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--accent)] mb-0.5">Why this matters</p>
@@ -532,6 +657,31 @@ export default function Dashboard() {
                         </li>
                       ))}
                     </ul>
+                  </div>
+                )}
+
+                {/* Concept Sequence — ordered learning path */}
+                {item.concept_sequence && item.concept_sequence.length > 0 && (
+                  <div>
+                    <p className="section-label flex items-center gap-1.5">
+                      <GitBranch size={9} /> Concept Learning Sequence
+                    </p>
+                    <div className="space-y-2">
+                      {item.concept_sequence.map((cs, j) => (
+                        <div key={j} className="border border-[var(--border)] p-3 flex items-start gap-3">
+                          <div className="w-5 h-5 border border-[var(--accent)] flex items-center justify-center text-[10px] font-black text-[var(--accent)] shrink-0 mt-0.5">
+                            {j + 1}
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <p className="text-xs font-bold text-[var(--text)]">{cs.concept}</p>
+                            <p className="text-xs text-[var(--text-muted)] mt-0.5">{cs.action}</p>
+                            <p className="text-[10px] mt-1 italic" style={{ color: "var(--warning)" }}>
+                              Why now: {cs.why}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 )}
 
