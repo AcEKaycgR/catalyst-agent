@@ -1,11 +1,13 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
+import React, { useEffect, useState, useRef } from "react";
 import dynamic from "next/dynamic";
 import {
   ExternalLink, Calendar, BookOpen, Map, Briefcase,
   Download, ChevronRight, Loader2, TrendingUp, Target, Sparkles,
+  MessageSquare, BarChart2, Mic, CheckSquare, Square, Clock,
 } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, Radar } from "recharts";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -26,6 +28,8 @@ interface Evaluation {
   strengths: string[];
   gaps: string[];
   reasoning: string;
+  specific_knowledge_gaps?: string[];
+  recommended_subtopics?: string[];
 }
 
 interface PlanItem {
@@ -33,16 +37,19 @@ interface PlanItem {
   priority: "Critical" | "High" | "Medium";
   roadmap_id: string;
   topics: string[];
-  resources: { title: string; url: string }[];
-  projects: { title: string; description: string }[];
+  resources: { title: string; url: string; type?: string }[];
+  projects: { title: string; description: string; skills_practiced?: string[] }[];
   time_estimate: string;
   adjacent_to: string;
+  why_this_matters?: string;
+  quick_wins?: string[];
 }
 
 interface AssessmentResults {
   evaluations: Evaluation[];
   overall_readiness: number;
   overall_summary: string;
+  calibration_note?: string;
   learning_plan: PlanItem[];
 }
 
@@ -68,10 +75,10 @@ interface RemotiveJob {
 
 gsap.registerPlugin(ScrollTrigger);
 
-const PRIORITY_COLOR: Record<string, string> = {
-  Critical: "text-red-400 border-red-800 bg-red-950/40",
-  High: "text-amber-400 border-amber-800 bg-amber-950/40",
-  Medium: "text-blue-400 border-blue-800 bg-blue-950/40",
+const PRIORITY_STYLE: Record<string, React.CSSProperties> = {
+  Critical: { color: "var(--danger)", borderColor: "var(--danger)", background: "var(--danger-bg)" },
+  High: { color: "var(--warning)", borderColor: "var(--warning)", background: "var(--warning-bg)" },
+  Medium: { color: "var(--accent)", borderColor: "var(--accent)", background: "transparent" },
 };
 
 export default function Dashboard() {
@@ -80,6 +87,8 @@ export default function Dashboard() {
   const [jobs, setJobs] = useState<RemotiveJob[]>([]);
   const [jobsLoading, setJobsLoading] = useState(false);
   const [activeRoadmap, setActiveRoadmap] = useState<string | null>(null);
+  const [completedTopics, setCompletedTopics] = useState<Set<string>>(new Set());
+  const router = useRouter();
 
   const headerRef = useRef<HTMLDivElement>(null);
   const exportRef = useRef<HTMLDivElement>(null);
@@ -97,6 +106,10 @@ export default function Dashboard() {
     if (parsedData.recommended_roadmaps?.[0]) {
       setActiveRoadmap(parsedData.recommended_roadmaps[0]);
     }
+
+    // Load progress tracker
+    const saved = localStorage.getItem("completed_topics");
+    if (saved) setCompletedTopics(new Set(JSON.parse(saved)));
 
     const topSkills = parsedData.candidate_skills?.slice(0, 3).join(",");
     if (topSkills) {
@@ -125,6 +138,15 @@ export default function Dashboard() {
     });
     return () => ScrollTrigger.getAll().forEach((t) => t.kill());
   }, [results]);
+
+  const toggleTopic = (key: string) => {
+    setCompletedTopics(prev => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key); else next.add(key);
+      localStorage.setItem("completed_topics", JSON.stringify(Array.from(next)));
+      return next;
+    });
+  };
 
   const handleExportPDF = async () => {
     if (!exportRef.current) return;
@@ -166,17 +188,26 @@ export default function Dashboard() {
             </div>
             <h1 className="text-xl font-black text-[var(--text)]">Career Insight Dashboard</h1>
           </div>
-          <div className="flex items-center gap-3">
-            <div className="border border-[var(--border)] bg-[var(--bg-muted)] px-4 py-2 text-center">
-              <p className="section-label mb-0">ATS Score</p>
-              <p className="text-2xl font-black text-[var(--text)]">{atsScore}%</p>
+          <div className="flex items-center gap-2 flex-wrap justify-end">
+            <button onClick={() => router.push("/ats")} className="btn-ghost flex items-center gap-1.5 py-2 px-3 text-xs">
+              <BarChart2 size={12} /> ATS Detail
+            </button>
+            <button onClick={() => router.push("/interview")} className="btn-ghost flex items-center gap-1.5 py-2 px-3 text-xs">
+              <Mic size={12} /> Interview Prep
+            </button>
+            <button onClick={() => router.push("/chat")} className="btn-ghost flex items-center gap-1.5 py-2 px-3 text-xs">
+              <MessageSquare size={12} /> Ask AI
+            </button>
+            <div className="border border-[var(--border)] bg-[var(--bg-muted)] px-3 py-2 text-center">
+              <p className="section-label mb-0">ATS</p>
+              <p className="text-xl font-black text-[var(--text)]">{atsScore}%</p>
             </div>
-            <div className="border-2 border-[var(--accent)] bg-[var(--bg-muted)] px-4 py-2 text-center">
-              <p className="section-label mb-0" style={{ color: "var(--accent)" }}>AI Readiness</p>
-              <p className="text-2xl font-black" style={{ color: "var(--accent)" }}>{aiReadiness}%</p>
+            <div className="border-2 border-[var(--accent)] bg-[var(--bg-muted)] px-3 py-2 text-center">
+              <p className="section-label mb-0" style={{ color: "var(--accent)" }}>AI Ready</p>
+              <p className="text-xl font-black" style={{ color: "var(--accent)" }}>{aiReadiness}%</p>
             </div>
-            <button onClick={handleExportPDF} className="btn-ghost flex items-center gap-2 py-2">
-              <Download size={14} /> Export PDF
+            <button onClick={handleExportPDF} className="btn-ghost flex items-center gap-1.5 py-2 px-3 text-xs">
+              <Download size={12} /> PDF
             </button>
           </div>
         </div>
@@ -184,13 +215,102 @@ export default function Dashboard() {
 
       <div ref={exportRef} className="max-w-7xl mx-auto p-6 space-y-10">
 
-        {/* Summary */}
+        {/* Summary + Calibration */}
         {results.overall_summary && (
-          <section className="reveal-section border border-[var(--accent)] bg-[var(--bg-card)] p-6">
-            <p className="section-label">AI Assessment Summary</p>
-            <p className="text-[var(--text)] leading-relaxed">{results.overall_summary}</p>
+          <section className="reveal-section grid md:grid-cols-3 gap-4">
+            <div className="md:col-span-2 border border-[var(--accent)] bg-[var(--bg-card)] p-6">
+              <p className="section-label flex items-center gap-1.5 mb-2">
+                <Sparkles size={10} style={{ color: "var(--accent)" }} /> AI Assessment Summary
+              </p>
+              <p className="text-[var(--text)] leading-relaxed text-sm">{results.overall_summary}</p>
+            </div>
+            {results.calibration_note && (
+              <div className="card border-l-4" style={{ borderLeftColor: "var(--warning)" }}>
+                <p className="section-label mb-2">Self-Calibration</p>
+                <p className="text-xs text-[var(--text)] leading-relaxed">{results.calibration_note}</p>
+                <div className="mt-3 space-y-1">
+                  {results.evaluations.slice(0, 3).map((e, i) => (
+                    <div key={i} className="flex items-center justify-between text-[10px]">
+                      <span className="text-[var(--text-muted)]">{e.skill}</span>
+                      <span className="font-bold" style={{ color: e.score >= 7 ? "var(--success)" : e.score >= 4 ? "var(--warning)" : "var(--danger)" }}>
+                        {e.score}/10 · {e.proficiency_level}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
           </section>
         )}
+
+        {/* Study Timeline */}
+        {results.learning_plan.length > 0 && (() => {
+          let weekCursor = 0;
+          const items = results.learning_plan.map(item => {
+            const match = item.time_estimate.match(/(\d+)/);
+            const weeks = match ? parseInt(match[1]) : 2;
+            const start = weekCursor;
+            weekCursor += weeks;
+            return { ...item, startWeek: start, weeks };
+          });
+          const totalWeeks = weekCursor;
+          const today = new Date();
+          return (
+            <section className="reveal-section card">
+              <div className="flex items-center justify-between mb-4">
+                <p className="section-label flex items-center gap-2 mb-0">
+                  <Clock size={11} /> Weekly Study Plan — {totalWeeks} weeks to job-ready
+                </p>
+                <span className="text-xs text-[var(--text-muted)]">Starting {today.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}</span>
+              </div>
+              <div className="space-y-3">
+                {items.map((item, i) => {
+                  const startDate = new Date(today); startDate.setDate(today.getDate() + item.startWeek * 7);
+                  const endDate = new Date(today); endDate.setDate(today.getDate() + (item.startWeek + item.weeks) * 7);
+                  const pct = (item.weeks / totalWeeks) * 100;
+                  const offset = (item.startWeek / totalWeeks) * 100;
+                  return (
+                    <div key={i} className="flex items-center gap-4">
+                      <div className="w-32 shrink-0">
+                        <p className="text-xs font-bold text-[var(--text)] truncate">{item.skill}</p>
+                        <p className="text-[10px] text-[var(--text-muted)]">
+                          {startDate.toLocaleDateString("en-GB", { day: "numeric", month: "short" })} –{" "}
+                          {endDate.toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
+                        </p>
+                      </div>
+                      <div className="flex-1 h-6 bg-[var(--bg-muted)] border border-[var(--border)] relative overflow-hidden">
+                        <div
+                          className="absolute top-0 h-full flex items-center px-2"
+                          style={{
+                            left: `${offset}%`,
+                            width: `${pct}%`,
+                            background: item.priority === "Critical" ? "var(--danger)" :
+                                        item.priority === "High" ? "var(--warning)" : "var(--accent)",
+                            opacity: 0.85,
+                          }}
+                        >
+                          <span className="text-white text-[9px] font-bold truncate">{item.time_estimate}</span>
+                        </div>
+                      </div>
+                      <span className="tag border shrink-0" style={PRIORITY_STYLE[item.priority] || {}}>{item.priority}</span>
+                    </div>
+                  );
+                })}
+              </div>
+              <div className="mt-4 pt-4 border-t border-[var(--border)] flex items-center justify-between text-xs text-[var(--text-muted)]">
+                <span>📅 Job-ready target: <strong className="text-[var(--text)]">{new Date(today.getTime() + totalWeeks * 7 * 86400000).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}</strong></span>
+                <a
+                  href={`https://calendar.google.com/calendar/render?action=TEMPLATE&text=Catalyst+Study+Plan&dates=${today.toISOString().replace(/[-:]/g,"").split(".")[0]}Z/${new Date(today.getTime()+totalWeeks*7*86400000).toISOString().replace(/[-:]/g,"").split(".")[0]}Z&details=Learning+plan+from+Catalyst+AI+Assessment`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-1 hover:text-[var(--accent)] transition-colors"
+                >
+                  <ExternalLink size={10} /> Add to Google Calendar
+                </a>
+              </div>
+            </section>
+          );
+        })()}
 
         {/* Charts */}
         <section className="reveal-section grid lg:grid-cols-3 gap-6">
@@ -243,17 +363,41 @@ export default function Dashboard() {
           </p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {results.evaluations.filter((e) => e.score < 7).map((e, i) => (
-              <div key={i} className="card-muted border-l-4" style={{ borderLeftColor: e.score < 4 ? "var(--danger)" : "var(--warning)" }}>
-                <div className="flex items-start justify-between mb-2">
-                  <p className="font-bold text-[var(--text)]">{e.skill}</p>
-                  <span className="tag">{e.proficiency_level}</span>
+              <div key={i} className="card-muted border-l-4 space-y-3" style={{ borderLeftColor: e.score < 4 ? "var(--danger)" : "var(--warning)" }}>
+                <div className="flex items-start justify-between">
+                  <div>
+                    <p className="font-bold text-[var(--text)]">{e.skill}</p>
+                    <div className="flex items-center gap-2 mt-0.5">
+                      <span className="tag">{e.proficiency_level}</span>
+                      <span className="text-xs font-black" style={{ color: e.score < 4 ? "var(--danger)" : e.score < 7 ? "var(--warning)" : "var(--success)" }}>
+                        {e.score}/10
+                      </span>
+                    </div>
+                  </div>
                 </div>
-                <p className="text-xs text-[var(--text-muted)] mb-3 leading-relaxed">{e.reasoning}</p>
-                {e.gaps.length > 0 && (
-                  <div className="flex flex-wrap gap-1">
-                    {e.gaps.map((g, j) => (
-                      <span key={j} className="tag">{g}</span>
-                    ))}
+                <p className="text-xs text-[var(--text)] leading-relaxed">{e.reasoning}</p>
+                {(e.specific_knowledge_gaps || e.gaps).length > 0 && (
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] mb-1.5">Specific gaps</p>
+                    <ul className="space-y-1">
+                      {(e.specific_knowledge_gaps || e.gaps).slice(0, 4).map((g, j) => (
+                        <li key={j} className="flex items-start gap-1.5 text-xs text-[var(--text-muted)]">
+                          <span style={{ color: "var(--danger)" }} className="shrink-0">✗</span> {g}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {e.strengths.length > 0 && (
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)] mb-1.5">Strengths</p>
+                    <ul className="space-y-1">
+                      {e.strengths.slice(0, 2).map((s, j) => (
+                        <li key={j} className="flex items-start gap-1.5 text-xs text-[var(--text-muted)]">
+                          <span style={{ color: "var(--success)" }} className="shrink-0">✓</span> {s}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
                 )}
               </div>
@@ -340,19 +484,56 @@ export default function Dashboard() {
                     )}
                   </div>
                   <div className="flex flex-col items-end gap-1">
-                    <span className={`tag ${PRIORITY_COLOR[item.priority] || ""}`}>{item.priority}</span>
+                    <span className="tag border" style={PRIORITY_STYLE[item.priority] || {}}>{item.priority}</span>
                     <div className="flex items-center gap-1 text-[var(--text-muted)] text-xs">
                       <Calendar size={10} /> {item.time_estimate}
                     </div>
                   </div>
                 </div>
+                {item.why_this_matters && (
+                  <div className="p-2.5 border-l-2 bg-[var(--bg-muted)]" style={{ borderLeftColor: "var(--accent)" }}>
+                    <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--accent)] mb-0.5">Why this matters</p>
+                    <p className="text-xs text-[var(--text-muted)]">{item.why_this_matters}</p>
+                  </div>
+                )}
 
                 <div>
                   <p className="section-label">Core Topics</p>
                   <div className="flex flex-wrap gap-1.5">
-                    {item.topics.map((t, j) => <span key={j} className="tag">{t}</span>)}
+                    {item.topics.map((t, j) => {
+                      const key = `${item.skill}::${t}`;
+                      const done = completedTopics.has(key);
+                      return (
+                        <button
+                          key={j}
+                          onClick={() => toggleTopic(key)}
+                          className={`tag flex items-center gap-1 cursor-pointer transition-colors ${done ? "line-through opacity-50" : ""}`}
+                          style={done ? { borderColor: "var(--success)", color: "var(--success)", background: "var(--success-bg)" } : {}}
+                        >
+                          {done ? <CheckSquare size={9} /> : <Square size={9} />} {t}
+                        </button>
+                      );
+                    })}
                   </div>
+                  {item.topics.length > 0 && (
+                    <p className="text-[10px] text-[var(--text-muted)] mt-1.5">
+                      {item.topics.filter(t => completedTopics.has(`${item.skill}::${t}`)).length}/{item.topics.length} completed
+                    </p>
+                  )}
                 </div>
+
+                {item.quick_wins && item.quick_wins.length > 0 && (
+                  <div className="p-3 border border-[var(--border)] bg-[var(--bg-muted)]">
+                    <p className="section-label mb-2">⚡ Quick Wins (start today)</p>
+                    <ul className="space-y-1">
+                      {item.quick_wins.map((qw, j) => (
+                        <li key={j} className="flex items-start gap-2 text-xs text-[var(--text)]">
+                          <span style={{ color: "var(--accent)" }} className="shrink-0 font-bold">{j + 1}.</span> {qw}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
                 <div>
                   <p className="section-label">Resources</p>
@@ -365,7 +546,10 @@ export default function Dashboard() {
                         rel="noopener noreferrer"
                         className="flex items-center justify-between p-2.5 border border-[var(--border)] hover:border-[var(--accent)] hover:text-[var(--accent)] text-[var(--text-muted)] text-xs transition-colors group"
                       >
-                        <span className="group-hover:text-[var(--accent)]">{r.title}</span>
+                        <span className="group-hover:text-[var(--accent)] flex items-center gap-2">
+                          {r.type && <span className="tag text-[8px] py-0 px-1">{r.type}</span>}
+                          {r.title}
+                        </span>
                         <ExternalLink size={10} />
                       </a>
                     ))}
@@ -376,15 +560,53 @@ export default function Dashboard() {
                   <div>
                     <p className="section-label">Build This</p>
                     {item.projects.map((p, j) => (
-                      <div key={j} className="p-4 bg-[var(--bg-muted)] border border-[var(--border)]">
-                        <p className="font-semibold text-[var(--text)] text-sm flex items-center gap-2 mb-1">
+                      <div key={j} className="p-4 bg-[var(--bg-muted)] border border-[var(--border)] space-y-2">
+                        <p className="font-semibold text-[var(--text)] text-sm flex items-center gap-2">
                           <ChevronRight size={12} className="text-[var(--accent)]" /> {p.title}
                         </p>
                         <p className="text-xs text-[var(--text-muted)] leading-relaxed">{p.description}</p>
+                        <div className="flex gap-2 flex-wrap pt-1">
+                          <a
+                            href={`https://roadmap.sh/${item.roadmap_id}`}
+                            target="_blank" rel="noopener noreferrer"
+                            className="text-[10px] flex items-center gap-1 text-[var(--accent)] hover:underline"
+                          >
+                            <ExternalLink size={9} /> View roadmap.sh/{item.roadmap_id}
+                          </a>
+                          <button
+                            onClick={() => {
+                              const prompt = `Help me plan how to build: "${p.title}". Context: ${p.description}`;
+                              localStorage.setItem("chat_prefill", prompt);
+                              router.push("/chat");
+                            }}
+                            className="text-[10px] flex items-center gap-1 text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
+                          >
+                            <MessageSquare size={9} /> Discuss with AI Advisor →
+                          </button>
+                        </div>
                       </div>
                     ))}
                   </div>
                 )}
+
+                {/* Quick action bar */}
+                <div className="flex gap-2 pt-1 border-t border-[var(--border)]">
+                  <button
+                    onClick={() => { router.push("/interview"); }}
+                    className="text-[10px] flex items-center gap-1 text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
+                  >
+                    <Mic size={9} /> Interview prep
+                  </button>
+                  <button
+                    onClick={() => {
+                      localStorage.setItem("chat_prefill", `What's the fastest way to learn ${item.skill}?`);
+                      router.push("/chat");
+                    }}
+                    className="text-[10px] flex items-center gap-1 text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors"
+                  >
+                    <MessageSquare size={9} /> Ask AI about {item.skill}
+                  </button>
+                </div>
               </div>
             ))}
           </div>

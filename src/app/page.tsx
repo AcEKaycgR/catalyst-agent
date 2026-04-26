@@ -117,7 +117,7 @@ export default function Home() {
       const msg = e instanceof Error ? e.message : String(e);
       const isQuota = msg.includes("429") || msg.includes("quota") || msg.includes("Too Many Requests");
       setError(isQuota
-        ? "Gemini API rate limit hit. The system will retry automatically — please try again in 30 seconds."
+        ? "API rate limit hit. Please wait ~30 seconds and try again."
         : `Error: ${msg.substring(0, 120)}`);
     } finally {
       setLoading(false);
@@ -322,7 +322,7 @@ export default function Home() {
               </button>
 
               <p className="text-center text-[var(--text-muted)] text-[10px]">
-                Resume processed locally · 2 Gemini API calls · Nothing stored
+                Resume processed locally · 2 AI calls total · Nothing stored server-side
               </p>
             </div>
           </div>
