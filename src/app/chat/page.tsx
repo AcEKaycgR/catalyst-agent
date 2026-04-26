@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Send, Bot, User, Loader2 } from "lucide-react";
 import CatalystLogo from "@/components/CatalystLogo";
+import { ThemeToggle } from "@/components/ThemeProvider";
 
 interface Message { role: "user" | "assistant"; content: string }
 
@@ -139,9 +140,12 @@ export default function ChatPage() {
             <h1 className="text-base font-black text-[var(--text)]">Ask me about your skill gaps</h1>
           </div>
         </div>
-        <button onClick={clearHistory} className="btn-ghost py-1.5 px-3 text-xs text-[var(--text-muted)]">
-          Clear history
-        </button>
+        <div className="flex items-center gap-3">
+          <button onClick={clearHistory} className="btn-ghost py-1.5 px-3 text-xs text-[var(--text-muted)]">
+            Clear history
+          </button>
+          <ThemeToggle />
+        </div>
       </header>
 
       {/* Suggested prompts — shown when no user messages yet */}

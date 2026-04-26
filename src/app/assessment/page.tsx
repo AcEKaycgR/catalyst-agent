@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, Send, User, Bot, ChevronRight, HelpCircle, AlertCircle } from "lucide-react";
 import gsap from "gsap";
+import { ThemeToggle } from "@/components/ThemeProvider";
 
 interface Message {
   role: "user" | "bot";
@@ -297,10 +298,11 @@ export default function Assessment() {
             </span>
           </h2>
         </div>
-        <div className="text-right">
-          <p className="section-label mb-1">
-            Skill {currentSkillIdx + 1} / {totalSkills}
-          </p>
+        <div className="flex items-center gap-4 text-right">
+          <div>
+            <p className="section-label mb-1">
+              Skill {currentSkillIdx + 1} / {totalSkills}
+            </p>
           <div className="flex gap-1">
             {skills.map((s, i) => (
               <div
@@ -317,7 +319,9 @@ export default function Assessment() {
             ))}
           </div>
         </div>
-      </header>
+        <ThemeToggle />
+      </div>
+    </header>
 
       {/* Progress bar */}
       <div className="h-0.5 bg-[var(--border)]">

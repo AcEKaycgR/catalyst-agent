@@ -3,15 +3,12 @@
 import { useEffect, useState } from "react";
 import { Sun, Moon } from "lucide-react";
 
-export default function ThemeProvider({ children }: { children: React.ReactNode }) {
+export function ThemeToggle({ className = "" }: { className?: string }) {
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
-    const saved = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const isDark = saved ? saved === "dark" : prefersDark;
+    const isDark = document.documentElement.classList.contains("dark");
     setDark(isDark);
-    document.documentElement.classList.toggle("dark", isDark);
   }, []);
 
   const toggle = () => {
@@ -24,15 +21,23 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
   };
 
   return (
-    <>
-      {children}
-      <button
-        onClick={toggle}
-        className="fixed top-4 right-4 z-50 p-2 border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors"
-        aria-label="Toggle theme"
-      >
-        {dark ? <Sun size={16} /> : <Moon size={16} />}
-      </button>
-    </>
+    <button
+      onClick={toggle}
+      className={`p-1.5 border border-[var(--border)] bg-[var(--bg-card)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors inline-flex items-center justify-center shrink-0 ${className}`}
+      aria-label="Toggle theme"
+    >
+      {dark ? <Sun size={14} /> : <Moon size={14} />}
+    </button>
   );
+}
+
+export default function ThemeProvider({ children }: { children: React.ReactNode }) {
+  useEffect(() => {
+    const saved = localStorage.getItem("theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const isDark = saved ? saved === "dark" : prefersDark;
+    document.documentElement.classList.toggle("dark", isDark);
+  }, []);
+
+  return <>{children}</>;
 }

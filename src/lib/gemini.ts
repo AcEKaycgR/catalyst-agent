@@ -260,16 +260,18 @@ STRICT RULES:
 13. Return ONLY the JSON object — no markdown, no explanation, no prose`;
 
   // Need more tokens for concept_map + question_context + full question set
-  const text = cleanJSON(await generateWithRetry(system, user, 10240));
-  try {
-    const result = JSON.parse(text);
-    // Ensure question_context exists even if Groq omits it
-    if (!result.question_context) result.question_context = {};
-    if (!result.concept_map) result.concept_map = {};
-    return result;
-  } catch {
-    console.error("[analyzeResumeAndJD] JSON parse failed:", text.substring(0, 200));
-    return { required_skills: [], candidate_skills: [], missing_skills: [], adjacent_skills: [], role_level: "mid", ats_score: 0, ats_matched: [], ats_missing: [], ats_feedback: "", concept_map: {}, assessment_questions: {}, question_context: {}, recommended_roadmaps: [] };
+  while (true) {
+    try {
+      const text = cleanJSON(await generateWithRetry(system, user, 10240));
+      const result = JSON.parse(text);
+      // Ensure question_context exists even if Groq omits it
+      if (!result.question_context) result.question_context = {};
+      if (!result.concept_map) result.concept_map = {};
+      return result;
+    } catch (e) {
+      console.error("[analyzeResumeAndJD] Failed or JSON parse failed. Retrying in 15 seconds...");
+      await new Promise(r => setTimeout(r, 15000));
+    }
   }
 }
 
@@ -308,8 +310,15 @@ Return a JSON object with this exact structure:
 }
 If they skipped answers, score=0, mastery="gap", evidence="Skipped by candidate".`;
 
-  const text = cleanJSON(await generateWithRetry(system, user, 4096));
-  try { return JSON.parse(text); } catch { return null; }
+  while (true) {
+    try {
+      const text = cleanJSON(await generateWithRetry(system, user, 4096));
+      return JSON.parse(text);
+    } catch (e) {
+      console.error(`[evaluateSingleSkill] Failed for ${qa.skill}. Retrying in 15s...`);
+      await new Promise(r => setTimeout(r, 15000));
+    }
+  }
 }
 
 async function generateOverallSummary(
@@ -333,9 +342,14 @@ Return exactly this JSON:
   ]
 }`;
 
-  const text = cleanJSON(await generateWithRetry(system, user, 4096));
-  try { return JSON.parse(text); } catch {
-    return { overall_readiness: 0, overall_summary: "Summary failed", calibration_note: "", mentor_debrief: "", recommended_jobs: [] };
+  while (true) {
+    try {
+      const text = cleanJSON(await generateWithRetry(system, user, 4096));
+      return JSON.parse(text);
+    } catch (e) {
+      console.error("[generateOverallSummary] Failed. Retrying in 15s...");
+      await new Promise(r => setTimeout(r, 15000));
+    }
   }
 }
 
@@ -370,8 +384,15 @@ Return exactly this JSON:
   "quick_wins": ["string"]
 }`;
 
-  const text = cleanJSON(await generateWithRetry(system, user, 4096));
-  try { return JSON.parse(text); } catch { return null; }
+  while (true) {
+    try {
+      const text = cleanJSON(await generateWithRetry(system, user, 4096));
+      return JSON.parse(text);
+    } catch (e) {
+      console.error(`[generateLearningPlanForSkill] Failed for ${item.skill}. Retrying in 15s...`);
+      await new Promise(r => setTimeout(r, 15000));
+    }
+  }
 }
 
 export async function evaluateAndPlan(

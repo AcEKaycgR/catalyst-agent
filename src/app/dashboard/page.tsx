@@ -13,6 +13,7 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import CatalystLogo from "@/components/CatalystLogo";
+import { ThemeToggle } from "@/components/ThemeProvider";
 
 const RoadmapViewer = dynamic(() => import("@/components/RoadmapViewer"), {
   ssr: false,

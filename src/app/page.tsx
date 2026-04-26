@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useDropzone } from "react-dropzone";
 import gsap from "gsap";
 import CatalystLogo from "@/components/CatalystLogo";
+import { ThemeToggle } from "@/components/ThemeProvider";
 
 type Tab = "paste" | "upload";
 type JdTab = "paste" | "url" | "upload";
@@ -145,6 +146,7 @@ export default function Home() {
           <span className="hidden md:block">AI Skill Agent</span>
           <span className="hidden md:block">roadmap.sh Ecosystem</span>
           <a href="https://roadmap.sh" target="_blank" rel="noopener noreferrer" className="hover:text-[var(--accent)] transition-colors">roadmap.sh ↗</a>
+          <ThemeToggle />
         </div>
       </nav>
 

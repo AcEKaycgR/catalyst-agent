@@ -7,6 +7,7 @@ import {
   ChevronRight, AlertCircle, Lightbulb, ArrowRight,
 } from "lucide-react";
 import CatalystLogo from "@/components/CatalystLogo";
+import { ThemeToggle } from "@/components/ThemeProvider";
 
 interface ATSData {
   score: number;
@@ -124,9 +125,12 @@ export default function ATSPage() {
               <h1 className="text-lg font-black text-[var(--text)]">Resume–JD Keyword Breakdown</h1>
             </div>
           </div>
-          <button onClick={() => router.push("/chat")} className="btn-primary py-2 px-4 text-xs flex items-center gap-2">
-            Ask AI Advisor <ArrowRight size={12} />
-          </button>
+          <div className="flex items-center gap-3">
+            <button onClick={() => router.push("/chat")} className="btn-primary py-2 px-4 text-xs flex items-center gap-2">
+              Ask AI Advisor <ArrowRight size={12} />
+            </button>
+            <ThemeToggle />
+          </div>
         </div>
       </header>
 
