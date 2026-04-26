@@ -11,6 +11,7 @@ interface ATSData {
   score: number;
   matched: string[];
   missing: string[];
+  feedback?: string;
 }
 
 interface Suggestion {
@@ -132,8 +133,13 @@ export default function ATSPage() {
 
         {/* Score + Stats Row */}
         <div className="grid md:grid-cols-4 gap-4">
-          <div className="md:col-span-1 card flex flex-col items-center justify-center py-6">
+          <div className="md:col-span-1 card flex flex-col items-center justify-center py-6 gap-3">
             <ScoreGauge score={ats.score} />
+            {ats.feedback && (
+              <p className="text-[10px] text-[var(--text-muted)] text-center leading-relaxed px-2 italic">
+                {ats.feedback}
+              </p>
+            )}
           </div>
           <div className="md:col-span-3 grid grid-cols-2 sm:grid-cols-3 gap-4">
             {[

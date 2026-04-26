@@ -19,9 +19,10 @@ interface AssessmentData {
   question_context?: Record<string, { concept: string; aspect: string }[]>;
   concept_map?: Record<string, string[]>;
   recommended_roadmaps: string[];
+  role_level?: "intern" | "junior" | "mid" | "senior" | "lead";
   resumeText: string;
   jdText: string;
-  localATS: { score: number; matched: string[]; missing: string[] };
+  localATS: { score: number; matched: string[]; missing: string[]; feedback?: string };
 }
 
 const DIFFICULTY = ["Easy", "Medium", "Hard"];
@@ -254,6 +255,8 @@ export default function Assessment() {
           missingSkills: data?.missing_skills || [],
           adjacentSkills: data?.adjacent_skills || [],
           conceptMap: data?.concept_map || {},
+          roleLevel: data?.role_level || "mid",
+          jdText: data?.jdText || "",
         }),
       });
       const results = await res.json();

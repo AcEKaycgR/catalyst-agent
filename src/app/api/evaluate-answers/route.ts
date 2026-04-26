@@ -4,7 +4,8 @@ import { enrichPlanWithTopics } from "@/lib/roadmapMatcher";
 
 export async function POST(req: Request) {
   try {
-    const { skillQAs, missingSkills, adjacentSkills, conceptMap } = await req.json();
+    const { skillQAs, missingSkills, adjacentSkills, conceptMap, roleLevel, jdText } =
+      await req.json();
 
     if (!skillQAs || !Array.isArray(skillQAs)) {
       return NextResponse.json({ error: "Missing skillQAs" }, { status: 400 });
@@ -14,7 +15,9 @@ export async function POST(req: Request) {
       skillQAs,
       missingSkills || [],
       adjacentSkills || [],
-      conceptMap || {}
+      conceptMap || {},
+      roleLevel || "mid",
+      jdText || ""
     );
 
     const enrichedPlan = enrichPlanWithTopics(evaluation.learning_plan || []);

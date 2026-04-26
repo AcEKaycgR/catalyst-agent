@@ -70,7 +70,8 @@ interface AssessmentData {
   missing_skills: string[];
   adjacent_skills: string[];
   recommended_roadmaps: string[];
-  localATS: { score: number; matched: string[]; missing: string[] };
+  role_level?: "intern" | "junior" | "mid" | "senior" | "lead";
+  localATS: { score: number; matched: string[]; missing: string[]; feedback?: string };
 }
 
 interface RemotiveJob {
@@ -163,12 +164,40 @@ export default function Dashboard() {
     if (!exportRef.current) return;
     const { default: html2canvas } = await import("html2canvas");
     const { default: jsPDF } = await import("jspdf");
-    const canvas = await html2canvas(exportRef.current, { scale: 1.5, useCORS: true });
-    const pdf = new jsPDF("p", "mm", "a4");
+
+    const element = exportRef.current;
+
+    // Capture the FULL scrollable height — not just the visible viewport
+    const canvas = await html2canvas(element, {
+      scale: 1.5,
+      useCORS: true,
+      scrollY: -window.scrollY,
+      windowWidth: element.scrollWidth,
+      // Force full element height so nothing gets cut off
+      height: element.scrollHeight,
+    });
+
     const imgData = canvas.toDataURL("image/png");
-    const width = pdf.internal.pageSize.getWidth();
-    const height = (canvas.height * width) / canvas.width;
-    pdf.addImage(imgData, "PNG", 0, 0, width, height);
+    const pdf = new jsPDF("p", "mm", "a4");
+    const pageWidth = pdf.internal.pageSize.getWidth();
+    const pageHeight = pdf.internal.pageSize.getHeight();
+
+    // Total rendered height in PDF mm units
+    const imgWidth = pageWidth;
+    const imgHeight = (canvas.height * imgWidth) / canvas.width;
+
+    // Slice the canvas across as many A4 pages as needed
+    let remainingHeight = imgHeight;
+    let page = 0;
+
+    while (remainingHeight > 0) {
+      if (page > 0) pdf.addPage();
+      // Shift the image upward by one page-height each time
+      pdf.addImage(imgData, "PNG", 0, -(page * pageHeight), imgWidth, imgHeight);
+      remainingHeight -= pageHeight;
+      page++;
+    }
+
     pdf.save("catalyst-learning-plan.pdf");
   };
 
@@ -196,6 +225,12 @@ export default function Dashboard() {
             <div className="flex items-center gap-2 mb-1">
               <Sparkles size={14} className="text-[var(--accent)]" />
               <span className="section-label mb-0">Catalyst</span>
+              {assessmentData.role_level && (
+                <span className="text-[9px] font-black tracking-[0.15em] uppercase px-2 py-0.5 border"
+                  style={{ borderColor: "var(--accent)", color: "var(--accent)" }}>
+                  {assessmentData.role_level} role
+                </span>
+              )}
             </div>
             <h1 className="text-xl font-black text-[var(--text)]">Career Insight Dashboard</h1>
           </div>
