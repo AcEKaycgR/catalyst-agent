@@ -77,7 +77,7 @@ export default function Assessment() {
     const scrollToBottom = () => {
       messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     };
-    
+
     // Smooth scroll into view after tiny delay (to let GSAP register)
     const t1 = setTimeout(scrollToBottom, 50);
     const t2 = setTimeout(scrollToBottom, 200); // Safety fallback
@@ -86,7 +86,7 @@ export default function Assessment() {
     if (lastMsg) {
        gsap.fromTo(lastMsg, { y: 15, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power2.out", clearProps: "all" });
     }
-    
+
     return () => { clearTimeout(t1); clearTimeout(t2); };
   }, [messages, submitting, showHint]);
 

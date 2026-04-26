@@ -16,6 +16,7 @@ interface Question {
   key_points: string[];
   follow_up: string;
   why_asked?: string;
+  suggested_answer?: string;
 }
 
 const DIFF_STYLE: Record<string, React.CSSProperties> = {
@@ -62,8 +63,14 @@ export default function InterviewPage() {
       });
       const data = await res.json();
       if (data.error) throw new Error(data.error);
-      setQuestions(data.questions || []);
-      localStorage.setItem("interview_prep", JSON.stringify(data.questions || []));
+      const newQs: Question[] = data.questions || [];
+      setQuestions(prev => {
+        // Keep old questions, append new ones that aren't already present (dedup by question text)
+        const existingTexts = new Set(prev.map(q => q.question));
+        const merged = [...prev, ...newQs.filter(q => !existingTexts.has(q.question))];
+        localStorage.setItem("interview_prep", JSON.stringify(merged));
+        return merged;
+      });
       setGenerated(true);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Failed to generate questions");
@@ -182,6 +189,17 @@ export default function InterviewPage() {
                     <div className="flex items-start gap-2 text-xs text-[var(--text-muted)]">
                       <HelpCircle size={11} className="shrink-0 mt-0.5" style={{ color: "var(--accent)" }} />
                       <span><strong className="text-[var(--text)]">Why interviewers ask this: </strong>{q.why_asked}</span>
+                    </div>
+                  )}
+                  {/* Suggested answer */}
+                  {q.suggested_answer && (
+                    <div className="border border-[var(--border)] bg-[var(--bg-card)]">
+                      <div className="px-3 py-1.5 bg-[var(--bg-muted)] border-b border-[var(--border)]">
+                        <p className="text-[10px] font-bold uppercase tracking-wider" style={{ color: "var(--success)" }}>
+                          ✓ Expected Answer
+                        </p>
+                      </div>
+                      <p className="text-xs text-[var(--text)] leading-relaxed p-3">{q.suggested_answer}</p>
                     </div>
                   )}
                   {/* Practice with AI */}

@@ -6,7 +6,7 @@ import {
   ExternalLink, Calendar, BookOpen, Map, Briefcase,
   Download, ChevronRight, Loader2, TrendingUp, Target,
   MessageSquare, BarChart2, Mic, CheckSquare, Square, Clock,
-  GitBranch, User2, ArrowRight,
+  GitBranch, User2, ArrowRight, Menu, X,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar } from "recharts";
@@ -78,6 +78,7 @@ interface AssessmentData {
   adjacent_skills: string[];
   recommended_roadmaps: string[];
   role_level?: "intern" | "junior" | "mid" | "senior" | "lead";
+  jdText?: string;
   localATS: { score: number; matched: string[]; missing: string[]; feedback?: string };
 }
 
@@ -107,6 +108,8 @@ export default function Dashboard() {
   const [jobsLoading, setJobsLoading] = useState(false);
   const [activeRoadmap, setActiveRoadmap] = useState<string | null>(null);
   const [completedTopics, setCompletedTopics] = useState<Set<string>>(new Set());
+  const [activeSection, setActiveSection] = useState<string>("");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const router = useRouter();
 
   const headerRef = useRef<HTMLDivElement>(null);
@@ -130,10 +133,20 @@ export default function Dashboard() {
     const saved = localStorage.getItem("completed_topics");
     if (saved) setCompletedTopics(new Set(JSON.parse(saved)));
 
-    const topSkills = parsedData.candidate_skills?.slice(0, 3).join(",");
-    if (topSkills) {
+    // Use required_skills (what the JD demands) as primary search signal — more accurate than candidate skills
+    const requiredSkills = parsedData.required_skills?.slice(0, 4) || parsedData.candidate_skills?.slice(0, 4) || [];
+    const jobSearchSkills = requiredSkills.join(",");
+    // Extract the job title from the first meaningful line of the JD
+    const jdRole = (parsedData.jdText || "")
+      .split("\n")
+      .map((l: string) => l.trim())
+      .find((l: string) => l.length > 5 && l.length < 80) || "";
+    if (jobSearchSkills) {
       setJobsLoading(true);
-      fetch(`/api/jobs?skills=${encodeURIComponent(topSkills)}`)
+      const params = new URLSearchParams({ skills: jobSearchSkills });
+      if (jdRole) params.set("role", jdRole);
+      if (parsedData.role_level) params.set("level", parsedData.role_level);
+      fetch(`/api/jobs?${params.toString()}`)
         .then((r) => r.json())
         .then((d) => setJobs(d.jobs || []))
         .catch(() => {})
@@ -156,6 +169,34 @@ export default function Dashboard() {
       });
     });
     return () => ScrollTrigger.getAll().forEach((t) => t.kill());
+  }, [results]);
+
+  // Scroll-based sidebar tracker — deferred via rAF so it never blocks the browser scroll thread
+  useEffect(() => {
+    if (!results) return;
+    const OFFSET = 110;
+    let rafId = 0;
+    let lastId = "";
+    const handleScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const sections = document.querySelectorAll("[data-dash-section]");
+        let currentId = "";
+        sections.forEach((el) => {
+          if (el.getBoundingClientRect().top <= OFFSET) currentId = el.id;
+        });
+        if (currentId && currentId !== lastId) {
+          lastId = currentId;
+          setActiveSection(currentId);
+        }
+      });
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      cancelAnimationFrame(rafId);
+    };
   }, [results]);
 
   const toggleTopic = (key: string) => {
@@ -223,6 +264,29 @@ export default function Dashboard() {
   const radarData = results.evaluations.map((e) => ({ skill: e.skill.length > 12 ? e.skill.slice(0, 12) + "…" : e.skill, score: e.score === 0 ? 5 : e.score * 10 }));
   const gapTopics = results.evaluations.flatMap((e) => e.gaps);
   const knownTopics = assessmentData.candidate_skills || [];
+  // Deduplicate learning plan by skill name (case-insensitive)
+  // Note: using reduce instead of new Map() because `Map` is shadowed by the lucide-react Map icon import
+  const uniquePlan: PlanItem[] = results.learning_plan.reduce<PlanItem[]>((acc, item) => {
+    const key = item.skill.toLowerCase().trim();
+    if (!acc.some((p) => p.skill.toLowerCase().trim() === key)) acc.push(item);
+    return acc;
+  }, []);
+  const strongSkills = results.evaluations.filter((e) => e.score >= 7);
+
+  const sidebarItems = [
+    { id: "sec-summary",  label: "Summary",        icon: <BarChart2 size={10} />,    show: !!results.overall_summary },
+    { id: "sec-mentor",   label: "Mentor Debrief", icon: <User2 size={10} />,         show: !!results.mentor_debrief },
+    { id: "sec-heatmap",  label: "Concept Map",    icon: <GitBranch size={10} />,     show: results.evaluations.some((e) => e.concept_mastery && e.concept_mastery.length > 0) },
+    { id: "sec-timeline", label: "Timeline",       icon: <Clock size={10} />,         show: uniquePlan.length > 0 },
+    { id: "sec-charts",   label: "Charts",         icon: <TrendingUp size={10} />,    show: true },
+    { id: "sec-gaps",     label: "Skill Gaps",     icon: <Target size={10} />,        show: results.evaluations.some((e) => e.score < 7) },
+    { id: "sec-strong",   label: "Strong Skills",  icon: <CheckSquare size={10} />,   show: strongSkills.length > 0 },
+    { id: "sec-missing",  label: "Missing Skills", icon: <ArrowRight size={10} />,    show: !!(assessmentData.missing_skills?.length || assessmentData.adjacent_skills?.length) },
+    { id: "sec-roadmap",  label: "Roadmap",        icon: <Map size={10} />,           show: !!activeRoadmap },
+    { id: "sec-plan",     label: "Learning Plan",  icon: <BookOpen size={10} />,      show: uniquePlan.length > 0 },
+    { id: "sec-ai-jobs",  label: "AI Job Roles",   icon: <Briefcase size={10} />,     show: !!(results.recommended_jobs && results.recommended_jobs.length > 0) },
+    { id: "sec-live",     label: "Live Jobs",      icon: <Briefcase size={10} />,     show: true },
+  ].filter((item) => item.show);
 
   return (
     <main className="min-h-screen bg-[var(--bg)]">
@@ -263,15 +327,88 @@ export default function Dashboard() {
             <button onClick={handleExportPDF} className="btn-ghost flex items-center gap-1.5 py-2 px-3 text-xs">
               <Download size={12} /> PDF
             </button>
+            <ThemeToggle />
+            <button
+              onClick={() => setSidebarOpen(true)}
+              className="xl:hidden btn-ghost p-2 flex items-center justify-center"
+              aria-label="Open navigation"
+            >
+              <Menu size={16} />
+            </button>
           </div>
         </div>
       </header>
 
-      <div ref={exportRef} className="max-w-7xl mx-auto p-6 space-y-10">
+      {/* Mobile sidebar overlay — shown via hamburger on <xl screens */}
+      {sidebarOpen && (
+        <div className="xl:hidden fixed inset-0 z-50 flex justify-end">
+          {/* Backdrop */}
+          <div
+            className="absolute inset-0 bg-black/50"
+            onClick={() => setSidebarOpen(false)}
+          />
+          {/* Panel — slides in from the right, matching the hamburger button position */}
+          <div className="relative w-64 bg-[var(--bg-card)] border-l border-[var(--border)] flex flex-col h-full overflow-y-auto z-10">
+            <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border)] sticky top-0 bg-[var(--bg-card)]">
+              <p className="text-[9px] font-black uppercase tracking-[0.15em] text-[var(--text-muted)]">Navigate</p>
+              <button onClick={() => setSidebarOpen(false)} className="btn-ghost p-1">
+                <X size={14} />
+              </button>
+            </div>
+            <nav className="px-2 py-3 space-y-0.5">
+              {sidebarItems.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => {
+                    document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    setSidebarOpen(false);
+                  }}
+                  className={`w-full flex items-center gap-2 text-left px-3 py-2.5 text-xs transition-colors ${
+                    activeSection === item.id
+                      ? "bg-[var(--accent)] text-white font-semibold"
+                      : "text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg-muted)]"
+                  }`}
+                >
+                  <span className="shrink-0 opacity-70">{item.icon}</span>
+                  {item.label}
+                </button>
+              ))}
+            </nav>
+          </div>
+        </div>
+      )}
+
+      {/* Page body: sidebar + scrollable content */}
+      <div className="flex">
+
+        {/* Left sidebar — hidden below xl */}
+        <aside className="hidden xl:flex flex-col w-52 shrink-0 sticky top-[89px] self-start h-[calc(100vh-89px)] overflow-y-auto border-r border-[var(--border)] bg-[var(--bg-card)] z-10">
+          <p className="px-4 pt-4 pb-2 text-[9px] font-black uppercase tracking-[0.15em] text-[var(--text-muted)]">Sections</p>
+          <nav className="px-2 pb-4 space-y-0.5">
+            {sidebarItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth", block: "start" })}
+                className={`w-full flex items-center gap-2 text-left px-3 py-2 text-xs transition-colors ${
+                  activeSection === item.id
+                    ? "bg-[var(--accent)] text-white font-semibold"
+                    : "text-[var(--text-muted)] hover:text-[var(--text)] hover:bg-[var(--bg-muted)]"
+                }`}
+              >
+                <span className="shrink-0 opacity-70">{item.icon}</span>
+                {item.label}
+              </button>
+            ))}
+          </nav>
+        </aside>
+
+        {/* Main content */}
+        <div className="flex-1 min-w-0">
+          <div ref={exportRef} className="max-w-6xl mx-auto p-6 space-y-10">
 
         {/* Summary + Calibration */}
         {results.overall_summary && (
-          <section className="reveal-section grid md:grid-cols-3 gap-4">
+          <section id="sec-summary" data-dash-section className="reveal-section grid md:grid-cols-3 gap-4" style={{ scrollMarginTop: "96px" }}>
             <div className="md:col-span-2 border border-[var(--accent)] bg-[var(--bg-card)] p-6">
               <p className="section-label flex items-center gap-1.5 mb-2">
                 <CatalystLogo size={12} /> AI Assessment Summary
@@ -299,7 +436,7 @@ export default function Dashboard() {
 
         {/* Mentor Debrief */}
         {results.mentor_debrief && (
-          <section className="reveal-section border border-[var(--border)] bg-[var(--bg-card)] p-6">
+          <section id="sec-mentor" data-dash-section className="reveal-section border border-[var(--border)] bg-[var(--bg-card)] p-6" style={{ scrollMarginTop: "96px" }}>
             <p className="section-label flex items-center gap-2 mb-4">
               <User2 size={11} style={{ color: "var(--accent)" }} /> Senior Engineer&apos;s Debrief
             </p>
@@ -320,7 +457,7 @@ export default function Dashboard() {
 
         {/* Concept Mastery Heatmap */}
         {results.evaluations.some(e => e.concept_mastery && e.concept_mastery.length > 0) && (
-          <section className="reveal-section">
+          <section id="sec-heatmap" data-dash-section className="reveal-section" style={{ scrollMarginTop: "96px" }}>
             <p className="section-label flex items-center gap-2">
               <GitBranch size={11} /> Concept-Level Mastery Map
             </p>
@@ -395,9 +532,9 @@ export default function Dashboard() {
         )}
 
         {/* Study Timeline */}
-        {results.learning_plan.length > 0 && (() => {
+        {uniquePlan.length > 0 && (() => {
           let weekCursor = 0;
-          const items = results.learning_plan.map(item => {
+          const items = uniquePlan.map(item => {
             const match = item.time_estimate.match(/(\d+)/);
             const weeks = match ? parseInt(match[1]) : 2;
             const start = weekCursor;
@@ -407,7 +544,7 @@ export default function Dashboard() {
           const totalWeeks = weekCursor;
           const today = new Date();
           return (
-            <section className="reveal-section card">
+            <section id="sec-timeline" data-dash-section className="reveal-section card" style={{ scrollMarginTop: "96px" }}>
               <div className="flex items-center justify-between mb-4">
                 <p className="section-label flex items-center gap-2 mb-0">
                   <Clock size={11} /> Weekly Study Plan — {totalWeeks} weeks to job-ready
@@ -464,7 +601,7 @@ export default function Dashboard() {
         })()}
 
         {/* Charts */}
-        <section className="reveal-section grid lg:grid-cols-3 gap-6">
+        <section id="sec-charts" data-dash-section className="reveal-section grid lg:grid-cols-3 gap-6" style={{ scrollMarginTop: "96px" }}>
           <div className="lg:col-span-2 card">
             <p className="section-label flex items-center gap-2">
               <TrendingUp size={11} /> Skill Proficiency Matrix
@@ -510,7 +647,7 @@ export default function Dashboard() {
         </section>
 
         {/* Skill Gap Details */}
-        <section className="reveal-section">
+        <section id="sec-gaps" data-dash-section className="reveal-section" style={{ scrollMarginTop: "96px" }}>
           <p className="section-label flex items-center gap-2">
             <Map size={11} /> Critical Skill Gaps
           </p>
@@ -558,9 +695,47 @@ export default function Dashboard() {
           </div>
         </section>
 
+        {/* Skills I'm Good At */}
+        {strongSkills.length > 0 && (
+          <section id="sec-strong" data-dash-section className="reveal-section" style={{ scrollMarginTop: "96px" }}>
+            <p className="section-label flex items-center gap-2">
+              <CheckSquare size={11} style={{ color: "var(--success)" }} /> Skills You&apos;re Strong At
+            </p>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {strongSkills.map((e, i) => (
+                <div key={i} className="card border-l-4 space-y-3" style={{ borderLeftColor: "var(--success)" }}>
+                  <div className="flex items-start justify-between">
+                    <div>
+                      <p className="font-bold text-[var(--text)]">{e.skill}</p>
+                      <div className="flex items-center gap-2 mt-0.5">
+                        <span className="tag" style={{ borderColor: "var(--success)", color: "var(--success)", background: "var(--success-bg)" }}>{e.proficiency_level}</span>
+                        <span className="text-xs font-black" style={{ color: "var(--success)" }}>{e.score}/10</span>
+                      </div>
+                    </div>
+                  </div>
+                  {e.strengths.length > 0 && (
+                    <ul className="space-y-1">
+                      {e.strengths.slice(0, 3).map((s, j) => (
+                        <li key={j} className="flex items-start gap-1.5 text-xs text-[var(--text-muted)]">
+                          <span style={{ color: "var(--success)" }} className="shrink-0">✓</span> {s}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {e.reasoning && (
+                    <p className="text-xs text-[var(--text)] leading-relaxed border-l-2 pl-2" style={{ borderLeftColor: "var(--success)" }}>
+                      {e.reasoning.substring(0, 120)}{e.reasoning.length > 120 ? "…" : ""}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
         {/* Missing & Adjacent Skills */}
         {(assessmentData.missing_skills?.length > 0 || assessmentData.adjacent_skills?.length > 0) && (
-          <section className="reveal-section grid md:grid-cols-2 gap-6">
+          <section id="sec-missing" data-dash-section className="reveal-section grid md:grid-cols-2 gap-6" style={{ scrollMarginTop: "96px" }}>
             {assessmentData.missing_skills?.length > 0 && (
               <div className="card">
                 <p className="section-label">Missing Required Skills</p>
@@ -586,7 +761,7 @@ export default function Dashboard() {
 
         {/* Roadmap Visualization */}
         {activeRoadmap && (
-          <section className="reveal-section">
+          <section id="sec-roadmap" data-dash-section className="reveal-section" style={{ scrollMarginTop: "96px" }}>
             <div className="flex items-center justify-between mb-4">
               <p className="section-label mb-0 flex items-center gap-2">
                 <Map size={11} /> Interactive Roadmap
@@ -607,6 +782,14 @@ export default function Dashboard() {
                 ))}
               </div>
             </div>
+            <p className="text-xs text-[var(--text-muted)] mb-3 flex items-center gap-2">
+              <ExternalLink size={10} style={{ color: "var(--accent)" }} />
+              Click any topic node to open its curated resources on roadmap.sh
+              <span className="flex items-center gap-1 ml-1">
+                <span className="w-2.5 h-2.5 inline-block" style={{ background: "var(--success)" }} /> known
+                <span className="w-2.5 h-2.5 inline-block ml-1" style={{ background: "var(--warning)" }} /> gap to fill
+              </span>
+            </p>
             <RoadmapViewer
               roadmapId={activeRoadmap}
               gapTopics={gapTopics}
@@ -616,12 +799,12 @@ export default function Dashboard() {
         )}
 
         {/* Learning Plan */}
-        <section className="reveal-section">
+        <section id="sec-plan" data-dash-section className="reveal-section" style={{ scrollMarginTop: "96px" }}>
           <p className="section-label flex items-center gap-2 mb-6">
             <BookOpen size={11} /> Personalised Learning Plan
           </p>
           <div className="grid md:grid-cols-2 gap-6">
-            {results.learning_plan.map((item, i) => (
+            {uniquePlan.map((item, i) => (
               <div key={i} className="card space-y-5 border-t-4" style={{
                 borderTopColor:
                   item.priority === "Critical" ? "var(--danger)" :
@@ -809,7 +992,7 @@ export default function Dashboard() {
 
         {/* AI Recommended Job Roles */}
         {results.recommended_jobs && results.recommended_jobs.length > 0 && (
-          <section className="reveal-section">
+          <section id="sec-ai-jobs" data-dash-section className="reveal-section" style={{ scrollMarginTop: "96px" }}>
             <p className="section-label flex items-center gap-2 mb-4">
               <Target size={11} /> AI Recommended Job Roles (Skill-Matched)
             </p>
@@ -828,7 +1011,7 @@ export default function Dashboard() {
         )}
 
         {/* Live Jobs Section */}
-        <section className="reveal-section">
+        <section id="sec-live" data-dash-section className="reveal-section" style={{ scrollMarginTop: "96px" }}>
           <p className="section-label flex items-center gap-2 mb-4">
             <Briefcase size={11} /> Live Openings (Remotive)
           </p>
@@ -889,7 +1072,9 @@ export default function Dashboard() {
             ))}
           </div>
         </section>
-      </div>
+          </div>{/* end max-w-6xl */}
+        </div>{/* end flex-1 */}
+      </div>{/* end flex */}
     </main>
   );
 }

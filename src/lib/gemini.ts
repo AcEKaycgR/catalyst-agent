@@ -231,11 +231,11 @@ STRICT RULES:
    - Do NOT penalise heavily for missing buzzwords if transferable skills exist
 7. ats_matched/ats_missing: based on required_skills vs candidate_skills, but use semantic judgement for partials
 8. ats_feedback: 1-2 actionable sentences. Name the strongest match and the single most important gap. Tone: direct but encouraging.
-9. concept_map: for each of the TOP 5 assessed skills, list 5-7 SPECIFIC sub-concepts that THIS ROLE cares about
+9. concept_map: for EACH of the 5 assessed skills (must match keys in assessment_questions exactly), list 5-7 SPECIFIC sub-concepts that THIS ROLE cares about
    - Not "React basics" → "hooks lifecycle & stale closure traps in a dashboard with 100+ components"
    - For intern/junior: include "fundamentals" and "first-principles reasoning" concepts
    - For senior/lead: include "architectural decision-making" and "team/codebase impact" concepts
-10. assessment_questions: TOP 5 most important skills to assess — 3 questions each, CALIBRATED BY ROLE LEVEL:
+10. assessment_questions: MUST include EXACTLY 5 skills (never fewer — if the JD has ≥5 required skills, take the top 5 most critical; if fewer than 5 required skills exist, fill remaining slots with the most relevant adjacent/candidate skills). 3 questions per skill, CALIBRATED BY ROLE LEVEL. Each question MUST weave in context from at least one other related required skill (e.g. a React question should mention how it interacts with TypeScript types or API data fetching). This cross-skill context is mandatory:
     INTERN/JUNIOR — questions should:
     - Test first-principles understanding (can they reason from fundamentals, not just memorise docs?)
     - Include 1 question that requires thinking aloud about a problem they haven't seen before
@@ -357,22 +357,26 @@ async function generateLearningPlanForSkill(
   item: { skill: string; reason: string },
   evaluations: any[],
   roleLevel: string,
-  jdText: string
+  jdText: string,
+  roadmapsAvailable: string
 ) {
   const evalMatch = evaluations.find(e => e.skill === item.skill);
   const gapContext = evalMatch ? `Identified Gaps: ${(evalMatch.specific_knowledge_gaps || []).join(", ")}` : "Status: Missing from JD entirely or an adjacent quick win.";
   const system = `You are a career mentor. Generate a highly detailed, personalized learning plan for one specific skill based on the candidate's actual gaps/needs. Return ONLY JSON.`;
-  
+
   const user = `Create a learning plan for: ${item.skill}
 Reason: ${item.reason}
 Context: ${gapContext}
 JD Context: ${jdText.substring(0, 800)}
 
+AVAILABLE ROADMAP IDs (use EXACT id from this list — pick the MOST SPECIFIC match, e.g. prefer "aws" over "backend", "ai-engineer" over "backend", "react" over "frontend"):
+${roadmapsAvailable}
+
 Return exactly this JSON:
 {
   "skill": "${item.skill}",
   "priority": "High",
-  "roadmap_id": "choose most relevant from: frontend, backend, devops, react, nodejs, python, java, android, ai-engineer",
+  "roadmap_id": "exact id from the available list above — most specific match wins",
   "topics": ["string"],
   "concept_sequence": [{"concept": "string", "action": "string", "why": "string"}],
   "resources": [{"title": "string", "url": "string", "type": "docs|course|article|video"}],
@@ -412,19 +416,22 @@ export async function evaluateAndPlan(
   // Phase B: Overall Summary & Recommended Jobs
   const summaryCall = await generateOverallSummary(validEvaluations, missingSkills, adjacentSkills, roleLevel, jdText);
 
-  // Phase C: Learning Plans (Take up to top 5 missing/adjacent/weak skills to prevent overloading)
+  // Phase C: Learning Plans
+  const roadmapsAvailable = getAllRoadmapIds().join(", ");
   const skillsNeedingPlan = [
     ...missingSkills.map(skill => ({ skill, reason: "Missing from JD" })),
     ...adjacentSkills.map(skill => ({ skill, reason: "Adjacent quick win" })),
     ...validEvaluations.filter(e => e.score < 8).map(e => ({ skill: e.skill, reason: `Assessed score: ${e.score}/10` }))
   ];
-  
-  // Deduplicate by skill name
-  const uniqueSkillsNeedingPlan = Array.from(new Map(skillsNeedingPlan.map(item => [item.skill, item])).values());
-  const topPlansToGenerate = uniqueSkillsNeedingPlan.slice(0, 6);
+
+  // Deduplicate by skill name (case-insensitive)
+  const uniqueSkillsNeedingPlan = Array.from(
+    new Map(skillsNeedingPlan.map(item => [item.skill.toLowerCase().trim(), item])).values()
+  );
+  const topPlansToGenerate = uniqueSkillsNeedingPlan.slice(0, 7);
 
   const rawPlans = await Promise.all(
-    topPlansToGenerate.map(p => generateLearningPlanForSkill(p, validEvaluations, roleLevel, jdText))
+    topPlansToGenerate.map(p => generateLearningPlanForSkill(p, validEvaluations, roleLevel, jdText, roadmapsAvailable))
   );
   const validPlans = rawPlans.filter(p => p !== null);
 
@@ -564,6 +571,7 @@ export async function generateInterviewPrep(
     key_points: string[];
     follow_up: string;
     why_asked: string;
+    suggested_answer: string;
   }[];
 }> {
   const gapSummary = evaluations
@@ -585,6 +593,8 @@ ${gapSummary}
 
 Generate 10 questions — mix difficulties, focus on the specific gaps listed above. Each question should directly probe a real gap.
 
+For the "suggested_answer" field: write the COMPLETE expected answer a strong candidate would give — include actual code snippets (inline, not fenced), specific terminology, concrete examples, and the reasoning behind choices. This is NOT a bullet framework — it is a full written model answer the candidate can study and compare against their own response.
+
 Return ONLY valid JSON:
 {
   "questions": [
@@ -598,7 +608,8 @@ Return ONLY valid JSON:
         "Bonus: mention ReturnType<typeof fn> utility type"
       ],
       "follow_up": "What happens if the transformer changes the return type? How would you handle that?",
-      "why_asked": "Directly tests the generic types gap identified in their assessment"
+      "why_asked": "Directly tests the generic types gap identified in their assessment",
+      "suggested_answer": "A complete answer would be: Define T as a type parameter — function process<T>(val: T, transformer?: (v: T) => T): T. The optional transformer parameter is typed as ((v: T) => T) | undefined. The body returns transformer ? transformer(val) : val. This makes the return type always T. For the follow-up about changing return types, you'd use overloads: one signature for when no transformer is passed (returns T), another when a transformer that maps T→U is passed (returns U). This requires conditional types or explicit overload signatures. A senior answer would also mention that at runtime you'd want to narrow with typeof transformer === 'function' before calling it."
     }
   ]
 }`;

@@ -171,11 +171,11 @@ export default function Home() {
             {/* Step list */}
             <div ref={stepsRef} className="border border-[var(--border)] divide-y divide-[var(--border)]">
               {[
-                { n: "01", t: "ATS Score", d: "Bigram + unigram keyword match against the JD" },
-                { n: "02", t: "Live Skills Quiz", d: "15 targeted questions · 0 API calls during quiz" },
-                { n: "03", t: "Gap Analysis", d: "Proficiency scores + adjacent skill paths" },
-                { n: "04", t: "Roadmap Plan", d: "Real roadmap.sh topics · curated resources · projects" },
-                { n: "05", t: "Job Matches", d: "Live remote roles matching your current skills" },
+                { n: "01", t: "ATS Score", d: "Groq semantic match · partial credit for transferable skills · not just keyword overlap" },
+                { n: "02", t: "Live Skills Quiz", d: "Min. 5 skills · cross-skill scenario questions · 0 AI calls during quiz" },
+                { n: "03", t: "Gap Analysis", d: "Concept-level mastery · proficiency 0–10 · adjacent skill paths" },
+                { n: "04", t: "Roadmap Plan", d: "Real roadmap.sh topics · curated resources · role-specific projects" },
+                { n: "05", t: "Job Matches", d: "Live remote roles · category auto-inferred from your skill set" },
               ].map(({ n, t, d }) => (
                 <div key={n} className="flex items-start gap-3 px-4 py-3">
                   <span className="text-[var(--accent)] font-mono text-[9px] font-black pt-0.5 w-4 shrink-0">{n}</span>
@@ -189,7 +189,7 @@ export default function Home() {
 
             {/* Stats */}
             <div className="grid grid-cols-2 gap-3">
-              {[["60+", "Roadmaps"], ["6k+", "Topics"], ["2", "API Calls"], ["100%", "Open Source"]].map(([n, l]) => (
+              {[["60+", "Roadmaps"], ["6k+", "Topics"], ["2", "AI Phases"], ["100%", "Open Source"]].map(([n, l]) => (
                 <div key={l} className="border border-[var(--border)] px-4 py-3 text-center">
                   <p className="text-xl font-black" style={{ color: "var(--accent)" }}>{n}</p>
                   <p className="text-[9px] text-[var(--text-muted)] uppercase tracking-widest font-bold mt-0.5">{l}</p>

@@ -10,13 +10,13 @@ Catalyst takes a **resume** (paste or PDF upload) and a **job description** (pas
 
 1. **Detects your role level** (intern / junior / mid / senior / lead) and calibrates everything accordingly
 2. **Semantically ATS-scores** the resume against the JD using Groq — partial credit for transferable skills, not just keyword overlap
-3. **Conducts a conversational skills interview** — 15 questions (5 skills × Easy / Medium / Hard), pre-generated in a single Groq call, with **zero API calls during the quiz**
-4. **Evaluates proficiency** across all skills at the concept level — scoring 0–10 with a strict rubric, returning exact sub-concepts missed (not vague "needs practice")
-5. **Generates a personalised roadmap** enriched with real topics from roadmap.sh — adjacent skills first (skills closest to what the candidate already knows)
-6. **Visualises the roadmap** interactively via React Flow — gap topics highlighted in amber, known topics in green
-7. **Provides 5 post-assessment tools**: AI career advisor chat, ATS deep-dive + resume optimizer, interview prep questions, live job listings, PDF export
+3. **Conducts a conversational skills interview** — minimum 5 skills × 3 questions each (Easy / Medium / Hard), pre-generated in a single Groq call. Questions are **cross-skill scenarios** (e.g. a React question weaves in TypeScript types and API error handling), with **zero API calls during the quiz**
+4. **Evaluates proficiency** across all skills at the concept level — scoring 0–10 with a strict rubric, returning exact sub-concepts missed, a **"Skills I'm Good At"** section for strong scores, and a **Self-Calibration note** on how accurately you know your own level
+5. **Generates a personalised roadmap** enriched with real topics from roadmap.sh — adjacent skills first, with the most **specific roadmap matched to each skill** (e.g. `aws`, `ai-engineer`, `kubernetes` rather than just `backend`)
+6. **Visualises the roadmap** interactively via React Flow — gap topics highlighted in amber, known topics in green, each node links to curated resources on roadmap.sh
+7. **Provides 5 post-assessment tools** with a **sticky sidebar for quick navigation**: AI career advisor chat, ATS deep-dive + resume optimizer, interview prep (with full expected answers, accumulated across regenerations), **dynamic live job listings** (Remotive category auto-inferred from skills), PDF export
 
-**Total Groq API calls per full session: 2** (vs 11+ in naive implementations).
+**2 user-facing AI phases** — the quiz has zero AI calls; Phase 1 is a single Groq request; Phase 2 fires parallel Groq requests (per-skill evaluation + summary + per-skill plans) for depth and quality, all behind one loading spinner.
 
 ---
 
@@ -117,7 +117,8 @@ mindmap
       Role level detection
       Semantic ATS score 0-100
       Concept map per skill
-      15 pre-generated questions
+      Minimum 5 skills assessed
+      Cross-skill scenario questions
       Zero API calls during quiz
       Skip recorded as gap
       Concept context banner
@@ -126,12 +127,16 @@ mindmap
         known / partial / gap / not_assessed
       Proficiency 0-10 per skill
       Role-calibrated scoring rubric
-      Specific knowledge gaps
+      Specific knowledge gaps shown
+      Skills I am Good At section
       Mentor debrief feedback
       Self-calibration note
       Overall readiness 0-100
     Learning Plan
       Adjacent skills first
+      Specific roadmap per skill
+        aws / ai-engineer / kubernetes not just backend
+      Deduplicated plan items
       Concept learning sequences
       Prerequisites chain
       Role-specific projects
@@ -144,13 +149,22 @@ mindmap
       React Flow visualization
         Known topics green
         Gap topics amber
-      Click node to open roadmap.sh
+      Click node for curated resources
+    Dashboard Navigation
+      Sticky sidebar on desktop
+      Hamburger menu on mobile
+      Scroll-based active section tracking
+      Jump to any section instantly
     Post-Assessment Tools
       ATS deep-dive page
       AI resume optimizer
       Interview prep generator
+        Accumulated questions across runs
+        Full expected answer per question
       Context-aware chat advisor
-      Live job listings Remotive
+      Dynamic live jobs Remotive
+        Category inferred from skills
+        software-dev / devops / data / design
       PDF export multi-page
     Tech
       Groq 5-model fallback chain
@@ -177,12 +191,16 @@ mindmap
 
 | Decision | Rationale |
 |----------|-----------|
-| **2 batched Groq calls** | All 15 questions generated in Call 1 — quiz is instant with zero API calls. Call 2 sees all answers together for coherent inter-skill analysis |
+| **2-phase AI architecture** | Phase 1 = single Groq request (questions + ATS + concept map). Phase 2 = parallel Groq requests hidden behind one spinner: each skill evaluated independently, then a summary call, then per-skill plans — all concurrent. Quiz itself = 0 AI calls |
+| **Minimum 5 skills, cross-skill questions** | Assessment always covers at least 5 skills. Each question weaves in context from related skills (e.g. a React question references TypeScript types + API fetching) — tests integrated knowledge, not isolated recall |
 | **Role-level detection** | intern/junior/mid/senior/lead detected from JD, drives question depth and scoring calibration — intern gets reasoning questions, senior gets architecture questions |
 | **Semantic ATS via Groq** | Fixes the "5% for a React developer applying to a React job" problem. Groq awards partial credit for transferable skills |
 | **Adjacent skills first** | Problem statement explicitly asks for this. Groq identifies skills learnable in <8 weeks given the candidate's specific background |
+| **Specific roadmap matching** | Each learning plan item gets the most specific available roadmap ID (e.g. `aws`, `ai-engineer`, `kubernetes`) — not a generic `backend` fallback |
 | **Concept-level mastery** | Returns exact sub-concepts missed (e.g. `"No mention of React error boundaries"`) not `"improve TypeScript skills"` |
 | **Self-Calibration note** | Tells candidates how accurately they know their own level — unique feature no other submission likely has |
+| **Sidebar dashboard navigation** | Sticky desktop sidebar + mobile hamburger drawer — IntersectionObserver replaced with scroll-based tracking for accuracy across tall sections (roadmap, learning plan) |
+| **Dynamic Remotive categories** | Job listings category (software-dev / devops-sysadmin / data / design / qa) inferred from the candidate's skill keywords — no static filter |
 | **5-model fallback chain** | Primary: llama-4-scout (30K TPM). Fallbacks: llama-3.3-70b → gpt-oss-120b → qwen3-32b → llama-3.1-8b. Never hits a hard rate-limit wall |
 | **roadmap.sh knowledge base** | 6000+ real topics provide authoritative paths and real resource links — local, no API cost |
 
@@ -302,7 +320,7 @@ samples/
 3. **Self-Calibration note** — tells candidates how accurately they know their own level (unique feature)
 4. **Mentor debrief** — 4–6 sentences referencing specific answers, not generic feedback
 5. **Role-level calibration** — intern gets fundamentals questions, senior gets architecture questions
-6. **Only 2 API calls** — quiz runs entirely client-side with zero latency
+6. **2-phase AI architecture** — quiz runs with zero AI latency; Phase 2 uses parallel Groq calls (per-skill eval + summary + plans) for depth, all behind one spinner
 7. **Semantic ATS** — Groq awards partial credit for transferable skills, not keyword overlap
 8. **Role-specific projects** — Groq is given the JD so project suggestions match the actual role context
 
