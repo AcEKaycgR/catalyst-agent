@@ -9,7 +9,7 @@ import {
   GitBranch, User2, ArrowRight,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, Radar } from "recharts";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar } from "recharts";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import CatalystLogo from "@/components/CatalystLogo";
@@ -63,6 +63,11 @@ interface AssessmentResults {
   calibration_note?: string;
   mentor_debrief?: string;
   learning_plan: PlanItem[];
+  recommended_jobs?: {
+    title: string;
+    why: string;
+    match_percentage: number;
+  }[];
 }
 
 interface AssessmentData {
@@ -213,7 +218,8 @@ export default function Dashboard() {
   const atsScore = assessmentData.localATS?.score || 0;
   const aiReadiness = results.overall_readiness;
   const chartData = results.evaluations.map((e) => ({ name: e.skill, score: e.score }));
-  const radarData = results.evaluations.map((e) => ({ skill: e.skill.length > 12 ? e.skill.slice(0, 12) + "…" : e.skill, score: e.score * 10 }));
+  // Give 0 scores a tiny boost on the radar so the shape doesn't fully collapse, making dots visible
+  const radarData = results.evaluations.map((e) => ({ skill: e.skill.length > 12 ? e.skill.slice(0, 12) + "…" : e.skill, score: e.score === 0 ? 5 : e.score * 10 }));
   const gapTopics = results.evaluations.flatMap((e) => e.gaps);
   const knownTopics = assessmentData.candidate_skills || [];
 
@@ -478,6 +484,7 @@ export default function Dashboard() {
                     fill="var(--accent)"
                     radius={0}
                     barSize={40}
+                    minPointSize={4}
                   />
                 </BarChart>
               </ResponsiveContainer>
@@ -493,7 +500,8 @@ export default function Dashboard() {
                 <RadarChart data={radarData}>
                   <PolarGrid stroke="var(--border)" />
                   <PolarAngleAxis dataKey="skill" tick={{ fill: "var(--text-muted)", fontSize: 10 }} />
-                  <Radar dataKey="score" fill="var(--accent)" fillOpacity={0.2} stroke="var(--accent)" strokeWidth={1.5} />
+                  <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />
+                  <Radar dataKey="score" fill="var(--accent)" fillOpacity={0.2} stroke="var(--accent)" strokeWidth={1.5} dot={{ r: 4, fill: "var(--accent)" }} />
                 </RadarChart>
               </ResponsiveContainer>
             </div>
@@ -798,10 +806,30 @@ export default function Dashboard() {
           </div>
         </section>
 
-        {/* Jobs Section */}
+        {/* AI Recommended Job Roles */}
+        {results.recommended_jobs && results.recommended_jobs.length > 0 && (
+          <section className="reveal-section">
+            <p className="section-label flex items-center gap-2 mb-4">
+              <Target size={11} /> AI Recommended Job Roles (Skill-Matched)
+            </p>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {results.recommended_jobs.map((job, i) => (
+                <div key={i} className="card ring-1 ring-[var(--accent)] ring-opacity-20 hover:ring-opacity-100 transition-all">
+                  <div className="flex items-start justify-between mb-2">
+                    <p className="font-semibold text-[var(--text)] text-sm">{job.title}</p>
+                    <span className="text-[10px] font-black px-2 py-0.5 rounded-sm bg-[var(--accent)] text-white">{job.match_percentage}% Match</span>
+                  </div>
+                  <p className="text-xs text-[var(--text-muted)] leading-relaxed italic border-l-2 pl-2" style={{ borderLeftColor: "var(--accent)" }}>&ldquo;{job.why}&rdquo;</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Live Jobs Section */}
         <section className="reveal-section">
           <p className="section-label flex items-center gap-2 mb-4">
-            <Briefcase size={11} /> Jobs Matching Your Current Skills
+            <Briefcase size={11} /> Live Openings (Remotive)
           </p>
           {jobsLoading ? (
             <div className="flex items-center gap-3 p-6 border border-[var(--border)]">

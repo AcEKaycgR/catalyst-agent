@@ -57,7 +57,7 @@ export async function POST(req: Request) {
     });
 
     if (!response.ok) {
-      return NextResponse.json({ error: `Could not fetch URL (${response.status})` }, { status: 400 });
+      return NextResponse.json({ error: `Could not fetch this URL (${response.status}). Please verify the URL, or simply copy-paste the JD manually.` }, { status: 400 });
     }
 
     const html = await response.text();
@@ -65,12 +65,11 @@ export async function POST(req: Request) {
     const jdText = extractJDSection(text);
 
     if (jdText.trim().length < 100) {
-      return NextResponse.json({ error: "Could not extract job description from this URL. Please paste the JD manually." }, { status: 400 });
+      return NextResponse.json({ error: "Could not extract job description from this URL. Please verify the URL, or simply copy-paste the JD manually." }, { status: 400 });
     }
 
     return NextResponse.json({ text: jdText });
   } catch (e: unknown) {
-    const msg = e instanceof Error ? e.message : String(e);
-    return NextResponse.json({ error: `Failed to fetch URL: ${msg.substring(0, 100)}` }, { status: 500 });
+    return NextResponse.json({ error: `Failed to fetch URL. Security policies might block automated access. Please copy-paste the JD manually.` }, { status: 500 });
   }
 }

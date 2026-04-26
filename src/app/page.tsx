@@ -8,7 +8,7 @@ import gsap from "gsap";
 import CatalystLogo from "@/components/CatalystLogo";
 
 type Tab = "paste" | "upload";
-type JdTab = "paste" | "url";
+type JdTab = "paste" | "url" | "upload";
 
 interface ATSPreview {
   score: number;
@@ -26,6 +26,7 @@ export default function Home() {
   const [jdUrlLoading, setJdUrlLoading] = useState(false);
   const [jdUrlError, setJdUrlError] = useState<string | null>(null);
   const [pdfFile, setPdfFile] = useState<File | null>(null);
+  const [jdPdfFile, setJdPdfFile] = useState<File | null>(null);
   const [loading, setLoading] = useState(false);
   const [atsPreview, setAtsPreview] = useState<ATSPreview | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -46,6 +47,12 @@ export default function Home() {
     accept: { "application/pdf": [".pdf"] },
     maxFiles: 1,
     onDrop: (files) => { if (files[0]) setPdfFile(files[0]); },
+  });
+
+  const { getRootProps: getJdRootProps, getInputProps: getJdInputProps, isDragActive: isJdDragActive } = useDropzone({
+    accept: { "application/pdf": [".pdf"] },
+    maxFiles: 1,
+    onDrop: (files) => { if (files[0]) setJdPdfFile(files[0]); },
   });
 
   const fetchJdFromUrl = async () => {
@@ -73,7 +80,9 @@ export default function Home() {
     const effectiveJd = jdText.trim();
     if (resumeTab === "paste" && !resumeText.trim()) return setError("Please paste your resume text.");
     if (resumeTab === "upload" && !pdfFile) return setError("Please upload a resume PDF.");
-    if (!effectiveJd) return setError("Please provide the job description (paste or fetch from URL).");
+    if (jdTab === "paste" && !effectiveJd) return setError("Please paste the job description.");
+    if (jdTab === "url" && !effectiveJd) return setError("Please fetch a JD from URL first.");
+    if (jdTab === "upload" && !jdPdfFile) return setError("Please upload a job description PDF.");
 
     setLoading(true);
     setAtsPreview(null);
@@ -83,10 +92,16 @@ export default function Home() {
       let body: FormData | string;
       const headers: Record<string, string> = {};
 
-      if (resumeTab === "upload" && pdfFile) {
+      const hasFileUpload = (resumeTab === "upload" && pdfFile) || (jdTab === "upload" && jdPdfFile);
+
+      if (hasFileUpload) {
         const form = new FormData();
-        form.append("resume", pdfFile);
-        form.append("jd", effectiveJd);
+        if (resumeTab === "upload" && pdfFile) form.append("resume", pdfFile);
+        else form.append("resume_text", resumeText);
+        
+        if (jdTab === "upload" && jdPdfFile) form.append("jd_file", jdPdfFile);
+        else form.append("jd", effectiveJd);
+        
         body = form;
       } else {
         body = JSON.stringify({ resume: resumeText, jd: effectiveJd });
@@ -228,11 +243,12 @@ export default function Home() {
                 <p className="section-label mb-2">Step 2 — Job Description</p>
               </div>
               <div className="flex border-b border-[var(--border)]">
-                {(["paste", "url"] as JdTab[]).map(t => (
+                {(["paste", "url", "upload"] as JdTab[]).map(t => (
                   <button key={t} onClick={() => { setJdTab(t); setJdUrlError(null); setError(null); }}
                     className={`flex-1 py-2.5 px-4 text-[10px] font-bold tracking-wider uppercase transition-colors border-b-2 -mb-px ${jdTab === t ? "border-[var(--accent)] text-[var(--accent)] bg-[var(--bg)]" : "border-transparent text-[var(--text-muted)] hover:text-[var(--text)]"}`}>
                     {t === "paste" ? <span className="flex items-center justify-center gap-1.5"><FileText size={10} /> Paste JD</span>
-                      : <span className="flex items-center justify-center gap-1.5"><Link2 size={10} /> From URL</span>}
+                      : t === "url" ? <span className="flex items-center justify-center gap-1.5"><Link2 size={10} /> From URL</span>
+                      : <span className="flex items-center justify-center gap-1.5"><Upload size={10} /> Upload PDF</span>}
                   </button>
                 ))}
               </div>
@@ -268,6 +284,23 @@ export default function Home() {
                     )}
                     <p className="text-[10px] text-[var(--text-muted)]">Supports LinkedIn, Lever, Greenhouse, Workday, and most job board URLs.</p>
                   </div>
+                ) : jdTab === "upload" ? (
+                  jdPdfFile ? (
+                    <div className="flex items-center justify-between p-3 border border-[var(--accent)] bg-[var(--bg-muted)]">
+                      <div className="flex items-center gap-2">
+                        <CheckCircle2 size={14} className="text-[var(--accent)]" />
+                        <span className="text-sm font-medium text-[var(--text)]">{jdPdfFile.name}</span>
+                        <span className="text-xs text-[var(--text-muted)]">{(jdPdfFile.size / 1024).toFixed(0)} KB</span>
+                      </div>
+                      <button onClick={() => setJdPdfFile(null)} className="text-[var(--text-muted)] hover:text-[var(--danger)]"><X size={14} /></button>
+                    </div>
+                  ) : (
+                    <div {...getJdRootProps()} className={`border-2 border-dashed border-[var(--border)] p-8 text-center cursor-pointer transition-colors ${isJdDragActive ? "border-[var(--accent)] bg-[var(--bg-muted)]" : "hover:border-[var(--accent)]"}`}>
+                      <input {...getJdInputProps()} />
+                      <Upload size={20} className="mx-auto mb-2 text-[var(--text-muted)]" />
+                      <p className="text-sm text-[var(--text-muted)]">{isJdDragActive ? "Drop JD PDF here" : "Drag & drop job description PDF, or click to browse"}</p>
+                    </div>
+                  )
                 ) : (
                   <textarea
                     className="input-field h-32 text-sm"

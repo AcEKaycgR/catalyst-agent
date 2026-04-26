@@ -9,22 +9,19 @@
  *   llama-3.1-8b-instant           :  6K TPM  ← LAST RESORT
  */
 import Groq from "groq-sdk";
+import { getAllRoadmapIds } from "./roadmapMatcher";
 
 const groq = new Groq({ apiKey: process.env.GROQ_API_KEY || "" });
 
 const MODELS = [
-  "meta-llama/llama-4-scout-17b-16e-instruct", // 30K TPM — handles our full calls easily
-  "llama-3.3-70b-versatile",                    // 12K TPM — reliable proven model
-  "openai/gpt-oss-120b",                        // 8K TPM  — best quality, rate-limits fast
-  "qwen/qwen3-32b",                             // 6K TPM  — strong but emits <think> tags
-  "llama-3.1-8b-instant",                       // 6K TPM  — fast last resort
+  "meta-llama/llama-4-scout-17b-16e-instruct", // 30K TPM — PRIMARY
+  "llama-3.3-70b-versatile",                    // 12K TPM — FALLBACK
 ];
 
 // Chat chain: prioritise responsiveness over max quality
 const CHAT_MODELS = [
-  "llama-3.3-70b-versatile",
   "meta-llama/llama-4-scout-17b-16e-instruct",
-  "llama-3.1-8b-instant",
+  "llama-3.3-70b-versatile",
 ];
 
 function cleanJSON(text: string): string {
@@ -48,18 +45,9 @@ async function generateWithRetry(
 ): Promise<string> {
   let lastError: unknown;
   for (const model of MODELS) {
-    // Cap output tokens to stay within free-plan TPM budgets.
-    // TPM = input + output tokens per minute — leave ~40% headroom for input.
-    // llama-4-scout: 30K TPM → 16K output safe
-    // llama-3.3-70b: 12K TPM →  8K output safe
-    // gpt-oss-120b:   8K TPM →  4K output safe (low TPM despite high quality)
-    // qwen3-32b:      6K TPM →  4K output safe
-    // llama-3.1-8b:   6K TPM →  4K output safe
-    const modelMaxTokens =
-      model === "meta-llama/llama-4-scout-17b-16e-instruct" ? Math.min(maxTokens, 16384)
-    : model === "llama-3.3-70b-versatile"                   ? Math.min(maxTokens, 8192)
-    : model === "openai/gpt-oss-120b"                       ? Math.min(maxTokens, 4096)
-    : Math.min(maxTokens, 4096);
+    // Cap output tokens to stay within free-plan TPM budgets and model context limits.
+    // Setting max\_tokens too high (like 8192 or 16384) causes '413 Request Too Large' errors on Groq.
+    const modelMaxTokens = Math.min(maxTokens, 4096);
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
         console.log(`[groq] model=${model} attempt=${attempt + 1} max_tokens=${modelMaxTokens}`);
@@ -159,6 +147,12 @@ export interface EvaluationResult {
     why_this_matters: string;
     quick_wins: string[];
   }[];
+  /** Specific job recommendations based on their evaluated skill level */
+  recommended_jobs: {
+    title: string;
+    match_percentage: number;
+    why: string;
+  }[];
 }
 
 // ─── Resume + JD Analysis ────────────────────────────────────────────────────
@@ -167,17 +161,24 @@ export async function analyzeResumeAndJD(
   resumeText: string,
   jdText: string
 ): Promise<AnalysisResult> {
+  const roadmapsAvailable = getAllRoadmapIds().join(", ");
+
   const system = `You are a principal engineer + senior technical recruiter conducting a structured hiring assessment.
 You deeply read both the resume AND job description, detect the seniority level, and generate interview questions that would actually separate strong candidates from weak ones at that level.
-For interns/juniors: probe fundamentals, reasoning ability, and learning capacity — not just definitions.
-For mid/senior: probe production experience, trade-off thinking, debugging real problems.
-For senior/lead: probe system design, architectural decisions, team/process thinking, cross-functional impact.
+
+CRITICAL INSTRUCTION FOR QUESTIONS:
+Instead of asking basic isolated conceptual questions for a single skill, you MUST generate complex, real-world scenario questions that COMBINE multiple required skills together. Evaluate how the candidate integrates interrelated knowledge (e.g., combining frontend state management with API fetching, caching, and error handling). Even though the output JSON groups questions under a primary 'SkillName', the questions themselves MUST involve cross-domain scenarios testing interdependent skills. Formulate 3 difficulty levels (Easy, Medium, Hard) that reflect these realistic, integrated work situations.
+
+For interns/juniors: probe fundamentals, cross-skill logical reasoning, and learning capacity.
+For mid/senior: probe full-stack or cross-domain production experience, trade-off thinking, debugging interrelated systems.
+For senior/lead: probe system design, interdependent architectural decisions, team/process thinking.
 You ALWAYS return ONLY valid JSON. Never markdown fences. Never prose.`;
 
   const user = `Deeply analyse this resume and job description. You must:
 1. Detect the role seniority level
-2. Score the ATS match SEMANTICALLY (not just keyword overlap — consider synonyms, related tools, transferable skills)
-3. Generate a concept-level assessment plan with questions calibrated to the seniority level
+2. Score the ATS match SEMANTICALLY
+3. Identify ALL of the CRITICAL OR RELEVANT skills required by THIS Job Description (do not arbitrarily limit the number of skills, list all major technical skills required).
+4. Generate an integrated concept-level assessment plan with interdependent scenario questions calibrated to the seniority level
 
 RESUME:
 ${resumeText.substring(0, 4000)}
@@ -254,10 +255,8 @@ STRICT RULES:
     ALL LEVELS:
     - Questions must name specific technologies, patterns, or scenarios from THIS JD
     - Never ask "What is X?" — always ask "How would you...", "Explain why...", "Given [scenario]..."
-    - 1 question per skill may be intentionally slightly outside JD scope to probe learning ability and depth
 11. question_context: for each question, state the concept it targets and the SPECIFIC cognitive skill being tested
-    (e.g. "debugging" not just "React", "architectural reasoning" not just "trade-offs")
-12. recommended_roadmaps: 1-3 most relevant from: frontend, backend, devops, react, nodejs, python, java, android, ai-engineer
+12. recommended_roadmaps: 1-3 MOST RELEVANT roadmaps EXACTLY chosen from this list (do not invent names): [${roadmapsAvailable}]
 13. Return ONLY the JSON object — no markdown, no explanation, no prose`;
 
   // Need more tokens for concept_map + question_context + full question set
@@ -274,7 +273,106 @@ STRICT RULES:
   }
 }
 
-// ─── Evaluation + Plan ───────────────────────────────────────────────────────
+// ─── Evaluation + Plan (Chunked Tasks) ───────────────────────────────────────────────────────
+
+async function evaluateSingleSkill(
+  qa: { skill: string; questions: string[]; answers: string[] },
+  concepts: string[],
+  roleLevel: string,
+  jdText: string
+) {
+  const qaSummary = `=== ${qa.skill} ===\\n  Sub-concepts: ${concepts.join(", ")}\\n` +
+    qa.questions.map((q, i) => `Q (${["Easy","Medium","Hard"][i] || "Hard"}): ${q}\\nA: ${qa.answers[i] || "SKIP/UNKNOWN"}`).join("\\n");
+
+  const system = `You are a hiring evaluator giving precise feedback. Return ONLY JSON. If the user answered "SKIP" or "I don't know" or gave a blank answer, give them a score of 0, state they skipped it, and mark all tested concepts as gaps. NEVER throw JSON parse errors.`;
+  
+  const user = `Evaluate this specific skill assessment for a ${roleLevel} role.
+JD Context: ${jdText.substring(0, 1000)}
+
+ASSESSMENT:
+${qaSummary}
+
+Return a JSON object with this exact structure:
+{
+  "skill": "${qa.skill}",
+  "score": 6,
+  "proficiency_level": "Intermediate",
+  "strengths": ["string"],
+  "gaps": ["string"],
+  "reasoning": "string",
+  "specific_knowledge_gaps": ["string"],
+  "recommended_subtopics": ["string"],
+  "concept_mastery": [
+    {"concept": "string", "mastery": "known|partial|gap|not_assessed", "evidence": "string"}
+  ]
+}
+If they skipped answers, score=0, mastery="gap", evidence="Skipped by candidate".`;
+
+  const text = cleanJSON(await generateWithRetry(system, user, 4096));
+  try { return JSON.parse(text); } catch { return null; }
+}
+
+async function generateOverallSummary(
+  evaluations: any[],
+  missingSkills: string[],
+  adjacentSkills: string[],
+  roleLevel: string,
+  jdText: string
+) {
+  const evalSummary = evaluations.map(e => `${e.skill}: ${e.score}/10 - Gaps: ${(e.gaps || []).join(", ")}`).join("\\n");
+  const system = `You are a principal tech recruiter. Summarize the candidate's skills and recommend jobs based on their current actual level. The 'overall_summary' and 'mentor_debrief' MUST be highly detailed, comprehensive, and multi-paragraph (at least 3 paragraphs each), providing extremely deep insight and specific examples. Return ONLY valid JSON.`;
+  const user = `Target Role: ${roleLevel}\nJD: ${jdText.substring(0, 1000)}\n\nEvaluations:\n${evalSummary}\nMissing: ${missingSkills.join(", ")}\nAdjacent: ${adjacentSkills.join(", ")}\n
+Return exactly this JSON:
+{
+  "overall_readiness": 50,
+  "overall_summary": "string",
+  "calibration_note": "string",
+  "mentor_debrief": "string",
+  "recommended_jobs": [
+    { "title": "Junior Frontend Developer", "match_percentage": 85, "why": "Matches their verified React basics despite missing Senior TS skills." }
+  ]
+}`;
+
+  const text = cleanJSON(await generateWithRetry(system, user, 4096));
+  try { return JSON.parse(text); } catch {
+    return { overall_readiness: 0, overall_summary: "Summary failed", calibration_note: "", mentor_debrief: "", recommended_jobs: [] };
+  }
+}
+
+async function generateLearningPlanForSkill(
+  item: { skill: string; reason: string },
+  evaluations: any[],
+  roleLevel: string,
+  jdText: string
+) {
+  const evalMatch = evaluations.find(e => e.skill === item.skill);
+  const gapContext = evalMatch ? `Identified Gaps: ${(evalMatch.specific_knowledge_gaps || []).join(", ")}` : "Status: Missing from JD entirely or an adjacent quick win.";
+  const system = `You are a career mentor. Generate a highly detailed, personalized learning plan for one specific skill based on the candidate's actual gaps/needs. Return ONLY JSON.`;
+  
+  const user = `Create a learning plan for: ${item.skill}
+Reason: ${item.reason}
+Context: ${gapContext}
+JD Context: ${jdText.substring(0, 800)}
+
+Return exactly this JSON:
+{
+  "skill": "${item.skill}",
+  "priority": "High",
+  "roadmap_id": "choose most relevant from: frontend, backend, devops, react, nodejs, python, java, android, ai-engineer",
+  "topics": ["string"],
+  "concept_sequence": [{"concept": "string", "action": "string", "why": "string"}],
+  "resources": [{"title": "string", "url": "string", "type": "docs|course|article|video"}],
+  "projects": [{"title": "string", "description": "string", "skills_practiced": ["string"]}],
+  "time_estimate": "string",
+  "adjacent_to": "string",
+  "prerequisites": ["string"],
+  "why_this_matters": "string",
+  "quick_wins": ["string"]
+}`;
+
+  const text = cleanJSON(await generateWithRetry(system, user, 4096));
+  try { return JSON.parse(text); } catch { return null; }
+}
 
 export async function evaluateAndPlan(
   skillQAs: { skill: string; questions: string[]; answers: string[] }[],
@@ -284,170 +382,40 @@ export async function evaluateAndPlan(
   roleLevel: string = "mid",
   jdText: string = ""
 ): Promise<EvaluationResult> {
-  const qaSummary = skillQAs
-    .map(s => {
-      const concepts = conceptMap[s.skill]
-        ? `  Sub-concepts to evaluate against: ${conceptMap[s.skill].join(", ")}\n`
-        : "";
-      return `=== ${s.skill} ===\n${concepts}` +
-        s.questions.map((q, i) =>
-          `Q (${["Easy","Medium","Hard"][i] || "Hard"}): ${q}\nA: ${s.answers[i] || "(not answered — recorded as gap)"}`
-        ).join("\n");
-    })
-    .join("\n\n");
+  // Phase A: Evaluate each skill
+  const rawEvaluations = await Promise.all(
+    skillQAs.map(qa => evaluateSingleSkill(qa, conceptMap[qa.skill] || [], roleLevel, jdText))
+  );
+  const validEvaluations = rawEvaluations.filter(e => e !== null);
 
-  // Role-level scoring calibration context
-  const levelContext: Record<string, string> = {
-    intern: `ROLE LEVEL: Intern / Entry-level student.
-SCORING CALIBRATION:
-- Score 7-10: Explains fundamentals clearly from first principles, shows curiosity and learning ability, can reason through problems even if inexperienced
-- Score 4-6: Knows the basics from coursework but needs prompting or gives textbook-only answers
-- Score 1-3: Cannot explain the concept even at a high level, misses fundamental mental models
-- IMPORTANT: Do NOT penalise for lack of production experience — interns are expected to learn. Reward reasoning ability and intellectual curiosity.
-- overall_readiness 40-70 is normal for a strong intern candidate`,
+  // Phase B: Overall Summary & Recommended Jobs
+  const summaryCall = await generateOverallSummary(validEvaluations, missingSkills, adjacentSkills, roleLevel, jdText);
 
-    junior: `ROLE LEVEL: Junior Developer (0-2 years).
-SCORING CALIBRATION:
-- Score 7-10: Demonstrates real project experience, can debug independently, shows growth beyond tutorials
-- Score 4-6: Has used the technology but relies on copy-paste patterns, struggles with edge cases
-- Score 1-3: Theoretical-only, hasn't applied the skill in a real project
-- overall_readiness 35-65 is normal for a junior role`,
+  // Phase C: Learning Plans (Take up to top 5 missing/adjacent/weak skills to prevent overloading)
+  const skillsNeedingPlan = [
+    ...missingSkills.map(skill => ({ skill, reason: "Missing from JD" })),
+    ...adjacentSkills.map(skill => ({ skill, reason: "Adjacent quick win" })),
+    ...validEvaluations.filter(e => e.score < 8).map(e => ({ skill: e.skill, reason: `Assessed score: ${e.score}/10` }))
+  ];
+  
+  // Deduplicate by skill name
+  const uniqueSkillsNeedingPlan = Array.from(new Map(skillsNeedingPlan.map(item => [item.skill, item])).values());
+  const topPlansToGenerate = uniqueSkillsNeedingPlan.slice(0, 6);
 
-    mid: `ROLE LEVEL: Mid-level Developer (2-5 years).
-SCORING CALIBRATION:
-- Score 7-10: Understands production-scale patterns, can make trade-off decisions, has debugged real issues
-- Score 4-6: Working knowledge but significant production gaps — would need mentoring on the harder parts
-- Score 1-3: Junior-level understanding for a mid-level requirement
-- overall_readiness 40-70 is typical here`,
+  const rawPlans = await Promise.all(
+    topPlansToGenerate.map(p => generateLearningPlanForSkill(p, validEvaluations, roleLevel, jdText))
+  );
+  const validPlans = rawPlans.filter(p => p !== null);
 
-    senior: `ROLE LEVEL: Senior Engineer.
-SCORING CALIBRATION:
-- Score 8-10: Architectural-level thinking, explains WHY certain approaches fail at scale, can mentor others
-- Score 5-7: Good practical experience but missing the depth expected at senior level — can do the work but wouldn't drive architectural decisions
-- Score 1-4: Mid-level understanding for a senior requirement — significant gap
-- overall_readiness 50-75 is realistic even for a strong senior candidate who lacks some listed stack items`,
-
-    lead: `ROLE LEVEL: Tech Lead / Staff / Principal.
-SCORING CALIBRATION:
-- Score 8-10: Systems-thinking, can make cross-team decisions, knows trade-offs across entire product/infra layers
-- Score 5-7: Strong individual contributor depth but not yet leading teams or making architectural calls
-- Score 1-4: Senior-level understanding for a lead requirement
-- overall_readiness 40-65 is normal — lead roles rarely have candidates who know every tool`,
+  return {
+    evaluations: validEvaluations,
+    overall_readiness: summaryCall.overall_readiness || 0,
+    overall_summary: summaryCall.overall_summary || "Evaluation complete.",
+    calibration_note: summaryCall.calibration_note || "",
+    mentor_debrief: summaryCall.mentor_debrief || "",
+    recommended_jobs: summaryCall.recommended_jobs || [],
+    learning_plan: validPlans
   };
-
-  const scoringContext = levelContext[roleLevel] || levelContext["mid"];
-  const jdContext = jdText ? `JOB DESCRIPTION CONTEXT (use this to make evaluation JD-specific):\n${jdText.substring(0, 1500)}` : "";
-
-  const system = `You are a hiring panel evaluator who gives SPECIFIC, HONEST, ROLE-CALIBRATED feedback.
-You name exact sub-concepts demonstrated or missed. You never write vague feedback like "needs more practice".
-You calibrate scoring against what's realistic for the role level — you don't crush interns for not knowing distributed systems.
-Return ONLY valid JSON. No markdown fences. No prose.`;
-
-  const user = `Evaluate these technical interview answers with surgical precision. Then generate a personalised, JD-specific learning plan.
-
-${scoringContext}
-
-${jdContext}
-
-SKILL ASSESSMENT Q&A:
-${qaSummary}
-
-MISSING SKILLS (required by JD, not on resume — include in learning plan even if not assessed): ${missingSkills.join(", ") || "none"}
-ADJACENT SKILLS (learnable given their background — prioritise in plan): ${adjacentSkills.join(", ") || "none"}
-
-Return a JSON object with EXACTLY this structure:
-{
-  "evaluations": [
-    {
-      "skill": "React",
-      "score": 6,
-      "proficiency_level": "Intermediate",
-      "strengths": [
-        "Correctly described useState/useEffect with dependency array semantics — shows real project experience",
-        "Understood component composition — referenced props drilling problem unprompted"
-      ],
-      "gaps": [
-        "Server state — said 'fetch in useEffect' which is the anti-pattern this JD's TanStack Query requirement directly targets",
-        "No mention of performance tools (React.memo, DevTools profiler, virtualisation)"
-      ],
-      "reasoning": "3-4 sentences: what specifically in their answers shows their level, what the JD requires at this role level, and whether the gap is bridgeable quickly. Reference the role level when scoring.",
-      "specific_knowledge_gaps": [
-        "Said 'useState for both server and client state' — reveals no mental model separation, will introduce bugs at scale",
-        "Could not name stale-while-revalidate — core TanStack Query concept directly asked in JD",
-        "No mention of React.lazy / code-splitting despite bundle performance being in JD"
-      ],
-      "recommended_subtopics": ["TanStack Query server state mental model", "React.memo + useCallback decision matrix", "React DevTools profiler workflow"],
-      "concept_mastery": [
-        {"concept": "hooks lifecycle & closure traps", "mastery": "partial", "evidence": "Described useEffect correctly but missed stale closure pitfall when asked"},
-        {"concept": "server vs client state mental model", "mastery": "gap", "evidence": "Explicitly said 'I use useState for both' — conflates the two"},
-        {"concept": "performance (memo/callback/virtualisation)", "mastery": "gap", "evidence": "No performance tools mentioned in any answer"},
-        {"concept": "reconciliation & virtual DOM", "mastery": "known", "evidence": "Correctly explained key prop importance for list reconciliation"},
-        {"concept": "patterns (compound/render-props)", "mastery": "not_assessed", "evidence": "Not covered in this session"}
-      ]
-    }
-  ],
-  "overall_readiness": 52,
-  "overall_summary": "2-3 sentences naming the specific role from the JD. Say what kind of engineer they are RIGHT NOW, what level they map to, and the single most critical gap for this specific role. Be specific — name the role, name the gap.",
-  "calibration_note": "One honest sentence about whether the candidate accurately judges their own level. Reference a specific skill where their self-assessment differs from the evidence.",
-  "mentor_debrief": "4-6 sentences written directly TO the candidate. Must feel human — like a senior engineer gave this verbally after the interview. Reference SPECIFIC things they said (quote them if possible). Name one thing that genuinely impressed you. Name the one thing that would cost them this job. Give one concrete action for this week. No corporate language. No hedging.",
-  "learning_plan": [
-    {
-      "skill": "TypeScript",
-      "priority": "Critical",
-      "roadmap_id": "frontend",
-      "topics": ["Type Inference & Widening", "Generics & Constraints", "Utility Types (Partial/Pick/Omit/Record)", "TypeScript with React", "strict tsconfig"],
-      "concept_sequence": [
-        {"concept": "Type inference & basic annotations", "action": "Read TS Handbook Ch 1-3, add types to 5 existing JS functions in your current project", "why": "Your answer showed you write 'any' to escape the type system — this is the fix"},
-        {"concept": "Generics with constraints", "action": "Build a type-safe API fetch wrapper: fetchData<T>(url): Promise<Result<T, Error>>", "why": "JD requires generics in a FinTech context — you couldn't answer the generic function question"},
-        {"concept": "Utility types in React component props", "action": "Refactor 3 component interfaces using Partial/Pick/Omit instead of manual copy-paste", "why": "Asked directly in assessment, your answer was 'I use interface and copy the properties'"}
-      ],
-      "resources": [
-        {"title": "TypeScript Official Handbook", "url": "https://www.typescriptlang.org/docs/handbook/", "type": "docs"},
-        {"title": "Total TypeScript — free exercises by Matt Pocock", "url": "https://www.totaltypescript.com/tutorials/beginners-typescript", "type": "course"},
-        {"title": "TypeScript Deep Dive (free book)", "url": "https://basarat.gitbook.io/typescript/", "type": "docs"}
-      ],
-      "projects": [
-        {
-          "title": "Type-safe FinTech API Client",
-          "description": "Build a fully typed REST client for a fictional transactions API. Use generics for request/response shapes, discriminated unions for error states, Partial<T> for PATCH payloads, and strict tsconfig. This directly mirrors how TypeScript is used in the target role — not a CRUD to-do app.",
-          "skills_practiced": ["Generics", "Utility Types", "Discriminated Unions", "strict mode"]
-        }
-      ],
-      "time_estimate": "3 weeks",
-      "adjacent_to": "JavaScript",
-      "prerequisites": ["JavaScript ES6+ (async/await, destructuring, modules — must be solid first)"],
-      "why_this_matters": "The JD says strict mode TypeScript is non-negotiable. Your JS skills transfer directly — this is the highest-ROI gap to close first.",
-      "quick_wins": [
-        "Add TypeScript to your existing project with allowJs:true — don't rewrite, just add",
-        "Type one React component's props — takes 10 minutes",
-        "Run npx tsc --strict on your existing JS and read what breaks"
-      ]
-    }
-  ]
-}
-
-STRICT RULES:
-1. score: 0-10 integer calibrated to the ROLE LEVEL above — not absolute. See scoring calibration.
-2. concept_mastery: for EVERY sub-concept listed in the concept_map for this skill, assign a mastery level.
-   "known" = clearly demonstrated. "partial" = shown with gaps. "gap" = asked or relevant but clearly missing. "not_assessed" = not covered.
-   Evidence must quote or reference the actual answer — not generic.
-3. specific_knowledge_gaps: EXACT sub-concepts missed. Format: "[what they said/did] reveals [specific gap]"
-4. gaps in evaluations: reference the JD requirement — "said X which is the anti-pattern this JD's Y requirement directly targets"
-5. mentor_debrief: must feel human. Quote specific answers. No bullet points. Direct address "you".
-6. concept_sequence: 3 ordered steps per skill. Actions: 30-min exercises or specific resources. WHY must reference what the assessment revealed — not generic.
-7. projects.description: must reference THIS specific role/industry from the JD — not a generic CRUD app.
-8. roadmap_id: choose the MOST specific match from: frontend, backend, devops, react, nodejs, python, java, android, ai-engineer
-9. overall_readiness: 0-100, calibrated to role level. Be honest — do not inflate.
-10. Return ONLY the JSON object.`;
-
-  // evaluation + plan is detailed — needs higher token limit
-  const text = cleanJSON(await generateWithRetry(system, user, 16384));
-  try {
-    return JSON.parse(text);
-  } catch {
-    console.error("[evaluateAndPlan] JSON parse failed:", text.substring(0, 500));
-    return { evaluations: [], overall_readiness: 0, overall_summary: "Evaluation failed.", calibration_note: "", mentor_debrief: "", learning_plan: [] };
-  }
 }
 
 // ─── AI Chat Advisor ─────────────────────────────────────────────────────────

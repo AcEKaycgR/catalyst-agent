@@ -36,10 +36,13 @@ export async function POST(req: Request) {
 
     if (contentType.includes("multipart/form-data")) {
       const form = await req.formData();
-      const file = form.get("resume") as File | null;
-      jdText = (form.get("jd") as string) || "";
+      const file = form.get("resume") as File | string | null;
+      const jdContent = form.get("jd");
+      const jdFile = form.get("jd_file") as File | null;
+      
+      jdText = typeof jdContent === "string" ? jdContent : "";
 
-      if (file) {
+      if (file && typeof file !== "string") {
         const buffer = Buffer.from(await file.arrayBuffer());
         const parsed = await parseResumePDF(buffer);
         resumeText = parsed?.rawText || "";
@@ -48,6 +51,15 @@ export async function POST(req: Request) {
           const result = await pdfParse(buffer);
           resumeText = result.text;
         }
+      } else if (typeof file === "string") {
+        resumeText = file;
+      }
+
+      if (jdFile) {
+        const buffer = Buffer.from(await jdFile.arrayBuffer());
+        const { default: pdfParse } = await import("pdf-parse");
+        const result = await pdfParse(buffer);
+        jdText = result.text;
       }
     } else {
       const body = await req.json();

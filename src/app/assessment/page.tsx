@@ -41,6 +41,7 @@ export default function Assessment() {
   const [showHint, setShowHint] = useState(false);
   const [shortAnswerWarning, setShortAnswerWarning] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
 
@@ -50,7 +51,7 @@ export default function Assessment() {
     const parsed: AssessmentData = JSON.parse(saved);
     setData(parsed);
 
-    const assessable = Object.keys(parsed.assessment_questions || {}).slice(0, 5);
+    const assessable = Object.keys(parsed.assessment_questions || {});
     setSkills(assessable);
 
     if (assessable.length === 0) {
@@ -72,14 +73,21 @@ export default function Assessment() {
   }, [router]);
 
   useEffect(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
-    }
-    const lastMsg = scrollRef.current?.lastElementChild;
+    const scrollToBottom = () => {
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    };
+    
+    // Smooth scroll into view after tiny delay (to let GSAP register)
+    const t1 = setTimeout(scrollToBottom, 50);
+    const t2 = setTimeout(scrollToBottom, 200); // Safety fallback
+
+    const lastMsg = scrollRef.current?.lastElementChild?.previousElementSibling; // skip the dummy ref div
     if (lastMsg) {
-      gsap.from(lastMsg, { y: 10, duration: 0.3, clearProps: "transform" });
+       gsap.fromTo(lastMsg, { y: 15, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power2.out", clearProps: "all" });
     }
-  }, [messages]);
+    
+    return () => { clearTimeout(t1); clearTimeout(t2); };
+  }, [messages, submitting, showHint]);
 
   // Reset hint/warning when question changes
   useEffect(() => {
@@ -427,6 +435,7 @@ export default function Assessment() {
             </div>
           </div>
         )}
+        <div ref={messagesEndRef} className="h-4" />
       </div>
 
       {/* Short answer warning */}
