@@ -1,0 +1,32 @@
+Junior Frontend Developer
+Company: GrowthHive Digital
+Location: Pune (Hybrid, 3 days/week in office)
+Experience: 0–1 year (fresh graduates welcome)
+
+About the Role:
+We're looking for a Junior Frontend Developer to join our growing product team. If you're passionate about building beautiful, functional web interfaces and eager to grow fast, this role is for you.
+
+Responsibilities:
+- Build responsive UI components using HTML, CSS, and JavaScript
+- Work with React to develop and maintain feature pages
+- Fix bugs and improve performance under guidance from senior developers
+- Participate in daily stand-ups and bi-weekly sprint reviews
+
+Required Skills:
+- HTML5 and CSS3 — solid foundation, responsive layout
+- JavaScript — DOM manipulation, basic ES6+ (arrow functions, destructuring, fetch)
+- React — component lifecycle, useState, useEffect (self-study or coursework accepted)
+- Willingness to learn and ask questions
+
+Nice to Have:
+- TypeScript basics
+- Basic REST API consumption (fetch or axios)
+- Git (basic branching and PRs)
+
+What You'll Learn Here:
+- React best practices and production patterns
+- Code review culture
+- TypeScript and modern JS tooling
+- UI testing with Jest and React Testing Library
+
+Salary: 4–7 LPA (based on assessment)

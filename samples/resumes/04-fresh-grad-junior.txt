@@ -1,0 +1,27 @@
+Sneha Patel
+Fresh Graduate — Computer Science, 2024
+Email: sneha.patel@example.com | Portfolio: snehapatel.netlify.app
+
+SKILLS
+Languages: Python (strongest), C++ (coursework), Java (coursework)
+Web: HTML, CSS, JavaScript (self-study), React (self-study, 3 months)
+Other: Basic SQL, Git (basics), competitive programming
+
+PROJECTS
+Personal Portfolio Website (HTML/CSS/JS)
+  - Built fully responsive portfolio with custom CSS grid layout
+  - Dark mode toggle implemented with CSS variables and localStorage
+
+Weather App (React)
+  - Fetched live weather data from OpenWeatherMap API
+  - Used useState and useEffect hooks, basic error handling
+  - Deployed on Netlify
+
+EDUCATION
+B.Sc Computer Science, Pune University — CGPA 8.1/10 (2020–2024)
+Relevant coursework: Data Structures, DBMS, Operating Systems, Computer Networks, Web Technologies
+
+ACHIEVEMENTS
+  - CodeChef 3-star rated (max 1756)
+  - Completed "100 Days of Code" challenge (Python)
+  - Participated in Smart India Hackathon 2023 (team of 4, reached finals)

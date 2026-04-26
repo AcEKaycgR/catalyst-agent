@@ -1,0 +1,25 @@
+Vikram Singh
+Data Scientist — 4 Years Experience
+Email: vikram.singh@example.com | LinkedIn: linkedin.com/in/vikramsingh
+
+SKILLS
+ML/DL: scikit-learn, pandas, numpy, TensorFlow (basics), PyTorch (basics)
+Languages: Python (expert), SQL (advanced)
+Stats: Statistical analysis, hypothesis testing, A/B testing, regression
+Deployment: Flask API for model serving (basic)
+Tools: Jupyter, Git, Tableau, BigQuery
+
+EXPERIENCE
+Senior Data Scientist — PhonePe (2021–present)
+  - Built churn prediction model (LightGBM + feature engineering) at 87% accuracy; integrated via Flask REST API
+  - Developed customer segmentation pipeline using KMeans + PCA (5M+ customer dataset)
+  - Ran 12 A/B tests for product team; built automated reporting in Python + Tableau
+  - Mentored 2 junior data scientists on experiment design and statistical significance
+
+Data Scientist — Flipkart (2020–2021)
+  - Built demand forecasting model with ARIMA + XGBoost ensemble (reduced forecast error by 22%)
+  - Created automated ETL pipeline in Python + SQL for feature engineering
+
+EDUCATION
+M.Tech Data Science, IIT Bombay — 8.9 CGPA (2018–2020)
+B.Tech Electronics, NIT Trichy — 8.3 CGPA (2014–2018)

@@ -1,0 +1,252 @@
+{
+  "evaluations": [
+    {
+      "skill": "React",
+      "score": 6,
+      "proficiency_level": "Intermediate",
+      "strengths": [
+        "Proposed Web Vitals instrumentation with PerformanceObserver, showing familiarity with real‑world performance metrics",
+        "Integrated Lighthouse CI gates into GitHub Actions, demonstrating experience with automated quality enforcement"
+      ],
+      "gaps": [
+        "No mention of runtime React optimizations such as React.memo, useCallback, or virtualization which the JD expects for large‑scale UI performance",
+        "Did not address code‑splitting (React.lazy, Suspense) or bundle analysis, both listed in the role’s performance responsibilities",
+        "Accessibility performance (e.g., ARIA, focus management) was omitted despite being a core JD requirement"
+      ],
+      "reasoning": "The answer shows solid individual knowledge of monitoring tools and CI integration, which aligns with a Staff‑level contributor. However, the JD expects a lead who can set cross‑team performance standards, including bundle‑size strategies and runtime memoization. The missing runtime‑optimisation concepts keep the score in the 5‑7 band, indicating depth but not full architectural ownership.",
+      "specific_knowledge_gaps": [
+        "\"I’d run a quarterly Profiler session\" reveals no ongoing runtime optimisation process such as memoization or virtualization",
+        "\"Set up automated Lighthouse CI gates\" reveals a focus on static metrics only, missing dynamic bundle‑size and code‑splitting concerns",
+        "No reference to React.lazy / Suspense indicates a gap in code‑splitting knowledge required by the JD"
+      ],
+      "recommended_subtopics": [
+        "React.memo, useCallback, and useMemo decision matrix",
+        "Virtualization libraries (react-window, react-virtualized) for large lists",
+        "Code‑splitting with React.lazy, Suspense, and bundle analysis tools"
+      ],
+      "concept_mastery": [
+        {
+          "concept": "Performance monitoring (Web Vitals, Lighthouse CI)",
+          "mastery": "partial",
+          "evidence": "Proposed Web Vitals per route and Lighthouse CI gates but omitted ongoing runtime metrics"
+        },
+        {
+          "concept": "Runtime optimisation (memo, virtualization, code‑splitting)",
+          "mastery": "gap",
+          "evidence": "Did not mention React.memo, useCallback, or lazy loading at all"
+        },
+        {
+          "concept": "Accessibility performance",
+          "mastery": "not_assessed",
+          "evidence": "No answer touched on ARIA, focus management, or screen‑reader metrics"
+        },
+        {
+          "concept": "Component design patterns (compound, render‑props)",
+          "mastery": "known",
+          "evidence": "Implied understanding of route‑level components when describing per‑route metrics"
+        },
+        {
+          "concept": "Cross‑team standards (ADR, governance)",
+          "mastery": "partial",
+          "evidence": "Mentioned enforcement via CI gates but no broader governance model"
+        }
+      ]
+    },
+    {
+      "skill": "TypeScript",
+      "score": 7,
+      "proficiency_level": "Advanced",
+      "strengths": [
+        "Correctly identified module augmentation to patch missing generic constraints",
+        "Suggested upstream PR and test‑file validation with tsd/dtslint, showing awareness of ecosystem hygiene"
+      ],
+      "gaps": [
+        "Did not discuss strict tsconfig settings or how to enforce them across the monorepo",
+        "Utility types (Partial, Pick, Omit) were not referenced despite being a JD staple",
+        "No mention of automated type‑checking in CI beyond the one test file"
+      ],
+      "reasoning": "The candidate demonstrates strong individual depth in TypeScript tooling and community interaction, fitting the 5‑7 band. The Staff FE role, however, expects the ability to define org‑wide type policies and to champion advanced generic patterns, which are only partially shown. Hence the score of 7 reflects solid IC expertise but limited architectural influence.",
+      "specific_knowledge_gaps": [
+        "\"use declare module augmentation\" reveals no experience with strict tsconfig enforcement across teams",
+        "Absence of \"Partial/Pick/Omit\" in the answer reveals a gap in utility‑type fluency required for large component libraries",
+        "\"Add a lint rule\" mentions linting but not type‑checking integration in CI pipelines"
+      ],
+      "recommended_subtopics": [
+        "Strict compiler options (noImplicitAny, strictNullChecks, exactOptionalPropertyTypes)",
+        "Advanced generics with constraints and conditional types",
+        "Utility types and their use in React component props"
+      ],
+      "concept_mastery": [
+        {
+          "concept": "Module augmentation",
+          "mastery": "known",
+          "evidence": "Suggested declare module augmentation to add missing constraint"
+        },
+        {
+          "concept": "Generic constraints",
+          "mastery": "partial",
+          "evidence": "Identified missing constraint but did not demonstrate writing a constrained generic"
+        },
+        {
+          "concept": "Testing type definitions (tsd/dtslint)",
+          "mastery": "known",
+          "evidence": "Proposed a test file to validate the augmentation"
+        },
+        {
+          "concept": "Strict tsconfig enforcement",
+          "mastery": "gap",
+          "evidence": "No mention of strict mode or how to roll it out team‑wide"
+        },
+        {
+          "concept": "Utility types (Partial, Pick, Omit, Record)",
+          "mastery": "gap",
+          "evidence": "Did not reference any utility type in the solution"
+        }
+      ]
+    },
+    {
+      "skill": "Frontend Architecture",
+      "score": 5,
+      "proficiency_level": "Intermediate",
+      "strengths": [
+        "Started with a concrete audit of existing CSS values, showing data‑driven approach",
+        "Proposed design tokens, pilot squad, ADR documentation, and 1:1 stakeholder buy‑in"
+      ],
+      "gaps": [
+        "No plan for org‑wide governance, versioning, or CI enforcement of the new token system",
+        "Did not address accessibility considerations or how the CSS system integrates with the existing component library",
+        "Missing discussion of design‑system ownership and cross‑squad alignment, both explicit JD requirements"
+      ],
+      "reasoning": "The answer reflects a capable individual contributor who can run a small‑scale rollout, but it lacks the systems‑thinking needed for a Staff/Principal engineer who must define standards that span the whole product. The score of 5 captures solid depth without the cross‑team architectural authority the JD expects.",
+      "specific_knowledge_gaps": [
+        "\"Audit of unique color values\" reveals no strategy for token versioning or backward compatibility",
+        "Absence of \"accessibility\" in the rollout plan reveals a gap in inclusive design standards required by the JD",
+        "\"Hold a retro, then roll out\" reveals no formal governance or ADR process beyond a single document"
+      ],
+      "recommended_subtopics": [
+        "Design‑system ownership lifecycle (token governance, versioning, CI linting)",
+        "Cross‑squad ADR process and how to enforce standards at scale",
+        "Accessibility integration into CSS architecture (focus rings, contrast tokens)"
+      ],
+      "concept_mastery": [
+        {
+          "concept": "Design token creation",
+          "mastery": "partial",
+          "evidence": "Proposed audit and token foundation but no versioning or governance"
+        },
+        {
+          "concept": "ADR documentation",
+          "mastery": "known",
+          "evidence": "Mentioned documenting the decision as an ADR"
+        },
+        {
+          "concept": "Cross‑team rollout strategy",
+          "mastery": "gap",
+          "evidence": "Only described pilot and retro, no org‑wide enforcement or CI integration"
+        },
+        {
+          "concept": "Accessibility considerations",
+          "mastery": "not_assessed",
+          "evidence": "No mention of contrast, focus, or ARIA in the CSS system"
+        },
+        {
+          "concept": "Design‑system ownership",
+          "mastery": "gap",
+          "evidence": "Did not discuss who will maintain the token library or how updates propagate"
+        }
+      ]
+    }
+  ],
+  "overall_readiness": 55,
+  "overall_summary": "The candidate is a strong senior frontend engineer with solid TypeScript and React expertise, but they operate more as an individual contributor than a cross‑team architectural leader. For a Staff Frontend Engineer role they map to a high‑performing IC level (score 5‑7) and the single most critical gap is the lack of systems‑thinking around design‑system ownership and runtime performance optimisation.",
+  "calibration_note": "The candidate appears to over‑estimate their architectural impact; they claim they can \"introduce a new CSS system\" without a governance model, yet the evidence shows only a pilot‑phase plan.",
+  "mentor_debrief": "You nailed the practical side of performance monitoring – I liked how you tied Web Vitals to a Lighthouse CI gate and said you’d run quarterly Profiler sessions. Your TypeScript fix was spot‑on, especially the module augmentation and upstream PR. What will keep you from landing this role is the missing big‑picture view: you didn’t talk about how the new CSS tokens will stay consistent across squads or how you’ll enforce bundle‑size budgets with React.lazy. This week, take the token audit you described and write a short ADR that includes versioning, CI linting, and an accessibility checklist. Share that ADR with a teammate and iterate – that will demonstrate the cross‑team ownership the team is looking for.",
+  "learning_plan": [
+    {
+      "skill": "TypeScript",
+      "priority": "Critical",
+      "roadmap_id": "frontend",
+      "topics": [
+        "Type Inference & Widening",
+        "Generics & Constraints",
+        "Utility Types (Partial/Pick/Omit/Record)",
+        "TypeScript with React",
+        "strict tsconfig"
+      ],
+      "concept_sequence": [
+        {
+          "concept": "Type inference & basic annotations",
+          "action": "Read TS Handbook Chapters 1‑3, then add explicit types to five existing JavaScript utility functions in your current project",
+          "why": "Your answer relied on a quick module augmentation; strengthening basic inference will reduce the need for escape‑hatches like 'any'"
+        },
+        {
+          "concept": "Generics with constraints",
+          "action": "Build a type‑safe API fetch wrapper: fetchData<T extends Record<string, any>>(url: string): Promise<Result<T, Error>> and write tsd tests for it",
+          "why": "The JD expects you to author generic utilities; you missed writing a constrained generic in the interview"
+        },
+        {
+          "concept": "Utility types in React component props",
+          "action": "Refactor three existing component prop interfaces to use Partial, Pick, and Omit instead of manual duplication, then run the project through strict mode",
+          "why": "Your interview response never mentioned utility types, yet they are essential for a scalable component library"
+        }
+      ],
+      "resources": [
+        {
+          "title": "Frontend Roadmap — roadmap.sh",
+          "url": "https://roadmap.sh/frontend"
+        },
+        {
+          "title": "TypeScript Official Handbook",
+          "url": "https://www.typescriptlang.org/docs/handbook/",
+          "type": "docs"
+        },
+        {
+          "title": "Total TypeScript — free exercises by Matt Pocock",
+          "url": "https://www.totaltypescript.com/tutorials/beginners-typescript",
+          "type": "course"
+        },
+        {
+          "title": "TypeScript Deep Dive (free book)",
+          "url": "https://basarat.gitbook.io/typescript/",
+          "type": "docs"
+        },
+        {
+          "title": "TypeScript for Beginners",
+          "url": "https://www.youtube.com/watch?v=BwuLxPH8IDs"
+        }
+      ],
+      "projects": [
+        {
+          "title": "Type‑safe FinTech API Client",
+          "description": "Build a fully typed REST client for a fictional transactions API. Use generics for request/response shapes, discriminated unions for error states, and Partial<T> for PATCH payloads. Enforce strict tsconfig and integrate the client into a React hook library. This mirrors the high‑throughput, type‑critical code the target role ships daily.",
+          "skills_practiced": [
+            "Generics",
+            "Utility Types",
+            "Discriminated Unions",
+            "strict mode"
+          ]
+        },
+        {
+          "title": "Accessible Form UI",
+          "description": "Create an accessible form UI using HTML and CSS. (from roadmap.sh projects)"
+        }
+      ],
+      "time_estimate": "3 weeks",
+      "adjacent_to": "JavaScript",
+      "prerequisites": [
+        "JavaScript ES6+ (async/await, destructuring, modules — must be solid first)"
+      ],
+      "why_this_matters": "The JD calls for strict‑mode TypeScript across the codebase; your current answers show workarounds rather than deep type safety, so closing this gap yields the highest ROI for the Staff FE role.",
+      "quick_wins": [
+        "Add a tsconfig.json with \"strict\": true to an existing small project and run `npx tsc --noEmit` to see immediate errors",
+        "Convert one React component's props to a typed interface using `interface Props { … }` and enable `noImplicitAny`",
+        "Run `npx tsd` on the module augmentation you wrote to verify it catches the missing constraint"
+      ],
+      "matchedTopicSlugs": [
+        "uIal-YNBZj87IUQkpesPY",
+        "zNxwUyEsGPseh4i7l052C",
+        "9GxkJoUjCQxG6gx8_3SGV"
+      ]
+    }
+  ]
+}

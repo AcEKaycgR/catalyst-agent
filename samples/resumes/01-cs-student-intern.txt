@@ -1,0 +1,25 @@
+Aryan Mehta
+B.Tech Computer Science — 3rd Year (Expected 2026)
+Email: aryan.mehta@example.com | GitHub: github.com/aryanm
+
+SKILLS
+Languages: Python, Java (basics), JavaScript, HTML, CSS
+Concepts: Data Structures & Algorithms, OOP (coursework), basic recursion and sorting
+
+PROJECTS
+Sorting Algorithm Visualizer (Python + Tkinter)
+  - Built interactive visualizer for bubble sort, merge sort, quicksort
+  - Users can control animation speed and input array size
+  - 200+ GitHub stars
+
+Personal Portfolio Website (HTML/CSS/JavaScript)
+  - Responsive single-page portfolio site
+  - Custom CSS animations, no framework used
+
+EDUCATION
+B.Tech Computer Science, IIT Indore — CGPA 8.4/10 (2022–2026)
+Relevant coursework: Data Structures, Algorithms, OOP in Java, Web Technologies
+
+ACHIEVEMENTS
+  - Qualified ICPC Amritapuri Regional 2023 (Team of 3)
+  - Solved 250+ problems on LeetCode (rating 1640)

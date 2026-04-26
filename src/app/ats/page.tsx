@@ -6,6 +6,7 @@ import {
   CheckCircle2, XCircle, ArrowLeft, Loader2, Wand2,
   ChevronRight, AlertCircle, Lightbulb, ArrowRight,
 } from "lucide-react";
+import CatalystLogo from "@/components/CatalystLogo";
 
 interface ATSData {
   score: number;
@@ -119,7 +120,7 @@ export default function ATSPage() {
               <ArrowLeft size={12} /> Back
             </button>
             <div>
-              <p className="section-label mb-0">ATS Analysis</p>
+              <p className="section-label mb-0 flex items-center gap-1.5"><CatalystLogo size={14} /> ATS Analysis</p>
               <h1 className="text-lg font-black text-[var(--text)]">Resume–JD Keyword Breakdown</h1>
             </div>
           </div>

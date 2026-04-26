@@ -1,0 +1,237 @@
+{
+  "required_skills": [
+    "Python",
+    "Java",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Object Oriented Programming",
+    "Git basics",
+    "Unit testing basics",
+    "Debugging",
+    "Agile/Scrum process",
+    "Code reviews",
+    "Stand‑ups",
+    "Sprint reviews"
+  ],
+  "candidate_skills": [
+    "Python",
+    "Java (basics)",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Object Oriented Programming",
+    "Data Structures & Algorithms",
+    "Recursion",
+    "Sorting algorithms",
+    "Tkinter",
+    "Git (GitHub usage)",
+    "Problem decomposition"
+  ],
+  "missing_skills": [
+    "Unit testing basics",
+    "Agile/Scrum process",
+    "Debugging (formal practice)",
+    "Code reviews",
+    "Stand‑ups",
+    "Sprint reviews"
+  ],
+  "adjacent_skills": [
+    "React",
+    "Node.js",
+    "Flask (Python web framework)",
+    "TypeScript",
+    "PyTest"
+  ],
+  "role_level": "intern",
+  "ats_score": 68,
+  "ats_matched": [
+    "Python",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "Object Oriented Programming",
+    "Git"
+  ],
+  "ats_missing": [
+    "Unit testing",
+    "Agile/Scrum",
+    "Debugging",
+    "Code reviews",
+    "Stand‑ups",
+    "Sprint reviews"
+  ],
+  "ats_feedback": "Your solid foundation in Python, JavaScript, HTML/CSS, and OOP, plus a personal web project, aligns well with the internship. The most important gap is hands‑on experience with unit testing and Agile processes, which you should start practicing.",
+  "concept_map": {
+    "Python": [
+      "standard library basics (os, sys)",
+      "file I/O and exception handling",
+      "list comprehensions & generators",
+      "virtual environments & pip",
+      "unit testing with unittest/pytest",
+      "debugging with pdb",
+      "basic concurrency (threading)"
+    ],
+    "JavaScript": [
+      "ES6 syntax (let/const, arrow functions)",
+      "DOM manipulation and event handling",
+      "asynchronous patterns (promises, async/await)",
+      "module systems (import/export)",
+      "debugging with console and browser devtools",
+      "fetch API basics",
+      "prototype vs class inheritance"
+    ],
+    "HTML/CSS": [
+      "semantic HTML elements",
+      "responsive layout with flexbox/grid",
+      "CSS selector specificity",
+      "media queries for mobile",
+      "CSS animations and transitions",
+      "accessibility basics (ARIA attributes)",
+      "cross‑browser compatibility considerations"
+    ],
+    "Object Oriented Programming": [
+      "encapsulation, inheritance, polymorphism",
+      "class vs prototype in JavaScript",
+      "constructor functions and super()",
+      "method overriding",
+      "basic design patterns (factory, singleton)",
+      "SOLID principles",
+      "UML class diagram basics"
+    ],
+    "Git": [
+      "cloning, committing, pushing",
+      "branching strategies (feature branches)",
+      "pull‑request workflow",
+      "conflict resolution",
+      "rebase vs merge",
+      "gitignore usage",
+      "basic tagging and releases"
+    ]
+  },
+  "assessment_questions": {
+    "Python": [
+      "Explain how you would read a file line by line in Python and why you would use a context manager.",
+      "You have a function defined as `def add_item(item, lst=[]): ...`. Walk through how you'd identify and fix the bug caused by the mutable default argument.",
+      "If you wanted to extend your Sorting Algorithm Visualizer to log execution time and memory usage for each algorithm, how would you structure the new code and what would you research first?"
+    ],
+    "JavaScript": [
+      "Describe event delegation and give an example of how you could apply it on your portfolio site.",
+      "A component on your page sometimes fails to load data because a promise is rejected. How would you debug the issue using browser devtools?",
+      "Design a lightweight client‑side form validation for your portfolio without external libraries; outline the steps and key considerations."
+    ],
+    "HTML/CSS": [
+      "Explain the difference between block‑level and inline elements and how you used CSS to make your portfolio responsive.",
+      "Your layout breaks on a small screen. Walk through how you'd identify the problematic CSS rule and fix it.",
+      "Propose three concrete improvements to make your portfolio more accessible, citing specific HTML attributes and CSS practices."
+    ],
+    "Object Oriented Programming": [
+      "Define encapsulation and illustrate it with a class from your Python visualizer.",
+      "In JavaScript, show how you would implement inheritance for a generic `Chart` class and a specific `BarChart` subclass.",
+      "Discuss the trade‑offs between inheritance and composition when designing reusable UI components for a web app."
+    ],
+    "Git": [
+      "Explain the purpose of a pull request and list the steps you would take to create one on GitHub.",
+      "You encounter a merge conflict in a shared file. Describe how you would resolve it and verify the resolution.",
+      "Suggest a branching strategy for a small team building a web application and justify why it fits the team's workflow."
+    ]
+  },
+  "question_context": {
+    "Python": [
+      {
+        "concept": "file I/O & context managers",
+        "aspect": "fundamental understanding and correct resource handling"
+      },
+      {
+        "concept": "mutable default arguments",
+        "aspect": "debugging and reasoning about Python semantics"
+      },
+      {
+        "concept": "performance instrumentation",
+        "aspect": "design thinking and research planning"
+      }
+    ],
+    "JavaScript": [
+      {
+        "concept": "event delegation",
+        "aspect": "first‑principles reasoning about DOM events"
+      },
+      {
+        "concept": "promise rejection handling",
+        "aspect": "debugging with browser tools"
+      },
+      {
+        "concept": "client‑side validation logic",
+        "aspect": "problem decomposition and implementation planning"
+      }
+    ],
+    "HTML/CSS": [
+      {
+        "concept": "box model & display types",
+        "aspect": "conceptual explanation"
+      },
+      {
+        "concept": "responsive debugging",
+        "aspect": "diagnostic process for layout issues"
+      },
+      {
+        "concept": "web accessibility",
+        "aspect": "evaluation of inclusive design"
+      }
+    ],
+    "Object Oriented Programming": [
+      {
+        "concept": "encapsulation",
+        "aspect": "theoretical definition with concrete example"
+      },
+      {
+        "concept": "prototype‑based inheritance",
+        "aspect": "implementation reasoning in JavaScript"
+      },
+      {
+        "concept": "inheritance vs composition",
+        "aspect": "architectural trade‑off analysis"
+      }
+    ],
+    "Git": [
+      {
+        "concept": "pull‑request workflow",
+        "aspect": "process understanding"
+      },
+      {
+        "concept": "merge conflict resolution",
+        "aspect": "step‑by‑step debugging"
+      },
+      {
+        "concept": "branching strategy design",
+        "aspect": "team‑level process planning"
+      }
+    ]
+  },
+  "recommended_roadmaps": [
+    "frontend",
+    "react",
+    "python"
+  ],
+  "localATS": {
+    "score": 68,
+    "matched": [
+      "Python",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Object Oriented Programming",
+      "Git"
+    ],
+    "missing": [
+      "Unit testing",
+      "Agile/Scrum",
+      "Debugging",
+      "Code reviews",
+      "Stand‑ups",
+      "Sprint reviews"
+    ],
+    "feedback": "Your solid foundation in Python, JavaScript, HTML/CSS, and OOP, plus a personal web project, aligns well with the internship. The most important gap is hands‑on experience with unit testing and Agile processes, which you should start practicing."
+  },
+  "resumeText": "Aryan Mehta\nB.Tech Computer Science — 3rd Year (Expected 2026)\nEmail: aryan.mehta@example.com | GitHub: github.com/aryanm\n\nSKILLS\nLanguages: Python, Java (basics), JavaScript, HTML, CSS\nConcepts: Data Structures & Algorithms, OOP (coursework), basic recursion and sorting\n\nPROJECTS\nSorting Algorithm Visualizer (Python + Tkinter)\n  - Built interactive visualizer for bubble sort, merge sort, quicksort\n  - Users can control animation speed and input array size\n  - 200+ GitHub stars\n\nPersonal Portfolio Website (HTML/CSS/JavaScript)\n  - Responsive single-page portfolio site\n  - Custom CSS animations, no framework used\n\nEDUCATION\nB.Tech Computer Science, IIT Indore — CGPA 8.4/10 (2022–2026)\nRelevant coursework: Data Structures, Algorithms, OOP in Java, Web Technologies\n\nACHIEVEMENTS\n  - Qualified ICPC Amritapuri Regional 2023 (Team of 3)\n  - Solved 250+ problems on LeetCode (rating 1640)\n"
+}

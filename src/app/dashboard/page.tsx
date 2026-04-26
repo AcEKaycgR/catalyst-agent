@@ -4,7 +4,7 @@ import React, { useEffect, useState, useRef } from "react";
 import dynamic from "next/dynamic";
 import {
   ExternalLink, Calendar, BookOpen, Map, Briefcase,
-  Download, ChevronRight, Loader2, TrendingUp, Target, Sparkles,
+  Download, ChevronRight, Loader2, TrendingUp, Target,
   MessageSquare, BarChart2, Mic, CheckSquare, Square, Clock,
   GitBranch, User2, ArrowRight,
 } from "lucide-react";
@@ -12,6 +12,7 @@ import { useRouter } from "next/navigation";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, Radar } from "recharts";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import CatalystLogo from "@/components/CatalystLogo";
 
 const RoadmapViewer = dynamic(() => import("@/components/RoadmapViewer"), {
   ssr: false,
@@ -223,8 +224,8 @@ export default function Dashboard() {
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <Sparkles size={14} className="text-[var(--accent)]" />
-              <span className="section-label mb-0">Catalyst</span>
+              <CatalystLogo size={18} />
+              <span className="section-label mb-0">CATALYST</span>
               {assessmentData.role_level && (
                 <span className="text-[9px] font-black tracking-[0.15em] uppercase px-2 py-0.5 border"
                   style={{ borderColor: "var(--accent)", color: "var(--accent)" }}>
@@ -266,7 +267,7 @@ export default function Dashboard() {
           <section className="reveal-section grid md:grid-cols-3 gap-4">
             <div className="md:col-span-2 border border-[var(--accent)] bg-[var(--bg-card)] p-6">
               <p className="section-label flex items-center gap-1.5 mb-2">
-                <Sparkles size={10} style={{ color: "var(--accent)" }} /> AI Assessment Summary
+                <CatalystLogo size={12} /> AI Assessment Summary
               </p>
               <p className="text-[var(--text)] leading-relaxed text-sm">{results.overall_summary}</p>
             </div>

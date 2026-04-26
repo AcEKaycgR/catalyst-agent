@@ -1,0 +1,30 @@
+Software Developer Intern
+Company: InnovateTech Solutions
+Location: Remote / Bangalore (Hybrid)
+Duration: 6 months
+
+About the Role:
+We're looking for a curious, self-motivated engineering student to join our product team as a Software Developer Intern. You'll work on real features alongside senior developers.
+
+Responsibilities:
+- Assist in developing and maintaining web application features
+- Write clean, readable code with guidance from senior engineers
+- Participate in daily stand-ups and sprint reviews
+- Debug issues and contribute to code reviews
+
+Requirements:
+- Currently pursuing B.Tech/B.E. in CS, IT, or related field (2nd year or above)
+- Programming proficiency in any language (Python, Java, or JavaScript preferred)
+- Understanding of basic OOP concepts
+- Curiosity to learn and ability to ask good questions
+
+Nice to Have:
+- Git basics (we will teach you our workflow)
+- Any personal project or contribution (GitHub link preferred)
+- Basic HTML/CSS/JavaScript knowledge
+
+What We Teach:
+- Git workflow (branching, PRs, code review)
+- Unit testing basics
+- Debugging and problem decomposition
+- Agile/Scrum process

@@ -1,0 +1,27 @@
+Priya Nair
+Senior Frontend Engineer — 6 Years Experience
+Email: priya.nair@example.com | GitHub: github.com/priyanair | Portfolio: priyanair.dev
+
+SKILLS
+Core: React (4yr), TypeScript, JavaScript ES2022+, HTML5, CSS3, SCSS
+Data Fetching: TanStack Query (React Query v5), GraphQL (Apollo Client)
+Performance: Lighthouse, webpack bundle analysis, code splitting, lazy loading
+Accessibility: WCAG 2.1 AA certified, axe-core, screen reader testing
+Testing: Jest, React Testing Library, Cypress (E2E)
+Tools: Vite, webpack, GitHub Actions, Figma
+
+EXPERIENCE
+Senior Frontend Engineer — Stripe India (2020–present)
+  - Led frontend migration of Stripe Dashboard billing module from class components to React + TypeScript + TanStack Query
+  - Reduced bundle size by 40% through route-based code splitting and tree shaking
+  - Achieved WCAG 2.1 AA compliance across 12 dashboard pages; reduced accessibility issues from 67 to 0
+  - Mentored 3 junior engineers through structured code review and weekly 1:1 sessions
+  - Established team-wide TypeScript strict-mode conventions and PR checklist
+
+Frontend Engineer — Meesho (2018–2020)
+  - Built React product listing and search pages (3M+ daily sessions)
+  - Integrated Apollo Client for GraphQL API consumption; reduced overfetching by 35%
+  - Owned Lighthouse score improvement initiative: avg score improved from 52 to 84
+
+EDUCATION
+B.E. Computer Engineering, BITS Pilani — 8.6 CGPA (2014–2018)

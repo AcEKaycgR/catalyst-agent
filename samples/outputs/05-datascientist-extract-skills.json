@@ -1,0 +1,253 @@
+{
+  "required_skills": [
+    "Python",
+    "PyTorch",
+    "TensorFlow",
+    "Docker",
+    "Kubernetes",
+    "CI/CD (GitHub Actions or Jenkins)",
+    "AWS",
+    "GCP",
+    "MLflow",
+    "Weights & Biases",
+    "FastAPI",
+    "Flask",
+    "REST API design",
+    "Model monitoring",
+    "Experiment tracking"
+  ],
+  "candidate_skills": [
+    "Python (expert)",
+    "TensorFlow (basics)",
+    "PyTorch (basics)",
+    "Flask",
+    "Git",
+    "SQL",
+    "BigQuery",
+    "scikit-learn",
+    "pandas",
+    "numpy",
+    "LightGBM",
+    "KMeans",
+    "PCA",
+    "ARIMA",
+    "XGBoost",
+    "Jupyter",
+    "Tableau",
+    "Statistical analysis",
+    "A/B testing",
+    "Regression",
+    "Hypothesis testing"
+  ],
+  "missing_skills": [
+    "Docker",
+    "Kubernetes",
+    "CI/CD (GitHub Actions or Jenkins)",
+    "AWS",
+    "GCP",
+    "MLflow",
+    "Weights & Biases",
+    "FastAPI",
+    "Helm charts",
+    "Kafka",
+    "Feature stores (Feast)",
+    "Model quantisation / ONNX export"
+  ],
+  "adjacent_skills": [
+    "Docker",
+    "Kubernetes",
+    "FastAPI",
+    "MLflow",
+    "GitHub Actions",
+    "AWS (ECS/EKS or SageMaker)"
+  ],
+  "role_level": "mid",
+  "ats_score": 45,
+  "ats_matched": [
+    "Python",
+    "TensorFlow",
+    "PyTorch",
+    "Flask"
+  ],
+  "ats_missing": [
+    "Docker",
+    "Kubernetes",
+    "CI/CD (GitHub Actions or Jenkins)",
+    "AWS",
+    "GCP",
+    "MLflow",
+    "Weights & Biases",
+    "FastAPI",
+    "Helm charts",
+    "Kafka",
+    "Feature stores",
+    "Model quantisation"
+  ],
+  "ats_feedback": "Strong Python and basic PyTorch/TensorFlow foundation, but the biggest gap is lack of production MLOps tooling (Docker/Kubernetes/CI‑CD and experiment tracking).",
+  "concept_map": {
+    "Python": [
+      "modular package structure for ML codebases",
+      "type hinting and static analysis for data pipelines",
+      "efficient data loading with generators & Dask",
+      "unit testing with pytest for model training scripts",
+      "integration of Python code into CI/CD pipelines"
+    ],
+    "Docker": [
+      "multi‑stage builds to minimise image size",
+      "environment variable management via .env and Docker secrets",
+      "layer caching strategies for faster rebuilds",
+      "choosing appropriate base images (python‑slim vs pytorch official)",
+      "container health‑check configuration for model services"
+    ],
+    "Kubernetes": [
+      "deployment vs statefulset for inference services",
+      "horizontal pod autoscaling based on custom metrics (latency, QPS)",
+      "resource requests/limits to prevent OOM kills",
+      "readiness/liveness probes for model API stability",
+      "using Helm charts for repeatable releases"
+    ],
+    "CI/CD": [
+      "pipeline stages: data validation → training → model evaluation → packaging → deployment",
+      "artifact versioning and model registry integration",
+      "automatic rollback on metric regression",
+      "secret management in GitHub Actions/Jenkins",
+      "parallel job orchestration for hyperparameter sweeps"
+    ],
+    "MLflow": [
+      "tracking experiments: parameters, metrics, artifacts",
+      "model registry lifecycle: staging → production → archived",
+      "logging PyTorch models as MLflow artifacts",
+      "querying past runs for reproducibility",
+      "integrating MLflow with Kubernetes jobs for batch retraining"
+    ]
+  },
+  "assessment_questions": {
+    "Python": [
+      "Describe how you would refactor a monolithic data‑preprocessing script into a modular, testable Python package suitable for CI/CD pipelines. What patterns would you use?",
+      "Given a PyTorch model that intermittently crashes during training due to out‑of‑memory errors, walk through your debugging steps and how you would mitigate it.",
+      "You need to implement a feature that streams real‑time transaction data, processes it, and feeds it to a model for inference. Outline the Python components and libraries you would choose and why."
+    ],
+    "Docker": [
+      "Explain how you would containerize a Flask‑based model serving application, ensuring reproducible builds and minimal image size. Which base image and multi‑stage build steps would you use?",
+      "Your team reports that a Docker container running the model sometimes fails to start due to missing environment variables. How would you design the Dockerfile and orchestration config to make configuration robust?",
+      "When deciding between building a custom Docker image versus using a pre‑built PyTorch image, what trade‑offs do you consider for a production fraud‑detection service?"
+    ],
+    "Kubernetes": [
+      "Design a Kubernetes deployment for a real‑time inference service that must scale to handle spikes in transaction volume. Which resources, autoscaling policies, and health checks would you configure?",
+      "You notice that pods are being OOM‑killed under load. Walk through how you would diagnose and resolve the issue within the Kubernetes environment.",
+      "Explain how you would use Helm charts to package and version‑control the ML inference service, and what benefits this brings to the CI/CD workflow."
+    ],
+    "CI/CD": [
+      "Outline a CI/CD pipeline that automatically retrains, validates, and deploys a fraud‑detection model when new data lands in BigQuery. Which steps and tools would you include?",
+      "During a pipeline run, the model validation step fails due to a regression in AUC. How would you structure the pipeline to halt promotion and alert the team?",
+      "Compare GitHub Actions and Jenkins for orchestrating ML pipelines. In what scenarios would you prefer one over the other in a cloud‑native environment?"
+    ],
+    "MLflow": [
+      "Describe how you would integrate MLflow into an existing PyTorch training script to track parameters, metrics, and model artifacts.",
+      "Your model registry contains multiple versions of a model. Explain the process you would follow to promote a new version to production while ensuring rollback capability.",
+      "If you needed to migrate from MLflow to Weights & Biases, what data and workflow changes would be required?"
+    ]
+  },
+  "question_context": {
+    "Python": [
+      {
+        "concept": "modular code architecture",
+        "aspect": "design & refactoring"
+      },
+      {
+        "concept": "debugging OOM in training loops",
+        "aspect": "troubleshooting & performance"
+      },
+      {
+        "concept": "real‑time data ingestion pipeline",
+        "aspect": "system design & library selection"
+      }
+    ],
+    "Docker": [
+      {
+        "concept": "image optimisation",
+        "aspect": "build efficiency"
+      },
+      {
+        "concept": "configuration robustness",
+        "aspect": "environment management"
+      },
+      {
+        "concept": "base image trade‑offs",
+        "aspect": "operational decision‑making"
+      }
+    ],
+    "Kubernetes": [
+      {
+        "concept": "scalable deployment design",
+        "aspect": "architectural planning"
+      },
+      {
+        "concept": "OOM diagnosis",
+        "aspect": "observability & debugging"
+      },
+      {
+        "concept": "Helm chart usage",
+        "aspect": "release engineering"
+      }
+    ],
+    "CI/CD": [
+      {
+        "concept": "end‑to‑end ML pipeline orchestration",
+        "aspect": "process automation"
+      },
+      {
+        "concept": "validation gating & alerting",
+        "aspect": "quality control"
+      },
+      {
+        "concept": "tool comparison (GitHub Actions vs Jenkins)",
+        "aspect": "strategic tooling choice"
+      }
+    ],
+    "MLflow": [
+      {
+        "concept": "experiment tracking integration",
+        "aspect": "instrumentation"
+      },
+      {
+        "concept": "model registry promotion & rollback",
+        "aspect": "release management"
+      },
+      {
+        "concept": "migration to alternative tracking system",
+        "aspect": "data migration & workflow adaptation"
+      }
+    ]
+  },
+  "recommended_roadmaps": [
+    "devops",
+    "python",
+    "ai-engineer"
+  ],
+  "localATS": {
+    "score": 45,
+    "matched": [
+      "Python",
+      "TensorFlow",
+      "PyTorch",
+      "Flask"
+    ],
+    "missing": [
+      "Docker",
+      "Kubernetes",
+      "CI/CD (GitHub Actions or Jenkins)",
+      "AWS",
+      "GCP",
+      "MLflow",
+      "Weights & Biases",
+      "FastAPI",
+      "Helm charts",
+      "Kafka",
+      "Feature stores",
+      "Model quantisation"
+    ],
+    "feedback": "Strong Python and basic PyTorch/TensorFlow foundation, but the biggest gap is lack of production MLOps tooling (Docker/Kubernetes/CI‑CD and experiment tracking)."
+  },
+  "resumeText": "Vikram Singh\nData Scientist — 4 Years Experience\nEmail: vikram.singh@example.com | LinkedIn: linkedin.com/in/vikramsingh\n\nSKILLS\nML/DL: scikit-learn, pandas, numpy, TensorFlow (basics), PyTorch (basics)\nLanguages: Python (expert), SQL (advanced)\nStats: Statistical analysis, hypothesis testing, A/B testing, regression\nDeployment: Flask API for model serving (basic)\nTools: Jupyter, Git, Tableau, BigQuery\n\nEXPERIENCE\nSenior Data Scientist — PhonePe (2021–present)\n  - Built churn prediction model (LightGBM + feature engineering) at 87% accuracy; integrated via Flask REST API\n  - Developed customer segmentation pipeline using KMeans + PCA (5M+ customer dataset)\n  - Ran 12 A/B tests for product team; built automated reporting in Python + Tableau\n  - Mentored 2 junior data scientists on experiment design and statistical significance\n\nData Scientist — Flipkart (2020–2021)\n  - Built demand forecasting model with ARIMA + XGBoost ensemble (reduced forecast error by 22%)\n  - Created automated ETL pipeline in Python + SQL for feature engineering\n\nEDUCATION\nM.Tech Data Science, IIT Bombay — 8.9 CGPA (2018–2020)\nB.Tech Electronics, NIT Trichy — 8.3 CGPA (2014–2018)\n"
+}

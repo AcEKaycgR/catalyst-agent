@@ -1,0 +1,32 @@
+Staff Frontend Engineer
+Company: ScaleX Commerce (Series C, 30-person engineering team)
+Location: Bangalore / Remote
+Experience: 6+ years, including team/tech leadership
+
+About the Role:
+As Staff Frontend Engineer, you will define the frontend architecture across our 30-person engineering team. This is a technical leadership role — you will set standards, drive migrations, and shape the engineering culture as much as you write code.
+
+Responsibilities:
+- Define and enforce frontend architecture standards across 4 product squads
+- Lead org-wide adoption of design systems, accessibility standards, and performance budgets
+- Drive technical decisions on state management, data fetching, and build tooling
+- Conduct architecture reviews and raise the quality bar across the team
+- Mentor senior engineers; participate in engineering leadership meetings
+- Own frontend performance: define metrics, tooling, and enforcement process
+
+Required Skills:
+- React + TypeScript: expert-level, production at scale (5yr+ preferred)
+- Frontend architecture: module boundaries, monorepo structure, shared component libraries
+- GraphQL: Apollo Client, schema design considerations
+- Accessibility: WCAG 2.1 AA, inclusive design principles
+- Performance: Core Web Vitals, Lighthouse, bundle optimisation
+- Team leadership: proven experience setting technical standards at org level (not just team level)
+
+Nice to Have:
+- Experience at a company with 20+ frontend engineers
+- Contribution to open-source frontend tooling
+- Previous experience as Tech Lead or Architect
+
+Compensation:
+- 40–60 LPA (CTC)
+- Significant ESOPs

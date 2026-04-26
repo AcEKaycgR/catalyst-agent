@@ -1,0 +1,35 @@
+Fullstack Engineer — FinTech Platform
+Company: ClearPay Financial
+Location: Remote (India)
+Experience: 3–5 years
+
+About the Role:
+ClearPay is building India's next-generation B2B payments infrastructure. We're hiring a Fullstack Engineer to work across our React frontend and Node.js backend services.
+
+Responsibilities:
+- Build and maintain React components and TypeScript APIs
+- Design and optimise PostgreSQL schemas for financial data
+- Set up and maintain CI/CD pipelines
+- Write unit and integration tests (target: 80% coverage)
+- Participate in architecture discussions and technical design reviews
+
+Required Skills:
+- React or Vue.js — 2+ years production experience
+- Node.js — REST API design and implementation
+- TypeScript — strict mode, advanced types preferred
+- PostgreSQL — query optimisation, indexing
+- Docker — containerisation and local dev setup
+- AWS — EC2, S3, or equivalent cloud deployment
+- CI/CD — GitHub Actions or similar
+
+Nice to Have:
+- Redis (caching, session management)
+- GraphQL
+- Kafka or message queue experience
+- Security best practices (OWASP Top 10)
+
+We Offer:
+- Competitive salary (18–28 LPA)
+- Remote-first culture
+- Stock options
+- Learning budget: ₹50,000/year

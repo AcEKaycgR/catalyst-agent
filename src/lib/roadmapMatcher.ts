@@ -97,6 +97,9 @@ export function enrichPlanWithTopics(
   plan: any[]
 ) {
   return plan.map((item) => {
+    // Guard against null/undefined items in the plan array
+    if (!item || typeof item !== "object") return item;
+
     const roadmapTopics = getRoadmapTopics(item.roadmap_id);
     const roadmapTitle = getRoadmapTitle(item.roadmap_id);
 
@@ -126,23 +129,25 @@ export function enrichPlanWithTopics(
       title: `${roadmapTitle} Roadmap — roadmap.sh`,
       url: `https://roadmap.sh/${item.roadmap_id}`,
     };
-    const combined = [roadmapLink, ...item.resources, ...topicResources];
+    // Guard: item.resources may be undefined if Groq omitted the field
+    const combined = [roadmapLink, ...(item.resources || []), ...topicResources];
 
     // Deduplicate by URL
     const seenUrls = new Set<string>();
     const deduped = combined.filter((r) => {
-      if (seenUrls.has(r.url)) return false;
+      if (!r?.url || seenUrls.has(r.url)) return false;
       seenUrls.add(r.url);
       return true;
     });
 
     // Get real projects from roadmap.sh as bonus ideas only
-    const planTopicNames = item.topics;
+    const planTopicNames = item.topics || [];
     const realProjects = getProjectsForRoadmap(item.roadmap_id, planTopicNames);
 
     // Keep AI (Groq) projects as primary — they're role-specific.
     // Append roadmap.sh projects as additional ideas (labelled differently) if AI has < 2.
-    const aiProjects = item.projects.length > 0 ? item.projects : [];
+    // Guard: item.projects may be undefined if Groq omitted the field
+    const aiProjects = Array.isArray(item.projects) && item.projects.length > 0 ? item.projects : [];
     const extraProjects = aiProjects.length < 2
       ? realProjects.slice(0, 2 - aiProjects.length).map(p => ({
           title: p.title,

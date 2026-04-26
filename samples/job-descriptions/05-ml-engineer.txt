@@ -1,0 +1,32 @@
+ML Engineer — Production Systems
+Company: Fintract AI
+Location: Remote (India)
+Experience: 3–6 years (ML Engineering or strong Data Science background with MLOps exposure)
+
+About the Role:
+Fintract AI builds real-time fraud detection and credit risk models for Indian FinTechs. We're hiring an ML Engineer to own the full lifecycle: from model development to production deployment and monitoring.
+
+Responsibilities:
+- Train, optimise, and deploy PyTorch and TensorFlow models to production
+- Build and maintain ML pipelines using Docker and Kubernetes
+- Implement CI/CD for ML models (automated retraining, validation, promotion)
+- Set up model monitoring with MLflow and Weights & Biases
+- Serve models via REST APIs (FastAPI preferred)
+- Collaborate with data scientists to move experiments to production
+
+Required Skills:
+- Python: expert level
+- PyTorch or TensorFlow: production model training and export
+- Docker and Kubernetes: containerisation and orchestration of ML workloads
+- CI/CD for ML: automated pipelines (GitHub Actions, Jenkins, or equivalent)
+- Cloud: AWS or GCP (EC2/ECS/EKS or equivalent)
+- MLOps tools: MLflow, Weights & Biases, or similar experiment tracking
+- REST API serving: FastAPI or Flask, model endpoint design
+
+Nice to Have:
+- Helm charts for Kubernetes deployments
+- Feature stores (Feast or similar)
+- Kafka for real-time inference pipelines
+- Experience with model quantisation or ONNX export
+
+Compensation: 20–35 LPA

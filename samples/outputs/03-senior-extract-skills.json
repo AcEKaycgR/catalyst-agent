@@ -1,0 +1,239 @@
+{
+  "required_skills": [
+    "React",
+    "TypeScript",
+    "GraphQL",
+    "Accessibility",
+    "Performance",
+    "Frontend Architecture",
+    "Build Tooling",
+    "State Management",
+    "Design Systems",
+    "Team Leadership"
+  ],
+  "candidate_skills": [
+    "React",
+    "TypeScript",
+    "JavaScript",
+    "HTML5",
+    "CSS3",
+    "SCSS",
+    "TanStack Query",
+    "GraphQL",
+    "Apollo Client",
+    "Lighthouse",
+    "Webpack",
+    "Code Splitting",
+    "Lazy Loading",
+    "WCAG 2.1 AA",
+    "axe-core",
+    "Screen Reader Testing",
+    "Jest",
+    "React Testing Library",
+    "Cypress",
+    "Vite",
+    "GitHub Actions",
+    "Figma",
+    "Mentorship",
+    "Code Review"
+  ],
+  "missing_skills": [
+    "Frontend Architecture",
+    "State Management",
+    "Design Systems"
+  ],
+  "adjacent_skills": [
+    "Redux Toolkit",
+    "Nx Monorepo",
+    "Storybook",
+    "Module Federation",
+    "Web Vitals",
+    "Micro‑frontend Architecture"
+  ],
+  "role_level": "lead",
+  "ats_score": 78,
+  "ats_matched": [
+    "React",
+    "TypeScript",
+    "GraphQL",
+    "Accessibility",
+    "Performance",
+    "Build Tooling",
+    "Team Leadership"
+  ],
+  "ats_missing": [
+    "Frontend Architecture",
+    "State Management",
+    "Design Systems"
+  ],
+  "ats_feedback": "Your deep React + TypeScript experience and proven performance work are strong matches; the biggest gap is explicit frontend architecture and design‑system ownership at org scale.",
+  "concept_map": {
+    "React": [
+      "reconciliation & virtual DOM diffing",
+      "hooks lifecycle, stale closure traps, and dependency arrays",
+      "concurrent rendering, Suspense, and streaming",
+      "performance patterns: React.memo, useCallback, virtualization",
+      "error boundaries and graceful degradation",
+      "server‑vs‑client state mental model",
+      "module boundaries & shared component library integration"
+    ],
+    "TypeScript": [
+      "strict mode flags (noImplicitAny, strictNullChecks, strictPropertyInitialization)",
+      "advanced generics with constraints and infer",
+      "conditional & mapped types for flexible APIs",
+      "utility types (Partial, Pick, Omit, Record) in large codebases",
+      "discriminated unions for error/result modeling",
+      "module augmentation & declaration merging for third‑party libs",
+      "incremental migration strategies for legacy JS"
+    ],
+    "GraphQL": [
+      "schema design: types, interfaces, directives, and deprecation strategy",
+      "query and mutation optimization to avoid over‑fetching",
+      "Apollo Client cache policies and normalization",
+      "pagination approaches (cursor vs offset) and pagination UI impact",
+      "error handling with GraphQL errors vs network errors",
+      "code‑gen for type‑safe operations",
+      "schema stitching / federation considerations for micro‑frontends"
+    ],
+    "Accessibility": [
+      "mapping WCAG 2.1 AA success criteria to UI components",
+      "ARIA roles, states, and properties for custom widgets",
+      "keyboard navigation patterns and focus management",
+      "screen‑reader testing workflows with axe‑core",
+      "color contrast analysis and dynamic theming",
+      "inclusive form validation and error announcement",
+      "design‑system integration of accessibility tokens"
+    ],
+    "Performance": [
+      "Core Web Vitals (LCP, FID, CLS) definition and measurement",
+      "bundle analysis, tree‑shaking, and route‑based code splitting",
+      "lazy loading of assets and component-level suspense",
+      "resource hints: preload, prefetch, and dns-prefetch",
+      "runtime performance budgets and CI enforcement",
+      "caching strategies: HTTP cache, service workers, stale‑while‑revalidate",
+      "monitoring with Lighthouse CI and Web Vitals API"
+    ]
+  },
+  "assessment_questions": {
+    "React": [
+      "Our dashboard will grow to 150+ pages shared across four squads. How would you design a component library and module boundary strategy to keep bundle size low while enabling independent squad releases?",
+      "You notice a memory leak in a high‑frequency data‑grid component after a recent migration to React Query. Walk through your debugging process and the React concepts you would inspect.",
+      "When deciding between React.memo vs useCallback for a large list component, what trade‑offs do you consider, and how would you measure the impact in production?"
+    ],
+    "TypeScript": [
+      "The team wants to adopt strict mode across a monorepo with mixed JS/TS packages. Describe the migration plan, the order of enabling tsconfig flags, and how you would prevent widespread any‑type propagation.",
+      "Explain how you would model a GraphQL mutation that can return success, validation errors, or authentication failures using discriminated unions, and why this is preferable to a plain any response.",
+      "Given two libraries that both augment the global Window interface, how do you resolve type conflicts while keeping strict mode enabled?"
+    ],
+    "GraphQL": [
+      "Design the data‑fetching layer for a product‑search page that must support cursor pagination, caching, and optimistic UI updates. Which Apollo features would you choose and why?",
+      "Your schema includes a field that is expensive to compute and is rarely needed. How would you expose it to the frontend while protecting performance and keeping the client schema clean?",
+      "When integrating a new micro‑service, you must decide between schema stitching and federation. Outline the criteria you would use and the impact on the frontend architecture."
+    ],
+    "Accessibility": [
+      "The design system introduces a new custom dropdown component. How would you ensure it meets WCAG 2.1 AA, and what automated and manual tests would you put in place?",
+      "During a sprint you discover that keyboard focus is lost after a modal closes. Explain the debugging steps and the React patterns that can help manage focus correctly.",
+      "If a product team pushes a color‑only status indicator, how would you redesign it to be accessible, and how would you convince stakeholders of the change?"
+    ],
+    "Performance": [
+      "Our first‑contentful‑paint has regressed after adding a new analytics script. Describe the systematic approach you would take to isolate the cause and enforce a performance budget.",
+      "Explain how you would set up a CI pipeline that fails builds when bundle size exceeds a defined threshold, and how you would surface actionable data to developers.",
+      "When choosing between code‑splitting at route level vs component level, what factors influence your decision in a large e‑commerce platform?"
+    ]
+  },
+  "question_context": {
+    "React": [
+      {
+        "concept": "component library & module boundaries",
+        "aspect": "architectural reasoning for large scale code sharing"
+      },
+      {
+        "concept": "memory leak debugging",
+        "aspect": "diagnostic process and React lifecycle knowledge"
+      },
+      {
+        "concept": "memo vs useCallback trade‑offs",
+        "aspect": "performance optimization decision making"
+      }
+    ],
+    "TypeScript": [
+      {
+        "concept": "strict mode migration",
+        "aspect": "incremental adoption strategy and type safety"
+      },
+      {
+        "concept": "discriminated union error modeling",
+        "aspect": "type‑safe API contract design"
+      },
+      {
+        "concept": "global augmentation conflicts",
+        "aspect": "type system conflict resolution"
+      }
+    ],
+    "GraphQL": [
+      {
+        "concept": "data‑fetching layer design",
+        "aspect": "state management & caching trade‑offs"
+      },
+      {
+        "concept": "expensive field exposure",
+        "aspect": "schema design for performance"
+      },
+      {
+        "concept": "stitching vs federation",
+        "aspect": "architectural decision criteria"
+      }
+    ],
+    "Accessibility": [
+      {
+        "concept": "custom component WCAG compliance",
+        "aspect": "design‑system integration and testing"
+      },
+      {
+        "concept": "focus management after modal",
+        "aspect": "debugging UI accessibility bugs"
+      },
+      {
+        "concept": "color‑only indicator remediation",
+        "aspect": "inclusive design advocacy"
+      }
+    ],
+    "Performance": [
+      {
+        "concept": "regression investigation",
+        "aspect": "systematic performance debugging"
+      },
+      {
+        "concept": "CI performance budget enforcement",
+        "aspect": "process tooling and developer feedback"
+      },
+      {
+        "concept": "route vs component code‑splitting",
+        "aspect": "architectural trade‑off analysis"
+      }
+    ]
+  },
+  "recommended_roadmaps": [
+    "frontend",
+    "react"
+  ],
+  "localATS": {
+    "score": 78,
+    "matched": [
+      "React",
+      "TypeScript",
+      "GraphQL",
+      "Accessibility",
+      "Performance",
+      "Build Tooling",
+      "Team Leadership"
+    ],
+    "missing": [
+      "Frontend Architecture",
+      "State Management",
+      "Design Systems"
+    ],
+    "feedback": "Your deep React + TypeScript experience and proven performance work are strong matches; the biggest gap is explicit frontend architecture and design‑system ownership at org scale."
+  },
+  "resumeText": "Priya Nair\nSenior Frontend Engineer — 6 Years Experience\nEmail: priya.nair@example.com | GitHub: github.com/priyanair | Portfolio: priyanair.dev\n\nSKILLS\nCore: React (4yr), TypeScript, JavaScript ES2022+, HTML5, CSS3, SCSS\nData Fetching: TanStack Query (React Query v5), GraphQL (Apollo Client)\nPerformance: Lighthouse, webpack bundle analysis, code splitting, lazy loading\nAccessibility: WCAG 2.1 AA certified, axe-core, screen reader testing\nTesting: Jest, React Testing Library, Cypress (E2E)\nTools: Vite, webpack, GitHub Actions, Figma\n\nEXPERIENCE\nSenior Frontend Engineer — Stripe India (2020–present)\n  - Led frontend migration of Stripe Dashboard billing module from class components to React + TypeScript + TanStack Query\n  - Reduced bundle size by 40% through route-based code splitting and tree shaking\n  - Achieved WCAG 2.1 AA compliance across 12 dashboard pages; reduced accessibility issues from 67 to 0\n  - Mentored 3 junior engineers through structured code review and weekly 1:1 sessions\n  - Established team-wide TypeScript strict-mode conventions and PR checklist\n\nFrontend Engineer — Meesho (2018–2020)\n  - Built React product listing and search pages (3M+ daily sessions)\n  - Integrated Apollo Client for GraphQL API consumption; reduced overfetching by 35%\n  - Owned Lighthouse score improvement initiative: avg score improved from 52 to 84\n\nEDUCATION\nB.E. Computer Engineering, BITS Pilani — 8.6 CGPA (2014–2018)\n"
+}

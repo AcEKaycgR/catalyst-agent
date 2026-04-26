@@ -2,7 +2,8 @@
 
 import { useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, Send, Bot, User, Loader2, Sparkles } from "lucide-react";
+import { ArrowLeft, Send, Bot, User, Loader2 } from "lucide-react";
+import CatalystLogo from "@/components/CatalystLogo";
 
 interface Message { role: "user" | "assistant"; content: string }
 
@@ -133,7 +134,7 @@ export default function ChatPage() {
           </button>
           <div>
             <p className="section-label mb-0 flex items-center gap-1.5">
-              <Sparkles size={10} style={{ color: "var(--accent)" }} /> AI Career Advisor
+              <CatalystLogo size={14} /> AI Career Advisor
             </p>
             <h1 className="text-base font-black text-[var(--text)]">Ask me about your skill gaps</h1>
           </div>

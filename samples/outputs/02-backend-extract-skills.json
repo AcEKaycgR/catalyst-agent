@@ -1,0 +1,244 @@
+{
+  "required_skills": [
+    "TypeScript",
+    "React",
+    "Node.js",
+    "PostgreSQL",
+    "Docker",
+    "AWS",
+    "CI/CD",
+    "REST API design",
+    "unit testing",
+    "integration testing",
+    "architecture discussions"
+  ],
+  "candidate_skills": [
+    "JavaScript",
+    "Node.js",
+    "Python",
+    "Django",
+    "PostgreSQL",
+    "Redis",
+    "Docker",
+    "AWS",
+    "EC2",
+    "S3",
+    "RDS",
+    "Nginx",
+    "JWT",
+    "REST API",
+    "Postman",
+    "Git",
+    "GitHub",
+    "VS Code",
+    "Jira",
+    "unit testing",
+    "pytest"
+  ],
+  "missing_skills": [
+    "TypeScript",
+    "React",
+    "CI/CD",
+    "integration testing",
+    "architecture discussions"
+  ],
+  "adjacent_skills": [
+    "TypeScript",
+    "React",
+    "GitHub Actions",
+    "Jest",
+    "GraphQL",
+    "Redux"
+  ],
+  "role_level": "mid",
+  "ats_score": 68,
+  "ats_matched": [
+    "Node.js",
+    "PostgreSQL",
+    "Docker",
+    "AWS",
+    "REST API",
+    "unit testing",
+    "Git",
+    "GitHub"
+  ],
+  "ats_missing": [
+    "TypeScript",
+    "React",
+    "CI/CD",
+    "integration testing"
+  ],
+  "ats_feedback": "Strong backend foundation with Node.js, PostgreSQL, Docker and AWS, but lacks TypeScript and React experience. Prioritize learning TypeScript and building a React front‑end to close the biggest gap.",
+  "concept_map": {
+    "TypeScript": [
+      "strict mode flags (noImplicitAny, strictNullChecks, strictPropertyInitialization)",
+      "type inference vs explicit annotations",
+      "generics with constraints and default types",
+      "union & intersection types for API contracts",
+      "mapped & conditional types for utility libraries",
+      "declaration merging & module augmentation",
+      "migration strategies from JS (allowJs, checkJs, incremental adoption)"
+    ],
+    "React": [
+      "virtual DOM diffing & reconciliation nuances",
+      "hooks rules, stale closures, and dependency arrays",
+      "state management split: local vs server state (React Query, Redux)",
+      "performance optimizations (React.memo, useCallback, lazy loading, code splitting)",
+      "concurrent features: Suspense, transitions, streaming SSR",
+      "error boundaries and graceful degradation",
+      "accessibility (ARIA) and security considerations in component design"
+    ],
+    "Node.js": [
+      "asynchronous patterns (async/await, streams, event emitters)",
+      "error handling strategies (central middleware, domain, process events)",
+      "RESTful design principles (status codes, pagination, idempotency)",
+      "performance tuning (cluster, worker threads, connection pooling)",
+      "security best practices (input validation, rate limiting, OWASP)",
+      "logging & observability (structured logs, metrics, tracing)",
+      "deployment considerations on AWS EC2/ECS"
+    ],
+    "PostgreSQL": [
+      "schema design for financial ledgers (normalization, multi‑currency)",
+      "index types (B‑tree, GIN, BRIN) and when to use them",
+      "query planning & EXPLAIN analysis for optimisation",
+      "transaction isolation levels and locking behavior",
+      "partitioning & sharding strategies for large tables",
+      "JSONB usage vs relational columns",
+      "backup, restore, and point‑in‑time recovery"
+    ],
+    "CI/CD": [
+      "pipeline as code (GitHub Actions YAML syntax)",
+      "build, test, and deploy stages with artifact caching",
+      "environment segregation (dev, staging, prod) and secrets management",
+      "blue‑green and canary deployment patterns on AWS",
+      "automated rollback on test failures",
+      "integration of security scans (SAST, dependency checks)",
+      "monitoring pipeline health and metrics"
+    ]
+  },
+  "assessment_questions": {
+    "TypeScript": [
+      "We need to migrate a 30k‑line Node.js codebase to TypeScript without a big‑bang rewrite. Describe your incremental migration plan, which files you type first, and how you avoid the proliferation of 'any' types.",
+      "Explain how you would model a REST API response that can return either data or an error using discriminated unions. Provide a small code example showing the type definitions and usage.",
+      "Your tsconfig has strict mode enabled, but a teammate reports a runtime crash caused by a missing property on an object received from an external service. Which strict flag would have caught this, and how would you adjust the type definitions to prevent it?"
+    ],
+    "React": [
+      "The React dashboard you maintain shows a noticeable delay on initial load. Walk through your debugging process, including tools and metrics you would use to pinpoint the bottleneck.",
+      "You need to share fetched data across multiple components without prop drilling. Compare using React Context vs a data‑fetching library like React Query, and explain which you would choose for a high‑traffic B2B payments UI.",
+      "Describe how you would implement optimistic UI updates for a payment submission form, handling success, failure, and rollback while keeping TypeScript types safe."
+    ],
+    "Node.js": [
+      "Your payments API experiences occasional spikes that cause request timeouts. Discuss the trade‑offs between scaling vertically (larger EC2 instance) versus horizontally (cluster/fork) and which you would implement first.",
+      "Show how you would structure error handling in an Express middleware chain to ensure all async route handlers propagate errors to a central logger and return consistent JSON error responses.",
+      "A new regulatory requirement mandates logging every transaction with tamper‑evident metadata. Outline how you would integrate structured logging and what AWS services you might use to store immutable logs."
+    ],
+    "PostgreSQL": [
+      "Given a transaction ledger table with columns (id, user_id, amount, currency, created_at), propose an indexing strategy to support queries filtering by user_id and date range while maintaining write performance.",
+      "Explain how you would use PostgreSQL's EXPLAIN ANALYZE to diagnose a slow query that joins the ledger with a currency rates table. What specific metrics would you look for?",
+      "Design a schema change to add multi‑currency support without downtime. Describe the migration steps, data back‑fill approach, and how you would verify correctness."
+    ],
+    "CI/CD": [
+      "Design a GitHub Actions workflow that builds Docker images, runs unit/integration tests, and deploys to an AWS EC2 instance only on the main branch. Highlight how you would handle secrets and rollbacks.",
+      "Your team wants to enforce 80% test coverage before merging. Explain how you would integrate coverage checks into the pipeline and fail the build if the threshold isn’t met.",
+      "Discuss the pros and cons of using a monolithic pipeline versus separate pipelines for backend and frontend in a full‑stack FinTech product. Which would you recommend and why?"
+    ]
+  },
+  "question_context": {
+    "TypeScript": [
+      {
+        "concept": "incremental migration strategy",
+        "aspect": "practical adoption in a large existing codebase"
+      },
+      {
+        "concept": "discriminated unions for error modeling",
+        "aspect": "type‑safe handling of success/failure responses"
+      },
+      {
+        "concept": "strict mode configuration",
+        "aspect": "preventing runtime bugs through compile‑time checks"
+      }
+    ],
+    "React": [
+      {
+        "concept": "performance debugging",
+        "aspect": "identifying and resolving initial load latency"
+      },
+      {
+        "concept": "state sharing patterns",
+        "aspect": "evaluating Context vs data‑fetching libraries"
+      },
+      {
+        "concept": "optimistic UI updates",
+        "aspect": "maintaining UI responsiveness with safe rollback"
+      }
+    ],
+    "Node.js": [
+      {
+        "concept": "scaling strategy trade‑offs",
+        "aspect": "vertical vs horizontal scaling decisions"
+      },
+      {
+        "concept": "centralized error handling",
+        "aspect": "consistent error propagation and logging"
+      },
+      {
+        "concept": "audit‑ready logging",
+        "aspect": "tamper‑evident transaction logs on AWS"
+      }
+    ],
+    "PostgreSQL": [
+      {
+        "concept": "index design for high‑read queries",
+        "aspect": "balancing read performance with write overhead"
+      },
+      {
+        "concept": "query plan analysis",
+        "aspect": "using EXPLAIN ANALYZE to pinpoint bottlenecks"
+      },
+      {
+        "concept": "zero‑downtime schema migration",
+        "aspect": "adding multi‑currency support safely"
+      }
+    ],
+    "CI/CD": [
+      {
+        "concept": "pipeline as code with GitHub Actions",
+        "aspect": "building, testing, and deploying securely"
+      },
+      {
+        "concept": "enforcing test coverage thresholds",
+        "aspect": "automated quality gates in CI"
+      },
+      {
+        "concept": "pipeline architecture decisions",
+        "aspect": "monolithic vs split pipelines for full‑stack"
+      }
+    ]
+  },
+  "recommended_roadmaps": [
+    "frontend",
+    "react",
+    "nodejs"
+  ],
+  "localATS": {
+    "score": 68,
+    "matched": [
+      "Node.js",
+      "PostgreSQL",
+      "Docker",
+      "AWS",
+      "REST API",
+      "unit testing",
+      "Git",
+      "GitHub"
+    ],
+    "missing": [
+      "TypeScript",
+      "React",
+      "CI/CD",
+      "integration testing"
+    ],
+    "feedback": "Strong backend foundation with Node.js, PostgreSQL, Docker and AWS, but lacks TypeScript and React experience. Prioritize learning TypeScript and building a React front‑end to close the biggest gap."
+  },
+  "resumeText": "Rahul Sharma\nBackend Software Engineer — 3 Years Experience\nEmail: rahul.sharma@example.com | LinkedIn: linkedin.com/in/rahulsharma\n\nSKILLS\nLanguages: JavaScript (Node.js), Python (Django)\nDatabases: PostgreSQL, Redis\nInfrastructure: Docker, AWS (EC2, S3, RDS), Nginx\nAuth & APIs: JWT, REST API design, Postman\nTools: Git, GitHub, VS Code, Jira\n\nEXPERIENCE\nBackend Engineer — Finzo Technologies (2022–present)\n  - Built RESTful APIs for a B2B payments platform serving 50K monthly active users\n  - Designed PostgreSQL schema for transaction ledger (multi-currency support)\n  - Set up Redis caching layer; reduced average API latency from 340ms to 80ms\n  - Containerised services with Docker; deployed on AWS EC2 with RDS PostgreSQL\n  - Integrated JWT-based authentication with refresh token rotation\n\nBackend Intern — Startify Labs (2021–2022, 6 months)\n  - Built Django REST API endpoints for a SaaS analytics dashboard\n  - Wrote basic unit tests in pytest (happy-path coverage only)\n\nEDUCATION\nB.E. Information Technology, VIT Vellore — 7.9 CGPA (2018–2022)\n\nCERTIFICATIONS\n  - AWS Certified Cloud Practitioner (2023)\n"
+}

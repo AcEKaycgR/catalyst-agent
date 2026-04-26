@@ -1,0 +1,28 @@
+Rahul Sharma
+Backend Software Engineer — 3 Years Experience
+Email: rahul.sharma@example.com | LinkedIn: linkedin.com/in/rahulsharma
+
+SKILLS
+Languages: JavaScript (Node.js), Python (Django)
+Databases: PostgreSQL, Redis
+Infrastructure: Docker, AWS (EC2, S3, RDS), Nginx
+Auth & APIs: JWT, REST API design, Postman
+Tools: Git, GitHub, VS Code, Jira
+
+EXPERIENCE
+Backend Engineer — Finzo Technologies (2022–present)
+  - Built RESTful APIs for a B2B payments platform serving 50K monthly active users
+  - Designed PostgreSQL schema for transaction ledger (multi-currency support)
+  - Set up Redis caching layer; reduced average API latency from 340ms to 80ms
+  - Containerised services with Docker; deployed on AWS EC2 with RDS PostgreSQL
+  - Integrated JWT-based authentication with refresh token rotation
+
+Backend Intern — Startify Labs (2021–2022, 6 months)
+  - Built Django REST API endpoints for a SaaS analytics dashboard
+  - Wrote basic unit tests in pytest (happy-path coverage only)
+
+EDUCATION
+B.E. Information Technology, VIT Vellore — 7.9 CGPA (2018–2022)
+
+CERTIFICATIONS
+  - AWS Certified Cloud Practitioner (2023)

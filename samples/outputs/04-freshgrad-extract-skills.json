@@ -1,0 +1,200 @@
+{
+  "required_skills": [
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "React"
+  ],
+  "candidate_skills": [
+    "Python",
+    "C++",
+    "Java",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "React",
+    "SQL",
+    "Git",
+    "REST API (fetch)"
+  ],
+  "missing_skills": [],
+  "adjacent_skills": [
+    "TypeScript",
+    "Redux",
+    "Jest",
+    "React Testing Library",
+    "Next.js"
+  ],
+  "role_level": "junior",
+  "ats_score": 88,
+  "ats_matched": [
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "React"
+  ],
+  "ats_missing": [],
+  "ats_feedback": "Your solid experience with HTML, CSS, JavaScript, and React aligns perfectly with the core needs; the main gap is TypeScript, which you can pick up quickly.",
+  "concept_map": {
+    "HTML/CSS": [
+      "semantic HTML5 elements",
+      "CSS Flexbox & Grid layout",
+      "responsive design with media queries",
+      "CSS variables and theming",
+      "accessibility basics (ARIA, focus management)",
+      "BEM naming convention",
+      "specificity & cascade ordering"
+    ],
+    "JavaScript": [
+      "ES6+ syntax (arrow functions, destructuring, spread)",
+      "DOM manipulation and event delegation",
+      "async/await with fetch API and error handling",
+      "module systems (ES modules, import/export)",
+      "prototype vs class inheritance",
+      "performance patterns (debounce, throttle)",
+      "error handling with try/catch and finally"
+    ],
+    "React": [
+      "hooks lifecycle (useEffect dependencies, cleanup)",
+      "state management with useState and useReducer",
+      "props drilling vs Context API",
+      "performance optimization (React.memo, useCallback, virtualization)",
+      "error boundaries and fallback UI",
+      "conditional rendering patterns",
+      "side‑effect handling and data fetching strategies"
+    ],
+    "TypeScript": [
+      "basic type annotations and inference",
+      "interfaces vs type aliases",
+      "generics and constraints",
+      "union & intersection types",
+      "strict mode compiler flags (strictNullChecks, noImplicitAny, strictPropertyInitialization)",
+      "type guards and discriminated unions",
+      "module augmentation & declaration merging"
+    ],
+    "Git": [
+      "branching strategies (feature branches, develop/main)",
+      "pull‑request workflow and code review etiquette",
+      "conflict resolution techniques (rebase, merge)",
+      "commit message conventions",
+      "gitignore and .gitattributes usage",
+      "basic CI integration hooks",
+      "stashing and cherry‑picking"
+    ]
+  },
+  "assessment_questions": {
+    "HTML/CSS": [
+      "Explain how you would convert a static design mockup into a responsive layout using only HTML5 and CSS3. Which layout techniques would you choose and why?",
+      "Given this snippet with a CSS grid that isn’t aligning as expected, walk me through how you would debug the layout issue.",
+      "If you had to add a dark‑mode toggle to an existing site without using a pre‑processor, what steps would you take and what CSS features would you leverage?"
+    ],
+    "JavaScript": [
+      "Describe the difference between var, let, and const, and give an example where using let prevents a bug you’ve seen before.",
+      "You receive a JavaScript function that fetches data but sometimes throws an uncaught promise rejection. How would you identify and fix the problem?",
+      "Design a small utility that debounces a button click handler. Explain the reasoning behind your implementation and any edge cases you’d consider."
+    ],
+    "React": [
+      "How does the dependency array in useEffect influence when the effect runs? Provide an example where an incorrect dependency caused a bug.",
+      "Your React app’s initial load feels sluggish. Outline the debugging process you’d follow to pinpoint the performance bottleneck.",
+      "If you were tasked to build a reusable modal component from scratch, what props and internal state would you define, and how would you handle focus management for accessibility?"
+    ],
+    "TypeScript": [
+      "Explain why TypeScript’s strictNullChecks flag is valuable in a React codebase. Show a short code example where it catches a potential runtime error.",
+      "You need to type a function that can return either a data object or an error object from an API call. How would you model this with discriminated unions?",
+      "If you were adding TypeScript to the existing JavaScript project, what migration steps would you prioritize to get the most safety quickly?"
+    ],
+    "Git": [
+      "What is the difference between git merge and git rebase, and when would you choose one over the other in a feature‑branch workflow?",
+      "You encounter a merge conflict in a file with many simultaneous edits. Describe your step‑by‑step approach to resolve it cleanly.",
+      "How would you set up a pull‑request template and a basic CI check to enforce code quality before merging?"
+    ]
+  },
+  "question_context": {
+    "HTML/CSS": [
+      {
+        "concept": "responsive layout techniques",
+        "aspect": "design reasoning"
+      },
+      {
+        "concept": "CSS grid debugging",
+        "aspect": "troubleshooting"
+      },
+      {
+        "concept": "dark‑mode implementation",
+        "aspect": "feature design with CSS variables"
+      }
+    ],
+    "JavaScript": [
+      {
+        "concept": "variable scoping and hoisting",
+        "aspect": "fundamental understanding"
+      },
+      {
+        "concept": "promise error handling",
+        "aspect": "debugging asynchronous code"
+      },
+      {
+        "concept": "debounce utility design",
+        "aspect": "algorithmic thinking"
+      }
+    ],
+    "React": [
+      {
+        "concept": "useEffect dependency management",
+        "aspect": "lifecycle reasoning"
+      },
+      {
+        "concept": "performance profiling",
+        "aspect": "diagnostic process"
+      },
+      {
+        "concept": "modal component architecture",
+        "aspect": "component design and accessibility"
+      }
+    ],
+    "TypeScript": [
+      {
+        "concept": "strict null checking",
+        "aspect": "type safety reasoning"
+      },
+      {
+        "concept": "discriminated unions for error handling",
+        "aspect": "type modeling"
+      },
+      {
+        "concept": "incremental migration strategy",
+        "aspect": "practical adoption planning"
+      }
+    ],
+    "Git": [
+      {
+        "concept": "merge vs rebase",
+        "aspect": "workflow decision making"
+      },
+      {
+        "concept": "conflict resolution workflow",
+        "aspect": "problem‑solving"
+      },
+      {
+        "concept": "PR template & CI enforcement",
+        "aspect": "process improvement"
+      }
+    ]
+  },
+  "recommended_roadmaps": [
+    "frontend",
+    "react"
+  ],
+  "localATS": {
+    "score": 88,
+    "matched": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "React"
+    ],
+    "missing": [],
+    "feedback": "Your solid experience with HTML, CSS, JavaScript, and React aligns perfectly with the core needs; the main gap is TypeScript, which you can pick up quickly."
+  },
+  "resumeText": "Sneha Patel\nFresh Graduate — Computer Science, 2024\nEmail: sneha.patel@example.com | Portfolio: snehapatel.netlify.app\n\nSKILLS\nLanguages: Python (strongest), C++ (coursework), Java (coursework)\nWeb: HTML, CSS, JavaScript (self-study), React (self-study, 3 months)\nOther: Basic SQL, Git (basics), competitive programming\n\nPROJECTS\nPersonal Portfolio Website (HTML/CSS/JS)\n  - Built fully responsive portfolio with custom CSS grid layout\n  - Dark mode toggle implemented with CSS variables and localStorage\n\nWeather App (React)\n  - Fetched live weather data from OpenWeatherMap API\n  - Used useState and useEffect hooks, basic error handling\n  - Deployed on Netlify\n\nEDUCATION\nB.Sc Computer Science, Pune University — CGPA 8.1/10 (2020–2024)\nRelevant coursework: Data Structures, DBMS, Operating Systems, Computer Networks, Web Technologies\n\nACHIEVEMENTS\n  - CodeChef 3-star rated (max 1756)\n  - Completed \"100 Days of Code\" challenge (Python)\n  - Participated in Smart India Hackathon 2023 (team of 4, reached finals)\n"
+}

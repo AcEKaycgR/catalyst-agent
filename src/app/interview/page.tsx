@@ -6,6 +6,7 @@ import React from "react";
 import {
   ArrowLeft, Loader2, ChevronDown, ChevronUp, Mic, ArrowRight, HelpCircle
 } from "lucide-react";
+import CatalystLogo from "@/components/CatalystLogo";
 
 interface Question {
   skill: string;
@@ -83,7 +84,7 @@ export default function InterviewPage() {
             </button>
             <div>
               <p className="section-label mb-0 flex items-center gap-1.5">
-                <Mic size={10} style={{ color: "var(--accent)" }} /> Interview Prep
+                <CatalystLogo size={14} /> Interview Prep
               </p>
               <h1 className="text-lg font-black text-[var(--text)]">Role-Specific Interview Questions</h1>
             </div>
